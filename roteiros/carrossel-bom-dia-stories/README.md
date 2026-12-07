@@ -4,7 +4,7 @@ Versão do @catiacreator, inspirada no post da @keniabittencourtt (6 dez 2026): 
 
 - **Slides prontos (1080×1350):** `slides/01.png` a `slides/10.png`. Gerados a partir de `index.html` / `build.py`.
 - **Estilo:** igual ao carrossel da sequência de stories: vermelho escuro pontilhado, amarelo manteiga, mockups de iPhone.
-- **Fotos (Higgsfield, elemento "Catia"):** `torre1.jpg` e `torre2.jpg` na Torre Eiffel, e as do carro e do café.
+- **Fotos (Higgsfield, elemento "Catia"):** `selfie2.jpg` (capa) e `selfie3.jpg` (último slide): selfies na Torre Eiffel com casaco castanho, cabelo solto e protetores de orelhas brancos (`selfie1.jpg` é alternativa), e as do carro e do café.
 
 ## Slides
 

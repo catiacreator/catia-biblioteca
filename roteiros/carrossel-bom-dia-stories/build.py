@@ -83,7 +83,7 @@ DAYS = [
      slider("Útil?", "🔥")),
     ("Quinta", "Bom dia com uma pergunta leve",
      "Uma escolha simples entre duas coisas. Responder custa um toque.",
-     ("photo", "torre1.jpg"), "Bom dia de Paris 🇫🇷<br>Pergunta séria para começar o dia:",
+     ("photo", "selfie3.jpg"), "Bom dia de Paris 🇫🇷<br>Pergunta séria para começar o dia:",
      poll("Croissant ou pastel de nata?", "Croissant", "Pastel de nata")),
     ("Sexta", "Bom dia com uma conquista",
      "Partilha uma coisa boa da semana, por mais pequena que seja, e pede a deles.",
@@ -91,7 +91,7 @@ DAYS = [
      qbox("Conta-me uma coisa boa da tua semana")),
     ("Sábado", "Bom dia sem pressa",
      "Nada de trabalho. Uma foto do teu sábado e uma música. A tua presença também conta.",
-     ("photo", "torre2.jpg"), "Bom dia, sábado 🤍",
+     ("photo", "selfie2.jpg"), "Bom dia, sábado 🤍",
      music("A música da tua manhã")),
     ("Domingo", "Bom dia com uma palavra",
      "Fecha a semana a pedir uma só palavra para a semana que vem. É fácil e muita gente responde.",
@@ -103,11 +103,13 @@ slides = []
 
 # 1 — Capa
 slides.append(f"""<div class="slide">
-  <img src="fotos/torre2.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;">
+  <img src="fotos/selfie2.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(63,6,13,.75) 0%,rgba(63,6,13,.35) 45%,rgba(63,6,13,.15) 65%,rgba(63,6,13,.6) 100%);"></div>
-  <div style="position:relative;z-index:2;padding:40px 26px 0;text-align:center;">
-    <h1 class="title" style="font-size:46px;line-height:.94;color:{BUTTER};text-transform:uppercase;letter-spacing:-1px;">Cria o hábito<br>de dar bom dia<br>assim nos stories</h1>
-    <div class="body" style="display:inline-block;margin-top:14px;background:{BUTTER};color:{RED};font-size:22px;padding:8px 16px;border-radius:12px;">uma ideia para cada dia da semana</div>
+  <div style="position:relative;z-index:2;padding:28px 26px 0;text-align:center;">
+    <h1 class="title" style="font-size:42px;line-height:.94;color:{BUTTER};text-transform:uppercase;letter-spacing:-1px;">Cria o hábito<br>de dar bom dia<br>assim nos stories</h1>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:44px;z-index:2;text-align:center;">
+    <div class="body" style="display:inline-block;background:{BUTTER};color:{RED};font-size:22px;padding:8px 16px;border-radius:12px;">uma ideia para cada dia da semana</div>
   </div>{handle()}</div>""")
 
 # 2 — Porquê
@@ -132,15 +134,15 @@ for day, name, how, (kind, val), overlay, sticker in DAYS:
 
 # 10 — CTA
 slides.append(f"""<div class="slide">
-  <img src="fotos/torre1.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;">
+  <img src="fotos/selfie3.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(63,6,13,.2) 0%,rgba(63,6,13,.45) 45%,rgba(63,6,13,.85) 100%);"></div>
-  <div style="position:absolute;left:0;right:0;bottom:50px;z-index:2;padding:0 26px;text-align:center;">
-    <div class="body" style="font-size:30px;line-height:1;color:{BUTTER};">Começa amanhã de manhã. Uma story chega.</div>
-    <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;">
+  <div style="position:absolute;left:0;right:0;bottom:18px;z-index:2;padding:0 26px;text-align:center;">
+    <div class="body" style="font-size:26px;line-height:1;color:{BUTTER};">Começa amanhã de manhã. Uma story chega.</div>
+    <div style="margin-top:10px;display:flex;justify-content:center;gap:10px;">
       <span class="title" style="font-size:28px;background:{BUTTER};color:{RED};padding:5px 14px;border-radius:10px;">Guarda</span>
       <span class="title" style="font-size:28px;border:2px solid {BUTTER};color:{BUTTER};padding:3px 14px;border-radius:10px;">Partilha</span>
     </div>
-    <div class="body" style="margin-top:14px;font-size:22px;color:{BUTTER};">e segue {HANDLE} para mais ideias</div>
+    <div class="body" style="margin-top:8px;font-size:20px;color:{BUTTER};">e segue {HANDLE} para mais ideias</div>
   </div></div>""")
 
 N = len(slides)
@@ -148,7 +150,7 @@ html = f"""<!DOCTYPE html>
 <html lang="pt-PT"><head><meta charset="utf-8">
 <title>Carrossel: Cria o hábito de dar bom dia assim nos stories</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="../fonts/fonts.css" rel="stylesheet">
 <style>
   @font-face{{font-family:'Advercase';src:url('fonts/Advercase.otf');}}
   @font-face{{font-family:'GioFont';src:url('fonts/GioFont.otf');}}
