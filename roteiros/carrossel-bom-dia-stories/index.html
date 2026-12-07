@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<title>Carrossel: Cria o hábito de dar bom dia assim nos stories</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+  @font-face{font-family:'Advercase';src:url('fonts/Advercase.otf');}
+  @font-face{font-family:'GioFont';src:url('fonts/GioFont.otf');}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#1b1b1b;display:flex;justify-content:center;padding:30px 0;font-family:'Inter',sans-serif;}
+  .ig-frame{width:420px;background:#000;border-radius:14px;overflow:hidden;}
+  .ig-header{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;font-size:13px;font-weight:600;}
+  .ig-avatar{width:32px;height:32px;border-radius:50%;background:#5E0B15;border:2px solid #F7E9A8;}
+  .carousel-viewport{width:420px;height:525px;overflow:hidden;position:relative;cursor:grab;}
+  .carousel-track{display:flex;transition:transform .35s ease;}
+  .slide{width:420px;height:525px;flex-shrink:0;position:relative;overflow:hidden;background:#5E0B15;}
+  .title{font-family:'Advercase','Instrument Serif',serif;font-weight:400;letter-spacing:-.5px;}
+  .body{font-family:'GioFont','Instrument Serif',serif;font-weight:400;letter-spacing:-.3px;}
+  .ig-dots{display:flex;justify-content:center;gap:5px;padding:10px;}
+  .ig-dots span{width:6px;height:6px;border-radius:50%;background:#555;}
+  .ig-dots span.on{background:#3897f0;}
+  .ig-caption{color:#fff;font-size:13px;padding:0 12px 14px;line-height:1.4;}
+</style></head><body>
+<div class="ig-frame">
+  <div class="ig-header"><div class="ig-avatar"></div>catiacreator</div>
+  <div class="carousel-viewport"><div class="carousel-track"><div class="slide">
+  <img src="fotos/selfie2.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(63,6,13,.75) 0%,rgba(63,6,13,.35) 45%,rgba(63,6,13,.15) 65%,rgba(63,6,13,.6) 100%);"></div>
+  <div style="position:relative;z-index:2;padding:28px 26px 0;text-align:center;">
+    <h1 class="title" style="font-size:42px;line-height:.94;color:#F7E9A8;text-transform:uppercase;letter-spacing:-1px;">Cria o hábito<br>de dar bom dia<br>assim nos stories</h1>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:44px;z-index:2;text-align:center;">
+    <div class="body" style="display:inline-block;background:#F7E9A8;color:#5E0B15;font-size:22px;padding:8px 16px;border-radius:12px;">uma ideia para cada dia da semana</div>
+  </div><div class="body" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:16px;color:#F7E9A8;opacity:.8;z-index:3;">@catiacreator</div></div><div class="slide"><div style="position:absolute;inset:0;z-index:0;background-color:#5E0B15;
+      background-image:radial-gradient(rgba(247,233,168,.16) 1.3px,transparent 1.4px);background-size:14px 14px;"></div>
+  <div style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 30px 30px;text-align:center;">
+    <h2 class="title" style="font-size:40px;color:#F7E9A8;line-height:1;">Porque é que o bom dia funciona?</h2>
+    <div class="body" style="margin-top:16px;font-size:23px;line-height:1.1;color:#F7E9A8;">Quem te vê todas as manhãs começa a contar contigo. Como o café da mesma pastelaria: não é o melhor da cidade, é o que já faz parte do dia.</div>
+    <div class="body" style="margin-top:18px;background:#F7E9A8;color:#5E0B15;font-size:22px;line-height:1.05;padding:10px 16px;border-radius:12px;">Não é sobre publicar mais. É sobre aparecer sempre à mesma hora.</div>
+  </div><div class="body" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:16px;color:#F7E9A8;opacity:.8;z-index:3;">@catiacreator</div></div><div class="slide"><div style="position:absolute;inset:0;z-index:0;background-color:#5E0B15;
+      background-image:radial-gradient(rgba(247,233,168,.16) 1.3px,transparent 1.4px);background-size:14px 14px;"></div>
+  <div style="position:relative;z-index:2;height:100%;display:flex;align-items:center;gap:18px;padding:0 24px 30px;">
+    <div style="flex:1;">
+      <div class="body" style="display:inline-block;background:#F7E9A8;color:#5E0B15;font-size:18px;padding:4px 12px;border-radius:8px;">Segunda</div>
+      <h2 class="title" style="margin-top:12px;font-size:36px;line-height:.98;color:#F7E9A8;">Bom dia com intenção</h2>
+      <div class="body" style="margin-top:12px;font-size:20px;line-height:1.1;color:#F7E9A8;opacity:.92;">Mostra o teu café e diz o que queres fazer esta semana. Depois devolve a pergunta.</div>
+    </div>
+    <div style="width:168px;height:344px;border-radius:26px;background:#111;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px #F7E9A8;flex-shrink:0;position:relative;">
+      <div style="width:100%;height:100%;border-radius:21px;overflow:hidden;position:relative;background:#3F060D;"><img src="fotos/cafe.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35));"></div>
+      <div style="position:absolute;top:30px;left:8px;right:8px;text-align:center;font-family:'Inter',sans-serif;font-weight:700;font-size:11px;line-height:1.25;color:#FFFFFF;text-shadow:0 1px 4px rgba(0,0,0,.5);">Bom dia ☀️<br>Esta semana quero acabar aquilo que adio há meses.</div>
+      <div style="position:absolute;bottom:22px;left:8px;right:8px;display:flex;justify-content:center;"><div style="width:112px;background:#FFFFFF;border-radius:9px;padding:8px 6px 5px;font-family:'Inter',sans-serif;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.3);">
+      <div style="font-size:7.5px;color:#222;line-height:1.3;">E tu, o que queres fazer esta semana?</div>
+      <div style="margin-top:4px;background:#ECECEC;border-radius:4px;padding:3px;font-size:6px;color:#777;">Escreve aqui…</div></div></div>
+        <div style="position:absolute;top:6px;left:8px;right:8px;display:flex;gap:3px;">
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.95);border-radius:2px;"></div>
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.45);border-radius:2px;"></div>
+        </div>
+      </div>
+      <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:40px;height:11px;border-radius:8px;background:#111;"></div>
+    </div>
+  </div><div class="body" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:16px;color:#F7E9A8;opacity:.8;z-index:3;">@catiacreator</div></div><div class="slide"><div style="position:absolute;inset:0;z-index:0;background-color:#5E0B15;
+      background-image:radial-gradient(rgba(247,233,168,.16) 1.3px,transparent 1.4px);background-size:14px 14px;"></div>
+  <div style="position:relative;z-index:2;height:100%;display:flex;align-items:center;gap:18px;padding:0 24px 30px;">
+    <div style="flex:1;">
+      <div class="body" style="display:inline-block;background:#F7E9A8;color:#5E0B15;font-size:18px;padding:4px 12px;border-radius:8px;">Terça</div>
+      <h2 class="title" style="margin-top:12px;font-size:36px;line-height:.98;color:#F7E9A8;">Bom dia com bastidores</h2>
+      <div class="body" style="margin-top:12px;font-size:20px;line-height:1.1;color:#F7E9A8;opacity:.92;">Mostra onde estás e deixa um pouco de mistério sobre o que estás a preparar.</div>
+    </div>
+    <div style="width:168px;height:344px;border-radius:26px;background:#111;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px #F7E9A8;flex-shrink:0;position:relative;">
+      <div style="width:100%;height:100%;border-radius:21px;overflow:hidden;position:relative;background:#3F060D;"><img src="fotos/carro.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35));"></div>
+      <div style="position:absolute;top:30px;left:8px;right:8px;text-align:center;font-family:'Inter',sans-serif;font-weight:700;font-size:11px;line-height:1.25;color:#FFFFFF;text-shadow:0 1px 4px rgba(0,0,0,.5);">Bom dia 🚗<br>A caminho de gravar uma coisa que vais adorar.</div>
+      <div style="position:absolute;bottom:22px;left:8px;right:8px;display:flex;justify-content:center;"><div style="width:112px;border-radius:10px;overflow:hidden;background:#FFFFFF;font-family:'Inter',sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.3);">
+      <div style="background:#3F060D;color:#F7E9A8;font-weight:700;font-size:7.5px;text-align:center;padding:5px;">Adivinhas o que é?</div>
+      <div style="padding:4px;display:flex;flex-direction:column;gap:3px;font-size:7.5px;font-weight:600;color:#222;">
+        <div style="background:#EFEFF2;border-radius:6px;padding:5px 7px;">Um Reel novo</div><div style="background:#EFEFF2;border-radius:6px;padding:5px 7px;">Uma surpresa</div></div></div></div>
+        <div style="position:absolute;top:6px;left:8px;right:8px;display:flex;gap:3px;">
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.95);border-radius:2px;"></div>
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.45);border-radius:2px;"></div>
+        </div>
+      </div>
+      <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:40px;height:11px;border-radius:8px;background:#111;"></div>
+    </div>
+  </div><div class="body" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:16px;color:#F7E9A8;opacity:.8;z-index:3;">@catiacreator</div></div><div class="slide"><div style="position:absolute;inset:0;z-index:0;background-color:#5E0B15;
+      background-image:radial-gradient(rgba(247,233,168,.16) 1.3px,transparent 1.4px);background-size:14px 14px;"></div>
+  <div style="position:relative;z-index:2;height:100%;display:flex;align-items:center;gap:18px;padding:0 24px 30px;">
+    <div style="flex:1;">
+      <div class="body" style="display:inline-block;background:#F7E9A8;color:#5E0B15;font-size:18px;padding:4px 12px;border-radius:8px;">Quarta</div>
+      <h2 class="title" style="margin-top:12px;font-size:36px;line-height:.98;color:#F7E9A8;">Bom dia com uma dica</h2>
+      <div class="body" style="margin-top:12px;font-size:20px;line-height:1.1;color:#F7E9A8;opacity:.92;">Uma dica do teu tema numa só frase. Pequena o suficiente para caber numa manhã.</div>
+    </div>
+    <div style="width:168px;height:344px;border-radius:26px;background:#111;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px #F7E9A8;flex-shrink:0;position:relative;">
+      <div style="width:100%;height:100%;border-radius:21px;overflow:hidden;position:relative;background:#3F060D;"><div style="position:absolute;inset:0;background:#5E0B15;"></div>
+      <div style="position:absolute;top:30px;left:8px;right:8px;text-align:center;font-family:'Inter',sans-serif;font-weight:700;font-size:11px;line-height:1.25;color:#FFFFFF;text-shadow:0 1px 4px rgba(0,0,0,.5);">Bom dia ✨<br>Dica de quarta: grava 3 vídeos de uma vez e ganhas a semana.</div>
+      <div style="position:absolute;bottom:22px;left:8px;right:8px;display:flex;justify-content:center;"><div style="width:112px;background:#FFFFFF;border-radius:9px;padding:7px 8px;font-family:'Inter',sans-serif;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.3);">
+      <div style="font-size:7.5px;font-weight:700;color:#222;">Útil?</div>
+      <div style="margin-top:6px;height:4px;border-radius:3px;background:linear-gradient(90deg,#5E0B15,#F2A0B0);position:relative;">
+        <span style="position:absolute;left:62%;top:-8px;font-size:14px;">🔥</span></div></div></div>
+        <div style="position:absolute;top:6px;left:8px;right:8px;display:flex;gap:3px;">
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.95);border-radius:2px;"></div>
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.45);border-radius:2px;"></div>
+        </div>
+      </div>
+      <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:40px;height:11px;border-radius:8px;background:#111;"></div>
+    </div>
+  </div><div class="body" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:16px;color:#F7E9A8;opacity:.8;z-index:3;">@catiacreator</div></div><div class="slide"><div style="position:absolute;inset:0;z-index:0;background-color:#5E0B15;
+      background-image:radial-gradient(rgba(247,233,168,.16) 1.3px,transparent 1.4px);background-size:14px 14px;"></div>
+  <div style="position:relative;z-index:2;height:100%;display:flex;align-items:center;gap:18px;padding:0 24px 30px;">
+    <div style="flex:1;">
+      <div class="body" style="display:inline-block;background:#F7E9A8;color:#5E0B15;font-size:18px;padding:4px 12px;border-radius:8px;">Quinta</div>
+      <h2 class="title" style="margin-top:12px;font-size:36px;line-height:.98;color:#F7E9A8;">Bom dia com uma pergunta leve</h2>
+      <div class="body" style="margin-top:12px;font-size:20px;line-height:1.1;color:#F7E9A8;opacity:.92;">Uma escolha simples entre duas coisas. Responder custa um toque.</div>
+    </div>
+    <div style="width:168px;height:344px;border-radius:26px;background:#111;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px #F7E9A8;flex-shrink:0;position:relative;">
+      <div style="width:100%;height:100%;border-radius:21px;overflow:hidden;position:relative;background:#3F060D;"><img src="fotos/selfie3.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35));"></div>
+      <div style="position:absolute;top:30px;left:8px;right:8px;text-align:center;font-family:'Inter',sans-serif;font-weight:700;font-size:11px;line-height:1.25;color:#FFFFFF;text-shadow:0 1px 4px rgba(0,0,0,.5);">Bom dia de Paris 🇫🇷<br>Pergunta séria para começar o dia:</div>
+      <div style="position:absolute;bottom:22px;left:8px;right:8px;display:flex;justify-content:center;"><div style="width:112px;border-radius:10px;overflow:hidden;background:#FFFFFF;font-family:'Inter',sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.3);">
+      <div style="background:#3F060D;color:#F7E9A8;font-weight:700;font-size:7.5px;text-align:center;padding:5px;">Croissant ou pastel de nata?</div>
+      <div style="padding:4px;display:flex;flex-direction:column;gap:3px;font-size:7.5px;font-weight:600;color:#222;">
+        <div style="background:#EFEFF2;border-radius:6px;padding:5px 7px;">Croissant</div><div style="background:#EFEFF2;border-radius:6px;padding:5px 7px;">Pastel de nata</div></div></div></div>
+        <div style="position:absolute;top:6px;left:8px;right:8px;display:flex;gap:3px;">
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.95);border-radius:2px;"></div>
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.45);border-radius:2px;"></div>
+        </div>
+      </div>
+      <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:40px;height:11px;border-radius:8px;background:#111;"></div>
+    </div>
+  </div><div class="body" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:16px;color:#F7E9A8;opacity:.8;z-index:3;">@catiacreator</div></div><div class="slide"><div style="position:absolute;inset:0;z-index:0;background-color:#5E0B15;
+      background-image:radial-gradient(rgba(247,233,168,.16) 1.3px,transparent 1.4px);background-size:14px 14px;"></div>
+  <div style="position:relative;z-index:2;height:100%;display:flex;align-items:center;gap:18px;padding:0 24px 30px;">
+    <div style="flex:1;">
+      <div class="body" style="display:inline-block;background:#F7E9A8;color:#5E0B15;font-size:18px;padding:4px 12px;border-radius:8px;">Sexta</div>
+      <h2 class="title" style="margin-top:12px;font-size:36px;line-height:.98;color:#F7E9A8;">Bom dia com uma conquista</h2>
+      <div class="body" style="margin-top:12px;font-size:20px;line-height:1.1;color:#F7E9A8;opacity:.92;">Partilha uma coisa boa da semana, por mais pequena que seja, e pede a deles.</div>
+    </div>
+    <div style="width:168px;height:344px;border-radius:26px;background:#111;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px #F7E9A8;flex-shrink:0;position:relative;">
+      <div style="width:100%;height:100%;border-radius:21px;overflow:hidden;position:relative;background:#3F060D;"><img src="fotos/carro2.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35));"></div>
+      <div style="position:absolute;top:30px;left:8px;right:8px;text-align:center;font-family:'Inter',sans-serif;font-weight:700;font-size:11px;line-height:1.25;color:#FFFFFF;text-shadow:0 1px 4px rgba(0,0,0,.5);">Bom dia 🙌<br>A melhor coisa desta semana: voltei a gravar sem medo.</div>
+      <div style="position:absolute;bottom:22px;left:8px;right:8px;display:flex;justify-content:center;"><div style="width:112px;background:#FFFFFF;border-radius:9px;padding:8px 6px 5px;font-family:'Inter',sans-serif;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.3);">
+      <div style="font-size:7.5px;color:#222;line-height:1.3;">Conta-me uma coisa boa da tua semana</div>
+      <div style="margin-top:4px;background:#ECECEC;border-radius:4px;padding:3px;font-size:6px;color:#777;">Escreve aqui…</div></div></div>
+        <div style="position:absolute;top:6px;left:8px;right:8px;display:flex;gap:3px;">
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.95);border-radius:2px;"></div>
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.45);border-radius:2px;"></div>
+        </div>
+      </div>
+      <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:40px;height:11px;border-radius:8px;background:#111;"></div>
+    </div>
+  </div><div class="body" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:16px;color:#F7E9A8;opacity:.8;z-index:3;">@catiacreator</div></div><div class="slide"><div style="position:absolute;inset:0;z-index:0;background-color:#5E0B15;
+      background-image:radial-gradient(rgba(247,233,168,.16) 1.3px,transparent 1.4px);background-size:14px 14px;"></div>
+  <div style="position:relative;z-index:2;height:100%;display:flex;align-items:center;gap:18px;padding:0 24px 30px;">
+    <div style="flex:1;">
+      <div class="body" style="display:inline-block;background:#F7E9A8;color:#5E0B15;font-size:18px;padding:4px 12px;border-radius:8px;">Sábado</div>
+      <h2 class="title" style="margin-top:12px;font-size:36px;line-height:.98;color:#F7E9A8;">Bom dia sem pressa</h2>
+      <div class="body" style="margin-top:12px;font-size:20px;line-height:1.1;color:#F7E9A8;opacity:.92;">Nada de trabalho. Uma foto do teu sábado e uma música. A tua presença também conta.</div>
+    </div>
+    <div style="width:168px;height:344px;border-radius:26px;background:#111;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px #F7E9A8;flex-shrink:0;position:relative;">
+      <div style="width:100%;height:100%;border-radius:21px;overflow:hidden;position:relative;background:#3F060D;"><img src="fotos/selfie2.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35));"></div>
+      <div style="position:absolute;top:30px;left:8px;right:8px;text-align:center;font-family:'Inter',sans-serif;font-weight:700;font-size:11px;line-height:1.25;color:#FFFFFF;text-shadow:0 1px 4px rgba(0,0,0,.5);">Bom dia, sábado 🤍</div>
+      <div style="position:absolute;bottom:22px;left:8px;right:8px;display:flex;justify-content:center;"><div style="background:#FFFFFF;border-radius:8px;padding:5px 8px;font-family:'Inter',sans-serif;font-size:7.5px;font-weight:600;color:#222;box-shadow:0 3px 10px rgba(0,0,0,.3);">🎵 A música da tua manhã</div></div>
+        <div style="position:absolute;top:6px;left:8px;right:8px;display:flex;gap:3px;">
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.95);border-radius:2px;"></div>
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.45);border-radius:2px;"></div>
+        </div>
+      </div>
+      <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:40px;height:11px;border-radius:8px;background:#111;"></div>
+    </div>
+  </div><div class="body" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:16px;color:#F7E9A8;opacity:.8;z-index:3;">@catiacreator</div></div><div class="slide"><div style="position:absolute;inset:0;z-index:0;background-color:#5E0B15;
+      background-image:radial-gradient(rgba(247,233,168,.16) 1.3px,transparent 1.4px);background-size:14px 14px;"></div>
+  <div style="position:relative;z-index:2;height:100%;display:flex;align-items:center;gap:18px;padding:0 24px 30px;">
+    <div style="flex:1;">
+      <div class="body" style="display:inline-block;background:#F7E9A8;color:#5E0B15;font-size:18px;padding:4px 12px;border-radius:8px;">Domingo</div>
+      <h2 class="title" style="margin-top:12px;font-size:36px;line-height:.98;color:#F7E9A8;">Bom dia com uma palavra</h2>
+      <div class="body" style="margin-top:12px;font-size:20px;line-height:1.1;color:#F7E9A8;opacity:.92;">Fecha a semana a pedir uma só palavra para a semana que vem. É fácil e muita gente responde.</div>
+    </div>
+    <div style="width:168px;height:344px;border-radius:26px;background:#111;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px #F7E9A8;flex-shrink:0;position:relative;">
+      <div style="width:100%;height:100%;border-radius:21px;overflow:hidden;position:relative;background:#3F060D;"><div style="position:absolute;inset:0;background:#F7E9A8;"></div>
+      <div style="position:absolute;top:30px;left:8px;right:8px;text-align:center;font-family:'Inter',sans-serif;font-weight:700;font-size:11px;line-height:1.25;color:#FFFFFF;text-shadow:0 1px 4px rgba(0,0,0,.5);"><span style="color:#5E0B15;text-shadow:none;">Bom dia, domingo ☕<br>Uma palavra para a semana que vem?</span></div>
+      <div style="position:absolute;bottom:22px;left:8px;right:8px;display:flex;justify-content:center;"><div style="width:112px;background:#FFFFFF;border-radius:9px;padding:8px 6px 5px;font-family:'Inter',sans-serif;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.3);">
+      <div style="font-size:7.5px;color:#222;line-height:1.3;">A minha palavra é…</div>
+      <div style="margin-top:4px;background:#ECECEC;border-radius:4px;padding:3px;font-size:6px;color:#777;">Escreve aqui…</div></div></div>
+        <div style="position:absolute;top:6px;left:8px;right:8px;display:flex;gap:3px;">
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.95);border-radius:2px;"></div>
+          <div style="flex:1;height:2px;background:rgba(255,255,255,.45);border-radius:2px;"></div>
+        </div>
+      </div>
+      <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:40px;height:11px;border-radius:8px;background:#111;"></div>
+    </div>
+  </div><div class="body" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:16px;color:#F7E9A8;opacity:.8;z-index:3;">@catiacreator</div></div><div class="slide">
+  <img src="fotos/selfie3.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(63,6,13,.2) 0%,rgba(63,6,13,.45) 45%,rgba(63,6,13,.85) 100%);"></div>
+  <div style="position:absolute;left:0;right:0;bottom:18px;z-index:2;padding:0 26px;text-align:center;">
+    <div class="body" style="font-size:26px;line-height:1;color:#F7E9A8;">Começa amanhã de manhã. Uma story chega.</div>
+    <div style="margin-top:10px;display:flex;justify-content:center;gap:10px;">
+      <span class="title" style="font-size:28px;background:#F7E9A8;color:#5E0B15;padding:5px 14px;border-radius:10px;">Guarda</span>
+      <span class="title" style="font-size:28px;border:2px solid #F7E9A8;color:#F7E9A8;padding:3px 14px;border-radius:10px;">Partilha</span>
+    </div>
+    <div class="body" style="margin-top:8px;font-size:20px;color:#F7E9A8;">e segue @catiacreator para mais ideias</div>
+  </div></div></div></div>
+  <div class="ig-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="ig-caption"><b>catiacreator</b> Um bom dia nos stories, todos os dias, à mesma hora. Guarda e começa amanhã.</div>
+</div>
+<script>
+const track=document.querySelector('.carousel-track'),dots=[...document.querySelectorAll('.ig-dots span')];let i=0,x0=null;
+function go(n){i=Math.max(0,Math.min(9,n));track.style.transform=`translateX(${-i*420}px)`;dots.forEach((d,k)=>d.classList.toggle('on',k===i));}
+const vp=document.querySelector('.carousel-viewport');
+vp.addEventListener('pointerdown',e=>x0=e.clientX);
+vp.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;if(dx<-30)go(i+1);else if(dx>30)go(i-1);x0=null;});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);});
+go(0);
+</script></body></html>
