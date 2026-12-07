@@ -3,9 +3,10 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_2yULu454DMQyBpyugCISFVtgdQ1/"
-FOTO_CARRO = CDN + "hf_20261207_081911_4717e2ce-68cc-4ecf-9514-be85fa7566d1.png"
-FOTO_CAFE = CDN + "hf_20261207_081915_a38e975d-a04e-4878-b6fb-a3a18ffc4082.png"
-FOTO_QUARTO = CDN + "hf_20261207_081919_290f28e8-d849-46e2-9554-7159aff3b6da.png"
+FOTO_CARRO = "fotos/carro2.jpg"
+FOTO_CARRO_B = "fotos/carro.jpg"
+FOTO_CAFE = "fotos/cafe.jpg"
+FOTO_QUARTO = "fotos/quarto.jpg"
 
 RED = "#5E0B15"      # vermelho escuro
 RED_DEEP = "#3F060D"
@@ -21,7 +22,7 @@ BODY = "'GioFont','Instrument Serif',serif"
 def photo_bg(url, pos="center"):
     return f"""
     <img src="{url}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos};z-index:0;">
-    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(63,6,13,.35) 0%,rgba(63,6,13,.55) 55%,rgba(63,6,13,.7) 100%);"></div>"""
+    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(63,6,13,.45) 0%,rgba(63,6,13,.62) 50%,rgba(63,6,13,.78) 100%);"></div>"""
 
 
 def dots_bg():
@@ -76,7 +77,7 @@ slides.append(f"""<div class="slide">{dots_bg()}
   </div></div>""")
 
 # 3 — Story 2 (foto)
-slides.append(f"""<div class="slide">{photo_bg(FOTO_CARRO)}
+slides.append(f"""<div class="slide">{photo_bg(FOTO_CARRO_B)}
   <div style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 22px 44px;text-align:center;">
     <h2 class="title" style="font-size:40px;color:{BUTTER};margin:0;">Story 2:</h2>
     <div class="body" style="margin-top:8px;font-size:27px;line-height:1;color:{BUTTER};">Foto de um momento qualquer a meio do dia: a almoçar, no carro, a trabalhar</div>
@@ -89,7 +90,7 @@ slides.append(f"""<div class="slide">{photo_bg(FOTO_CARRO)}
   </div>{handle()}</div>""")
 
 # 4 — Porque funciona (foto)
-slides.append(f"""<div class="slide">{photo_bg(FOTO_CARRO)}
+slides.append(f"""<div class="slide">{photo_bg(FOTO_CARRO_B)}
   <div style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 22px 44px;text-align:center;">
     <div class="body" style="background:{BUTTER};color:{RED};font-size:20px;line-height:1.05;padding:9px 14px;border-radius:12px;">Antes de te explicar porque é que funciona, toca duas vezes no ecrã ❤️</div>
     <h2 class="title" style="margin:18px 0 0;font-size:40px;color:{BUTTER};">Porque é que funciona?</h2>
@@ -119,7 +120,7 @@ slides.append(f"""<div class="slide">{dots_bg()}
 
 # 6 — CTA (foto)
 slides.append(f"""<div class="slide">{photo_bg(FOTO_CARRO)}
-  <div style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 22px 44px;text-align:center;">
+  <div style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 22px 58px;text-align:center;">
     <div class="body" style="font-size:32px;line-height:1;color:{BUTTER};">Queres mais 3 sequências como esta para o resto da semana?</div>
     <div style="margin-top:20px;display:flex;align-items:center;gap:12px;">
       <span class="title" style="font-size:42px;color:{BUTTER};text-transform:uppercase;">Comenta:</span>

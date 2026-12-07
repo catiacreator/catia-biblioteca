@@ -2,12 +2,13 @@
 
 Adaptação para o @catiacreator do carrossel de 6 slides da @vanedigitalcoach (24 out 2026).
 
+- **Slides prontos a publicar (1080×1350):** pasta `slides/` (01.png a 06.png).
 - **Abrir:** `index.html` no browser (desliza com o rato ou as setas do teclado). Gerado por `build.py`.
 - **Cores:** vermelho escuro `#5E0B15`, amarelo manteiga `#F7E9A8`, branco.
 - **Slides de foto (1, 3, 4, 6):** a tua foto no carro com casaco rosa e vermelho e óculos gatinho, com o texto em amarelo manteiga.
 - **Slides 2 e 5:** fundo vermelho escuro pontilhado, detalhes em amarelo manteiga e a foto da story dentro de um mockup de iPhone.
 - **Fontes:** títulos em Advercase, texto na fonte da Gio. Enquanto os ficheiros não estiverem em `fonts/Advercase.otf` e `fonts/GioFont.otf`, aparece a Instrument Serif.
-- **Fotos (Higgsfield, personagem "Cátia Creator 2"):** carro `4717e2ce…` (alternativa `a0d27a46…`), café `a38e975d…` (alternativa `6da1d990…`), quarto `290f28e8…`.
+- **Fotos (Higgsfield, personagem "Cátia Creator 2"), na pasta `fotos/`:** `carro2.jpg` (capa e CTA), `carro.jpg` (slides 3 e 4), `cafe.jpg` (story 1), `quarto.jpg` (story 3); `cafe2.jpg` é alternativa.
 
 ## Texto dos slides
 
