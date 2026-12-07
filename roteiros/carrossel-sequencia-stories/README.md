@@ -8,7 +8,7 @@ Adaptação para o @catiacreator do carrossel de 6 slides da @vanedigitalcoach (
 - **Slides de foto (1, 3, 4, 6):** a tua foto no carro com casaco rosa e vermelho e óculos gatinho, com o texto em amarelo manteiga.
 - **Slides 2 e 5:** fundo vermelho escuro pontilhado, detalhes em amarelo manteiga e a foto da story dentro de um mockup de iPhone.
 - **Fontes:** títulos em Advercase, texto na fonte da Gio. Enquanto os ficheiros não estiverem em `fonts/Advercase.otf` e `fonts/GioFont.otf`, aparece a Instrument Serif.
-- **Fotos (Higgsfield, personagem "Cátia Creator 2"), na pasta `fotos/`:** `carro2.jpg` (capa e CTA), `carro.jpg` (slides 3 e 4), `cafe.jpg` (story 1), `quarto.jpg` (story 3); `cafe2.jpg` é alternativa.
+- **Fotos (Higgsfield, elemento "Catia", com óculos de sol), na pasta `fotos/`:** `carro2.jpg` (capa e CTA), `carro.jpg` (slides 3 e 4), `cafe.jpg` (story 1), `quarto.jpg` (story 3).
 
 ## Texto dos slides
 
