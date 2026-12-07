@@ -25,3 +25,4 @@ Arquivo de publicações de referência do @catiacreator: texto de cada slide, m
 | Roteiro | Formato | Base |
 |---|---|---|
 | [O algoritmo de 2027 acabou de ser exposto](roteiros/carrossel-algoritmo-2027-exposto.md) | Carrossel · 10 slides | Sequela do post de 2026, com pesquisa de nov 2026 |
+| [Teste: Reel de ancoragem](roteiros/reel-ancoragem-teste.md) | Reel · 3 roteiros de teste | Formato do @ochrisprado (história real → ponte → lição → partilha) |
