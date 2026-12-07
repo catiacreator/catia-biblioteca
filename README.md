@@ -27,3 +27,4 @@ Arquivo de publicações de referência do @catiacreator: texto de cada slide, m
 | [O algoritmo de 2027 acabou de ser exposto](roteiros/carrossel-algoritmo-2027-exposto.md) | Carrossel · 10 slides | Sequela do post de 2026, com pesquisa de nov 2026 |
 | [Teste: Reel de ancoragem](roteiros/reel-ancoragem-teste.md) | Reel · 3 roteiros de teste | Formato do @ochrisprado (história real → ponte → lição → partilha) |
 | [Amanhã, publica esta sequência de stories](roteiros/carrossel-sequencia-stories/README.md) | Carrossel · 6 slides (HTML) | Adaptação do carrossel da @vanedigitalcoach, cores vermelho escuro + amarelo manteiga |
+| [Cria o hábito de dar bom dia assim nos stories](roteiros/carrossel-bom-dia-stories/README.md) | Carrossel · 10 slides | Inspirado na @keniabittencourtt, com foto na Torre Eiffel |
