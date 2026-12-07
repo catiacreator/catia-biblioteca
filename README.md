@@ -25,3 +25,4 @@ Arquivo de publicações de referência do @catiacreator: texto de cada slide, m
 | Roteiro | Formato | Base |
 |---|---|---|
 | [O algoritmo de 2027 acabou de ser exposto](roteiros/carrossel-algoritmo-2027-exposto.md) | Carrossel · 10 slides | Sequela do post de 2026, com pesquisa de nov 2026 |
+| [Série "Muse": o agente pessoal da Meta](roteiros/serie-muse/README.md) | 15 carrosséis · 8 a 12 slides | O que é, WhatsApp, Gmail, Instagram, criar posts e prompts, com pesquisa de dez 2026 |
