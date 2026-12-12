@@ -9,7 +9,8 @@ Foto em ecrã inteiro com pouco texto em Poppins (destaque a negrito em amarelo 
 - Gerar: `python3 tay.py fotos/fato.jpg fotos/tweed.jpg fotos/selfie.jpg [computador.jpg] [bastidor.jpg]`
 - PNG finais 1080×1350: pasta [tay/](tay/)
 - Exportar de novo: `node exportar.js export tay`
-- Os slides 3 e 9 ainda repetem fotos: ficam para as 2 fotos geradas (tu ao computador, tu a gravar um bastidor).
+- Gerar: `python3 tay.py fotos/fato.jpg fotos/tweed.jpg fotos/selfie.jpg fotos/geradas/01-computador.jpg fotos/geradas/02-bastidor.jpg`
+- Banco de fotos geradas (GPT Image 2.6 via Higgsfield, já com filtro): [fotos/geradas/](fotos/geradas/) · [grid-fotos-geradas.png](grid-fotos-geradas.png). Prompts em [prompts-fotos.md](prompts-fotos.md).
 
 ## Primeiras explorações
 

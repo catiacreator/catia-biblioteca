@@ -116,7 +116,7 @@ SLIDES = [
             "<li>cria original (ou usa collab e remix)</li><li>legendas com o que o teu cliente pesquisa</li>"
             "<li>faz conteúdo que dê vontade de enviar</li><li>aparece: cara, voz, bastidores</li>"
             "<li>diz quando usas IA</li><li>testa ideias com Reels de teste</li></ul>",
-            "left:40px;right:40px;bottom:46px"),
+            "left:40px;right:40px;top:76px"),
 
     # 10 sólido rosa — CTA
     solido(ROSA)
