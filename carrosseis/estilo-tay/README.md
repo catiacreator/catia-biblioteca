@@ -5,7 +5,8 @@
 Foto em ecrã inteiro com pouco texto em Poppins (destaque a negrito em amarelo manteiga, resto em branco fino), alternada com slides de fundo sólido (castanho, vermelho escuro, rosa claro). Sem barra de progresso nem setas, como nos posts dela.
 
 - Pré-visualização: [grid-tay.png](grid-tay.png) · abrir: [tay.html](tay.html)
-- Gerar: `python3 tay.py fato.png tweed.png selfie.png [computador.png] [bastidor.png]`
+- Filtro de filme: `python3 filtro.py foto.png fotos/foto.jpg` (já aplicado em `fotos/`)
+- Gerar: `python3 tay.py fotos/fato.jpg fotos/tweed.jpg fotos/selfie.jpg [computador.jpg] [bastidor.jpg]`
 - PNG finais 1080×1350: pasta [tay/](tay/)
 - Exportar de novo: `node exportar.js export tay`
 - Os slides 3 e 9 ainda repetem fotos: ficam para as 2 fotos geradas (tu ao computador, tu a gravar um bastidor).

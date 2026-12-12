@@ -33,3 +33,4 @@ Combinações: castanho → manteiga + rosa · vermelho → branco + rosa · ros
 ## Fotos
 - Fotos tuas, luz quente e natural, ar de filme (esplanada, jardim, casa, bastidores).
 - Em ecrã inteiro, sem molduras.
+- Passar sempre pelo filtro de filme (`carrosseis/estilo-tay/filtro.py`): menos saturação, meios-tons escuros, pretos lavados, tons âmbar, vinheta e grão.
