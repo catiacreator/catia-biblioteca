@@ -136,6 +136,12 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .rd i{flex:none;width:10px;height:10px;border:1.2px solid #AEAEAE;border-radius:50%;margin-top:2px}
 .slide .mk{font-family:'Crimson Pro',Georgia,serif;color:#1E1A17;font-weight:400;letter-spacing:-.2px}
 .slide .mk .hl{color:inherit;font-weight:inherit;background:linear-gradient(transparent 22%,#BFE3A1 22%,#BFE3A1 88%,transparent 88%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.slide .hv{font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+.slide .tg{display:inline-block;background:#E3B3B5;color:#2A1A17;font-weight:600;padding:1px 4px 2px;line-height:1.1}
+.slide .ul{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.slide .row{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.slide .ital .hl{font-style:italic;font-weight:400}
+.slide .jt{text-align:justify;text-align-last:left;hyphens:auto}
 .slide .kw{font-weight:700;letter-spacing:-.5px;line-height:1}
 .slide .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffffff88;font-size:13px}
 /* roteiro */
@@ -402,6 +408,7 @@ dialog::backdrop{background:#1a0e09aa}
 <script src="prontos.js"></script>
 <script src="prontos-luiza.js"></script>
 <script src="prontos-carta.js"></script>
+<script src="prontos-isabella.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -431,9 +438,9 @@ const LUZES = ['Escuro quente','Dourado','Luz de dia','Frio','Preto e branco'];
 const ALVO_T = {'Retrato':27,'Em ação':31,'Ambiente':37,'Prova':5};
 const ALVO_L = {'Escuro quente':46,'Dourado':37,'Luz de dia':0,'Frio':12,'Preto e branco':5};
 
-const BG = {castanho:'#3B2418', vermelho:'#5E1420', preto:'#150F0D', branco:'#FFFFFF', creme:'#F1ECE4', rosa:'#F2D6D3', rosaforte:'#E77FA8'};
-const BGN = {castanho:'Castanho', vermelho:'Vermelho escuro', preto:'Preto', branco:'Branco', creme:'Creme', rosa:'Rosa claro', rosaforte:'Rosa forte'};
-const DARK = {castanho:1, vermelho:1, preto:1};
+const BG = {castanho:'#3B2418', vermelho:'#5E1420', bordo:'#7A2633', preto:'#150F0D', branco:'#FFFFFF', creme:'#F1ECE4', rosa:'#F2D6D3', rosaforte:'#E77FA8'};
+const BGN = {castanho:'Castanho', vermelho:'Vermelho escuro', bordo:'Bordô', preto:'Preto', branco:'Branco', creme:'Creme', rosa:'Rosa claro', rosaforte:'Rosa forte'};
+const DARK = {castanho:1, vermelho:1, bordo:1, preto:1};
 const tone = f => DARK[f] ? {tx:'#FFFFFF', sub:'#F2D6D3', hl:'#F7E59B'} :
   f === 'rosaforte' ? {tx:'#2E1B12', sub:'#2E1B12', hl:'#5E1420'} :
   f === 'rosa' ? {tx:'#3A2414', sub:'#150F0D', hl:'#5E1420'} : {tx:'#3A2414', sub:'#3A2414', hl:'#C2457A'};
@@ -452,9 +459,14 @@ const L = {
  notas:  {n:'Notas + escolha', fundo:1, a:'Frase marcada', b:'Pergunta', c:'Opções (uma por linha)', h:'Fundo branco, uma frase marcada a amarelo como nas Notas do iPhone, uma pergunta e opções com bolinhas.'},
  lista:  {n:'Lista de bolinhas', fundo:1, a:'Itens (um por linha)', b:'Nota final (opcional)', h:'Fundo branco e uma lista curta com bolinhas, como uma checklist.'},
  marca:  {n:'Frase serifada', fundo:1, a:'Frase (as palavras entre ** ficam marcadas a verde)', h:'Fundo creme, letra de livro e as primeiras palavras marcadas a verde. Bom para fechar.'},
+ etiqueta:{n:'Etiquetas rosa', foto:1, a:'Palavras em etiquetas (uma linha por linha)', b:'Texto de baixo, sublinhado', h:'Foto engraçada ou vintage, palavras soltas em caixinhas rosa e uma frase branca sublinhada em baixo. Repete as mesmas etiquetas em todos os slides (ex.: «não é / normal,»).'},
+ espalhado:{n:'Palavras espalhadas', foto:1, a:'Frase (cada linha espalha-se de ponta a ponta; **negrito**)', h:'Frase curta em branco, palavra a palavra, espalhada por cima da foto.'},
+ justificado:{n:'Texto justificado', fundo:1, a:'Nota de cima, sublinhada (opcional)', b:'Texto grande (**negrito**)', h:'Fundo creme ou branco, letra grande justificada com partes a negrito.'},
+ aspas:  {n:'Citação bordô', fundo:1, a:'Citação (as palavras entre ** ficam em itálico)', b:'Fonte, sublinhada (opcional)', h:'Fundo vinho, citação pequena em serifa rosa com aspas grandes.'},
+ sublinhado:{n:'Título sublinhado', foto:1, a:'Título (repete em todos os slides)', b:'Texto de baixo, sublinhado', h:'Título branco grande com uma linha por baixo e frase sublinhada em baixo. O título repete-se em todos os slides.'},
  cta:    {n:'Palavra-chave', fundo:1, a:'Frase antes', b:'PALAVRA', c:'O que a pessoa recebe', h:'Último slide: "Comenta PALAVRA". Dá muitos mais comentários do que "link na bio".'}
 };
-const SOLID = {liso:1, citacao:1, prova:1, cta:1, notas:1, lista:1, marca:1};
+const SOLID = {liso:1, citacao:1, prova:1, cta:1, notas:1, lista:1, marca:1, justificado:1, aspas:1};
 
 /* ---------- modelos ---------- */
 const S = (l, o) => Object.assign({id:uid(), l, foto:null, fy:35, esc:30, fundo:'castanho', a:'', b:'', c:''}, o);
@@ -640,6 +652,38 @@ function slideHTML(s) {
     case 'marca':
       bg = BG[s.fundo] || '#F1ECE4';
       h = hlCss('#1E1A17') + blk(`<p class="mk" data-f="a" style="font-size:${25 * fit(s.a, 70)}px;line-height:1.14">${fmt(s.a)}</p>`, 'left:112px;right:92px;top:50%;transform:translateY(-50%)');
+      break;
+    case 'etiqueta': {
+      const ls = (s.a || '').split('\n').filter(Boolean), big = ls.length > 2, z = big ? 16 : 19;
+      const lines = ls.map((ln, i) => { const w = ln.trim().split(/\s+/);
+        if (big) return w.length > 1 ? `<div class="row">${w.map(x => `<span class="tg" style="font-size:${z}px">${esc(x)}</span>`).join('')}</div>`
+          : `<div style="padding-left:${i % 2 ? 38 : 0}%"><span class="tg" style="font-size:${z}px">${esc(w[0])}</span></div>`;
+        return `<div style="display:flex;gap:28px;margin:6px 0;padding-left:${i % 2 ? 26 : 0}%">${w.map(x => `<span class="tg" style="font-size:${z}px">${esc(x)}</span>`).join('')}</div>`; }).join('');
+      h = hlCss('#FFFFFF') + bgp() + ov(`linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,${0.15 + e * .6}) 100%)`)
+        + blk(`<div class="hv" data-f="a"${big ? ` style="display:flex;flex-direction:column;justify-content:space-between;height:${Math.min(400, ls.length * 62)}px"` : ''}>${lines}</div>`, big ? `left:30px;right:30px;top:${Math.round((525 - Math.min(400, ls.length * 62)) / 2)}px` : 'left:32px;right:32px;top:40px')
+        + blk(s.b ? `<p class="hv ul jt" data-f="b" style="color:#FFFFFF;font-size:${15 * fit(s.b, 60)}px;line-height:1.12;text-shadow:0 1px 4px #0006">${fmt(s.b)}</p>` : '', 'left:32px;width:50%;bottom:58px');
+      break; }
+    case 'espalhado': {
+      const ls = (s.a || '').split('\n').filter(Boolean);
+      h = hlCss('#FFFFFF') + bgp() + ov(`rgba(10,8,6,${0.1 + e * .7})`)
+        + blk(`<div class="hv" data-f="a" style="display:flex;flex-direction:column;justify-content:space-between;height:${Math.min(420, 40 + ls.length * 52)}px;color:#FFFFFF;font-size:13px;text-shadow:0 1px 3px #0007">${ls.map(ln => `<div class="row">${ln.trim().split(/\s+/).map(x => `<span>${fmt(x)}</span>`).join('')}</div>`).join('')}</div>`, `left:36px;right:36px;top:${Math.round((525 - Math.min(420, 40 + ls.length * 52)) / 2)}px`);
+      break; }
+    case 'justificado':
+      bg = BG[s.fundo] || '#F1ECE4';
+      h = hlCss(DARK[s.fundo] ? '#F4CFC9' : '#111111') + blk(`<div class="hv" style="color:${DARK[s.fundo] ? '#FFFFFF' : '#111111'}">`
+        + (s.a ? `<p class="ul jt" data-f="a" style="font-size:9.5px;line-height:1.25;width:50%;margin-bottom:14px">${fmt(s.a)}</p>` : '')
+        + (s.b ? `<p class="jt" data-f="b" style="font-size:${24 * fit(s.b, 110)}px;line-height:1.06;letter-spacing:-.3px">${fmt(s.b)}</p>` : '') + `</div>`, 'left:34px;right:34px;top:50%;transform:translateY(-50%)');
+      break;
+    case 'aspas':
+      bg = BG[s.fundo];
+      h = hlCss('#F4CFC9') + blk(`<div class="ital" style="font-family:'Crimson Pro',Georgia,serif;color:#F4CFC9"><p style="font-size:40px;line-height:.6;margin-bottom:10px">&ldquo;</p>`
+        + `<p data-f="a" style="font-size:${16 * fit(s.a, 160)}px;line-height:1.28;max-width:250px">${fmt(s.a)}</p>`
+        + (s.b ? `<p class="ul" data-f="b" style="font-size:8.5px;margin-top:22px;opacity:.85">${fmt(s.b)}</p>` : '') + `</div>`, 'left:46px;right:120px;top:42%;transform:translateY(-50%)');
+      break;
+    case 'sublinhado':
+      h = hlCss('#FFFFFF') + bgp() + ov(`linear-gradient(180deg,rgba(0,0,0,${0.15 + e * .4}) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 60%,rgba(0,0,0,${0.15 + e * .6}) 100%)`)
+        + blk(s.a ? `<div class="hv" data-f="a" style="color:#FFFFFF;font-weight:700;font-size:${31 * fit(s.a, 26)}px;line-height:1;letter-spacing:-.8px;border-bottom:1.5px solid #FFFFFF;padding-bottom:6px;text-shadow:0 1px 6px #0005">${fmt(s.a)}</div>` : '', 'left:30px;right:96px;top:34px')
+        + blk(s.b ? `<p class="hv ul jt" data-f="b" style="color:#FFFFFF;font-size:${13.5 * fit(s.b, 90)}px;line-height:1.16;text-shadow:0 1px 4px #0006">${fmt(s.b)}</p>` : '', 'left:30px;width:55%;bottom:52px');
       break;
     case 'cta':
       bg = BG[s.fundo];
