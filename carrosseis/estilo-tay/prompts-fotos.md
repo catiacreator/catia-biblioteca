@@ -4,7 +4,7 @@
 
 **Início fixo de todos os prompts** (cola antes de cada cena):
 
-> Use the attached photos as the identity reference: same woman, same face, eyes, eyebrows, nose, lips, skin tone, freckles and long dark wavy brown hair. Keep her face exactly recognisable. Candid cinematic photo, shot on 35mm film, Kodak Portra 400, soft natural light, warm amber and muted earthy tones, lifted blacks, visible film grain, shallow depth of field, she is not posing, captured mid-moment. Vertical 4:5. Leave calm empty space (wall, sky or blurred background) in the upper or lower third for text. No text, no logos.
+> Use the attached photos as the identity reference: same woman, same face, eyes, eyebrows, nose, lips, skin tone and freckles. Hair: shoulder-length, voluminous, dark brown natural curls ending at her shoulders (as in the tweed-blazer photo). Keep her face exactly recognisable. Candid cinematic photo, shot on 35mm film, Kodak Portra 400, soft natural light, warm amber and muted earthy tones, lifted blacks, visible film grain, shallow depth of field, she is not posing, captured mid-moment. Vertical 4:5. Leave calm empty space (wall, sky or blurred background) in the upper or lower third for text. No text, no logos.
 
 ---
 
