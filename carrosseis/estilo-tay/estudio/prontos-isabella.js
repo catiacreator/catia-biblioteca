@@ -44,8 +44,8 @@ const NP = 'não\nprecisas de';
   legenda: 'Quantos rascunhos tens guardados à espera do momento certo?\n\nO post imperfeito que publicas hoje ensina-te mais do que o perfeito que fica na gaveta.\n\nPublica um esta semana e conta-me.' + LEG,
   rever: ['As frases nas citações são tuas (sem autor). Se preferires, põe o teu nome por baixo.'],
   slides: [
-    ['espalhado', {foto: 'maos-caderno', fy: 50, esc: 35, a: 'tenho ideias\nguardadas há meses\nà espera\ndo momento certo\npara as **publicar**'}],
-    ['espalhado', {foto: 'secretaria-cima', fy: 50, esc: 35, a: 'escrevo\nreescrevo\ne o rascunho perfeito\n**nunca** chega\na sair da gaveta'}],
+    ['espalhado', {foto: 'maos-caderno', fy: 50, esc: 35, cor: 'manteiga', a: 'tenho ideias\nguardadas há meses\nà espera\ndo momento certo\npara as **publicar**'}],
+    ['espalhado', {foto: 'secretaria-cima', fy: 50, esc: 35, cor: 'rosa', a: 'escrevo\nreescrevo\ne o rascunho perfeito\n**nunca** chega\na sair da gaveta'}],
     ['justificado', {fundo: 'creme', a: 'querer que tudo saia perfeito é cansativo num mundo que muda todas as semanas', b: 'e, talvez, a coisa mais útil seja perceber que **o post publicado ensina mais** do que o perfeito guardado.'}],
     ['aspas', {fundo: 'bordo', a: 'Ninguém se lembra do teu primeiro post. Mas tu vais lembrar-te **de não o ter feito.**'}],
     ['aspas', {fundo: 'bordo', a: 'A clareza vem de publicar, não de pensar. É a fazer que percebes **o que queres dizer.**'}],

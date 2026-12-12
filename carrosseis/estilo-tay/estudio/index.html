@@ -325,6 +325,7 @@ dialog::backdrop{background:#1a0e09aa}
         </div>
       </div>
       <div id="fundoBox"><label>Fundo</label><div class="sws" id="sws"></div></div>
+      <div id="corBox"><label>Cor do texto</label><div class="sws" id="cors"></div></div>
       <div id="fA"><label for="ta" id="la"></label><textarea id="ta" rows="2"></textarea></div>
       <div id="fB"><label for="tb" id="lb"></label><textarea id="tb" rows="3"></textarea></div>
       <div id="fC"><label for="tc" id="lc"></label><textarea id="tc" rows="2"></textarea></div>
@@ -442,6 +443,8 @@ const ALVO_L = {'Escuro quente':46,'Dourado':37,'Luz de dia':0,'Frio':12,'Preto 
 
 const BG = {castanho:'#3B2418', vermelho:'#5E1420', bordo:'#7A2633', preto:'#150F0D', branco:'#FFFFFF', creme:'#F1ECE4', rosa:'#F2D6D3', rosaforte:'#E77FA8'};
 const BGN = {castanho:'Castanho', vermelho:'Vermelho escuro', bordo:'Bordô', preto:'Preto', branco:'Branco', creme:'Creme', rosa:'Rosa claro', rosaforte:'Rosa forte'};
+const TXC = {branco:'#FFFFFF', rosa:'#F2D6D3', manteiga:'#F7E59B'};
+const TXN = {branco:'Branco', rosa:'Rosa claro', manteiga:'Amarelo manteiga'};
 const DARK = {castanho:1, vermelho:1, bordo:1, preto:1};
 const tone = f => DARK[f] ? {tx:'#FFFFFF', sub:'#F2D6D3', hl:'#F7E59B'} :
   f === 'rosaforte' ? {tx:'#2E1B12', sub:'#2E1B12', hl:'#5E1420'} :
@@ -462,10 +465,10 @@ const L = {
  lista:  {n:'Lista de bolinhas', fundo:1, a:'Itens (um por linha)', b:'Nota final (opcional)', h:'Fundo branco e uma lista curta com bolinhas, como uma checklist.'},
  marca:  {n:'Frase serifada', fundo:1, a:'Frase (as palavras entre ** ficam marcadas a verde)', h:'Fundo creme, letra de livro e as primeiras palavras marcadas a verde. Bom para fechar.'},
  etiqueta:{n:'Etiquetas rosa', foto:1, a:'Palavras em etiquetas (uma linha por linha)', b:'Texto de baixo, sublinhado', h:'Foto engraçada ou vintage, palavras soltas em caixinhas rosa e uma frase branca sublinhada em baixo. Repete as mesmas etiquetas em todos os slides (ex.: «não é / normal,»).'},
- espalhado:{n:'Palavras espalhadas', foto:1, a:'Frase (cada linha espalha-se de ponta a ponta; **negrito**)', h:'Frase curta em branco, palavra a palavra, espalhada por cima da foto.'},
+ espalhado:{n:'Palavras espalhadas', foto:1, cor:1, a:'Frase (cada linha espalha-se de ponta a ponta; **negrito**)', h:'Frase curta em branco, palavra a palavra, espalhada por cima da foto.'},
  justificado:{n:'Texto justificado', fundo:1, a:'Nota de cima, sublinhada (opcional)', b:'Texto grande (**negrito**)', h:'Fundo creme ou branco, letra grande justificada com partes a negrito.'},
  aspas:  {n:'Citação bordô', fundo:1, a:'Citação (as palavras entre ** ficam em itálico)', b:'Fonte, sublinhada (opcional)', h:'Fundo vinho, citação pequena em serifa rosa com aspas grandes.'},
- sublinhado:{n:'Título sublinhado', foto:1, a:'Título (repete em todos os slides)', b:'Texto de baixo, sublinhado', h:'Título branco grande com uma linha por baixo e frase sublinhada em baixo. O título repete-se em todos os slides.'},
+ sublinhado:{n:'Título sublinhado', foto:1, cor:1, a:'Título (repete em todos os slides)', b:'Texto de baixo, sublinhado', h:'Título branco grande com uma linha por baixo e frase sublinhada em baixo. O título repete-se em todos os slides.'},
  cta:    {n:'Palavra-chave', fundo:1, a:'Frase antes', b:'PALAVRA', c:'O que a pessoa recebe', h:'Último slide: "Comenta PALAVRA". Dá muitos mais comentários do que "link na bio".'}
 };
 const SOLID = {liso:1, citacao:1, prova:1, cta:1, notas:1, lista:1, marca:1, justificado:1, aspas:1};
@@ -667,8 +670,9 @@ function slideHTML(s) {
       break; }
     case 'espalhado': {
       const ls = (s.a || '').split('\n').filter(Boolean);
-      h = hlCss('#FFFFFF') + bgp() + ov(`rgba(10,8,6,${0.1 + e * .7})`)
-        + blk(`<div class="hv esp" data-f="a" style="display:flex;flex-direction:column;justify-content:space-between;height:${Math.min(420, 40 + ls.length * 52)}px;color:#FFFFFF;font-size:17.5px;font-weight:600;letter-spacing:-.2px;text-shadow:0 1px 4px #0008">${ls.map(ln => `<div class="row">${ln.trim().split(/\s+/).map(x => `<span>${fmt(x)}</span>`).join('')}</div>`).join('')}</div>`, `left:36px;right:36px;top:${Math.round((525 - Math.min(420, 40 + ls.length * 52)) / 2)}px`);
+      const tc = TXC[s.cor] || '#FFFFFF';
+      h = hlCss(tc) + bgp() + ov(`rgba(10,8,6,${0.1 + e * .7})`)
+        + blk(`<div class="hv esp" data-f="a" style="display:flex;flex-direction:column;justify-content:space-between;height:${Math.min(430, 40 + ls.length * 60)}px;color:${tc};font-size:23px;font-weight:700;letter-spacing:-.4px;text-shadow:0 1px 4px #0008">${ls.map(ln => `<div class="row">${ln.trim().split(/\s+/).map(x => `<span>${fmt(x)}</span>`).join('')}</div>`).join('')}</div>`, `left:32px;right:32px;top:${Math.round((525 - Math.min(430, 40 + ls.length * 60)) / 2)}px`);
       break; }
     case 'justificado':
       bg = BG[s.fundo] || '#F1ECE4';
@@ -684,7 +688,7 @@ function slideHTML(s) {
       break;
     case 'sublinhado':
       h = hlCss('#FFFFFF') + bgp() + ov(`linear-gradient(180deg,rgba(0,0,0,${0.15 + e * .4}) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 60%,rgba(0,0,0,${0.15 + e * .6}) 100%)`)
-        + blk(s.a ? `<div class="hv" data-f="a" style="color:#FFFFFF;font-weight:700;font-size:${31 * fit(s.a, 26)}px;line-height:1;letter-spacing:-.8px;border-bottom:1.5px solid #FFFFFF;padding-bottom:6px;text-shadow:0 1px 6px #0005">${fmt(s.a)}</div>` : '', 'left:30px;right:96px;top:34px')
+        + blk(s.a ? `<div class="hv" data-f="a" style="color:${TXC[s.cor] || '#FFFFFF'};font-weight:700;font-size:${31 * fit(s.a, 26)}px;line-height:1;letter-spacing:-.8px;border-bottom:1.5px solid ${TXC[s.cor] || '#FFFFFF'};padding-bottom:6px;text-shadow:0 1px 6px #0005">${fmt(s.a)}</div>` : '', 'left:30px;right:96px;top:34px')
         + blk(s.b ? `<p class="hv ul jt" data-f="b" style="color:#FFFFFF;font-size:${13.5 * fit(s.b, 90)}px;line-height:1.16;text-shadow:0 1px 4px #0006">${fmt(s.b)}</p>` : '', 'left:30px;width:55%;bottom:52px');
       break;
     case 'cta':
@@ -719,7 +723,8 @@ function renderEditor() {
   $('#edTitle').textContent = `Slide ${sel + 1} · ${lay.n}`;
   $('#edHint').textContent = lay.h;
   $('#lays').innerHTML = Object.entries(L).map(([k, v]) => `<button data-l="${k}" aria-pressed="${k === s.l}">${v.n}</button>`).join('');
-  $('#fotoBox').hidden = !lay.foto; $('#fundoBox').hidden = !lay.fundo;
+  $('#fotoBox').hidden = !lay.foto; $('#fundoBox').hidden = !lay.fundo; $('#corBox').hidden = !lay.cor;
+  $('#cors').innerHTML = Object.keys(TXC).map(k => `<button class="sw" data-c="${k}" style="background:${TXC[k]}" aria-pressed="${k === (s.cor || 'branco')}" aria-label="${TXN[k]}" title="${TXN[k]}"></button>`).join('');
   const F = fotoById(s.foto);
   $('#pickPh').style.backgroundImage = F ? `url('${F.src}')` : 'none';
   $('#pickName').textContent = F ? `${F.nome} · ${F.tipo} · ${F.luz}` : 'Sem foto';
@@ -765,6 +770,7 @@ function edit(fn, field) {
   fn(cur.slides[sel]); unsaved = true; renderStage(); scheduleSave();
 }
 $('#lays').addEventListener('click', e => { const b = e.target.closest('button[data-l]'); if (!b) return; edit(s => { s.l = b.dataset.l; if (L[s.l].fundo && !L[s.l].foto && !s.fundo) s.fundo = 'castanho'; }); renderEditor(); });
+$('#cors').addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b) return; edit(s => s.cor = b.dataset.c); renderEditor(); });
 $('#sws').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; edit(s => s.fundo = b.dataset.f); renderEditor(); });
 for (const f of ['a','b','c']) $('#t' + f).addEventListener('input', e => edit(s => s[f] = e.target.value, 't' + f));
 $('#fy').addEventListener('input', e => edit(s => s.fy = +e.target.value, 'fy'));
