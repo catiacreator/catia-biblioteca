@@ -405,7 +405,7 @@ dialog::backdrop{background:#1a0e09aa}
 </dialog>
 <dialog id="ph" aria-label="Guardar no telemóvel">
   <div class="pv-top"><b id="phName"></b><button class="btn" id="phClose">Fechar</button></div>
-  <p class="ph-tip"><b>No iPhone:</b> carrega no botão rosa e, na folha de partilha, escolhe <b>«Guardar imagens»</b>. Os slides vão todos de uma vez para as Fotos, pela ordem certa. Também podes manter o dedo numa foto e escolher «Guardar nas Fotos».</p>
+  <p class="ph-tip"><b>No iPhone:</b> mantém o dedo em cada foto e escolhe <b>«Guardar nas Fotos»</b>, pela ordem 1, 2, 3… Para irem todos de uma vez para a galeria, usa o Telegram (o bot manda-tos e o Telegram guarda-os sozinho nas Fotos).</p>
   <div class="row"><button class="btn pri" id="phAll">Guardar todos</button><button class="btn" id="phLeg">Copiar legenda</button><span class="st" id="phSt" aria-live="polite"></span></div>
   <div id="phGrid"></div>
 </dialog>
@@ -1211,8 +1211,7 @@ $('#phAll').onclick = async () => {
       try { await navigator.share({files}); st.textContent = 'Feito. Se escolheste «Guardar imagens», estão nas Fotos pela ordem 1, 2, 3…'; return; }
       catch (x) { if (x?.name === 'AbortError') return; }
     }
-    if (downloads) { for (let i = 0; i < files.length; i++) { st.textContent = `A guardar ${i + 1} de ${files.length}…`; await downloads.save({filename: files[i].name, data: files[i]}); } st.textContent = 'Guardados.'; return; }
-    st.textContent = 'Mantém o dedo em cada foto e escolhe «Guardar nas Fotos».';
+    st.textContent = 'Aqui dentro do claude.ai o iPhone não deixa pôr as fotos na galeria de uma vez. Mantém o dedo em cada foto e escolhe «Guardar nas Fotos», ou usa o Telegram: com «Guardar nas Fotos» ligado, os slides chegam sozinhos à galeria.';
   } catch (x) { st.textContent = 'Não deu para guardar todos de uma vez. Guarda um a um.'; }
 };
 $('#phLeg').onclick = async () => { try { await navigator.clipboard.writeText(phS?.car.legenda || ''); toast('Legenda copiada.'); } catch (x) { toast('Não deu para copiar.'); } };
