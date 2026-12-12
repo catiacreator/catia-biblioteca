@@ -6,7 +6,8 @@ Foto em ecrã inteiro com pouco texto em Poppins (destaque a negrito em amarelo 
 
 - Pré-visualização: [grid-tay.png](grid-tay.png) · abrir: [tay.html](tay.html)
 - Gerar: `python3 tay.py fato.png tweed.png selfie.png [computador.png] [bastidor.png]`
-- Exportar: `node exportar.js export tay`
+- PNG finais 1080×1350: pasta [tay/](tay/)
+- Exportar de novo: `node exportar.js export tay`
 - Os slides 3 e 9 ainda repetem fotos: ficam para as 2 fotos geradas (tu ao computador, tu a gravar um bastidor).
 
 ## Primeiras explorações

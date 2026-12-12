@@ -1,0 +1,35 @@
+# Estilo dos carrosséis da Cátia Creator (desde dez. 2026)
+
+Inspirado nos carrosséis da @tay.ldantas: foto cinematográfica + pouco texto, alternada com fundo sólido.
+Exemplo de referência: [Algoritmo 2027](carrosseis/estilo-tay/README.md) · gerador: `carrosseis/estilo-tay/tay.py`.
+
+## Ritmo
+- Alternar: **foto em ecrã inteiro** → **fundo sólido** → foto → sólido…
+- Capa = foto + frase curta centrada a negrito (amarelo manteiga).
+- 7 a 10 slides. Uma ideia por slide, frases curtas, tom de conversa.
+- Sem barra de progresso, setas, logótipos ou etiquetas.
+- Último slide em fundo sólido: "Guarda para mais tarde" + envio + @catiacreator.
+
+## Cores
+| Uso | Cor | Hex |
+|---|---|---|
+| Fundo | castanho | `#3B2418` |
+| Fundo | vermelho escuro | `#5E1420` |
+| Fundo | rosa claro | `#F2D6D3` |
+| Letra (destaque) | amarelo manteiga | `#F7E59B` |
+| Letra | branco | `#FFFFFF` |
+| Letra | rosa claro | `#F2D6D3` |
+| Letra (em fundo rosa) | castanho | `#4A2C20` |
+| Letra (em fundo rosa) | preto | `#150F0D` |
+
+Combinações: castanho → manteiga + rosa · vermelho → branco + rosa · rosa → castanho + preto · foto → manteiga + branco (rosa para a frase-chave).
+
+## Letra
+- **Poppins**. Frase principal em **Bold (700)**, texto de apoio em **Light (300)**.
+- Pequena e discreta: na imagem 1080×1350, títulos ≈ 40 px, apoio ≈ 34 px, capa ≈ 70 px.
+- Nos slides sólidos: bloco alinhado à esquerda, centrado na altura, com margens largas.
+- Nas fotos: texto nos espaços vazios (céu, parede, fundo desfocado), em cima e/ou em baixo, nunca na cara. Sombra suave no topo/fundo da foto para ler bem.
+
+## Fotos
+- Fotos tuas, luz quente e natural, ar de filme (esplanada, jardim, casa, bastidores).
+- Em ecrã inteiro, sem molduras.
