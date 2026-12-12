@@ -13,9 +13,9 @@
     ['liso', {fundo: 'rosa', a: '**A solução leva 2 minutos.**', c: 'Metade fazes à noite. A outra metade, de manhã, antes do primeiro café. ->'}],
     ['prova', {fundo: 'branco', a: '1. À noite, tira do ar todos os stories do dia.', b: 'Amanhã começas do zero.', p: 'menu ⋯ de um story aberto, com a opção «Eliminar»'}],
     ['prova', {fundo: 'castanho', a: '2. De manhã, tira uma fotografia e abre-a no Edits.\n3. Encurta-a para 0,1 segundos e exporta.', p: 'linha do tempo do Edits com a duração em 0,1 s'}],
-    ['dialogo', {foto: 'telemovel-cafe', fy: 45, a: '4. Publica essa foto nos stories. Só isso.', c: 'Logo a seguir, o teu story de bom dia: **uma checklist, uma reação ou uma sondagem.**'}],
+    ['dialogo', {foto: 'cafe-manha', fy: 45, a: '4. Publica essa foto nos stories. Só isso.', c: 'Logo a seguir, o teu story de bom dia: **uma checklist, uma reação ou uma sondagem.**'}],
     ['prova', {fundo: 'vermelho', a: 'Os teus stories passam de **dezenas para milhares.**', b: '~~30 visualizações~~ → **8 222 visualizações**', p: 'as visualizações reais de um story teu'}],
-    ['dialogo', {foto: 'tripe-sala', fy: 30, a: 'Faz isto amanhã de manhã.', c: 'E à noite vem contar-me nos comentários **se resultou.**'}],
+    ['dialogo', {foto: 'computador', fy: 30, a: 'Faz isto amanhã de manhã.', c: 'E à noite vem contar-me nos comentários **se resultou.**'}],
     ['liso', {fundo: 'rosa', a: 'Guarda para mais tarde.', b: 'E segue para mais truques que fazem o Instagram trabalhar por ti.', c: '@catiacreator'}],
     ['cta', {fundo: 'castanho', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
@@ -44,13 +44,13 @@
   legenda: 'Abre o teu perfil agora e vê qual destes 5 está a falhar.\n\nQual é o teu?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: [],
   slides: [
-    ['capa', {foto: 'retrato-noite', fy: 25, a: 'Analisei o teu perfil.\nIsto muda tudo em 30 segundos.'}],
+    ['capa', {foto: 'passadeira-multidao', fy: 25, a: 'Analisei o teu perfil.\nIsto muda tudo em 30 segundos.'}],
     ['liso', {fundo: 'branco', a: 'Quem chega ao teu perfil decide em segundos se te segue.', b: 'E decide por 5 coisas. ->'}],
-    ['dialogo', {foto: 'selfie', fy: 30, a: '1. A foto', c: 'A tua cara, de perto, com luz e fundo simples. **Nada de logótipos.**'}],
+    ['dialogo', {foto: 'escadas-pb', fy: 30, a: '1. A foto', c: 'A tua cara, de perto, com luz e fundo simples. **Nada de logótipos.**'}],
     ['prova', {fundo: 'castanho', a: '2. O nome', b: 'O campo do nome entra na pesquisa. Junta o que fazes: «Cátia | Instagram e IA».', p: 'o teu campo Nome em Editar perfil'}],
     ['caixa', {foto: 'maos-escrever', esc: 50, a: '3. A bio, em 3 linhas:', b: 'O que fazes e para quem\nUma prova: um número ou um resultado\nO que a pessoa deve fazer a seguir'}],
     ['prova', {fundo: 'rosa', a: '4. Os destaques', b: '3 a 5 chegam: Começa aqui, Resultados, Sobre mim.', p: 'a fila de destaques do teu perfil'}],
-    ['dialogo', {foto: 'computador', fy: 40, a: '5. O link', c: 'Um só destino, com o que queres que façam. **Uma lista de 10 links não leva a lado nenhum.**'}],
+    ['dialogo', {foto: 'cafe', fy: 40, a: '5. O link', c: 'Um só destino, com o que queres que façam. **Uma lista de 10 links não leva a lado nenhum.**'}],
     ['prova', {fundo: 'vermelho', a: 'Antes e depois', b: 'O mesmo perfil, com as 5 mudanças.', p: 'o teu perfil anotado, antes e depois'}],
     ['cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
@@ -61,11 +61,11 @@
   legenda: 'Parte 2 do erro dos stories.\n\nQual destes vais testar amanhã?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: ['Publica depois do carrossel A: é a continuação.'],
   slides: [
-    ['capa', {foto: 'sofa-riso', fy: 30, a: 'Começa assim os teus stories.\nNão assim.'}],
+    ['capa', {foto: 'selfie', fy: 30, a: 'Começa assim os teus stories.\nNão assim.'}],
     ['liso', {fundo: 'castanho', a: 'O primeiro story do dia decide quantos vão ver o resto.', b: 'Errado e certo, lado a lado ->'}],
     ['prova', {fundo: 'branco', a: 'Errado: ~~bom dia por cima dos stories de ontem~~', b: 'O de hoje fica lá no fim, onde quase ninguém chega.', p: 'a fila de stories com os de ontem ainda no ar (errado)'}],
     ['prova', {fundo: 'rosa', a: 'Certo: começar do zero', b: 'Stories de ontem apagados, a foto de 0,1 s e logo a seguir o bom dia.', p: 'a fila de stories limpa, a começar pela foto de 0,1 s (certo)'}],
-    ['dialogo', {foto: 'cafe-manha', fy: 45, a: 'E o primeiro story a sério?', c: 'Pede uma resposta: **sondagem, checklist ou reação.**'}],
+    ['dialogo', {foto: 'rua-eletrico', fy: 45, a: 'E o primeiro story a sério?', c: 'Pede uma resposta: **sondagem, checklist ou reação.**'}],
     ['prova', {fundo: 'castanho', a: 'Errado: «Bom dia!» e mais nada.', b: 'Certo: «Já tomaste café? Sim / Ainda não»', p: 'um story teu com sondagem'}],
     ['cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]

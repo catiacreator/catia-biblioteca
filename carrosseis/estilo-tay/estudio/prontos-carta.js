@@ -7,7 +7,7 @@
   legenda: 'Quem chega ao teu perfil tem três segundos para perceber o que fazes.\n\nSe precisar de adivinhar, sai.\n\nQual destes quatro já tens no teu perfil?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: [],
   slides: [
-    ['centro', {foto: 'passadeira-multidao', fy: 30, esc: 30, a: 'Antes de desistires do Instagram, lê isto'}],
+    ['centro', {foto: 'tweed', fy: 30, esc: 30, a: 'Antes de desistires do Instagram, lê isto'}],
     ['dialogo', {foto: 'computador', fy: 40, a: 'Podes ter o perfil mais bonito do teu nicho.', b: 'E mesmo assim ninguém te comprar.\n\n**O motivo raramente é o algoritmo ->**'}],
     ['notas', {fundo: 'branco', a: 'Imagina que entras numa loja e ninguém te diz o que vendem.', b: 'Quanto tempo ficas lá dentro?', c: 'Fico a explorar com calma\nSaio ao fim de três segundos'}],
     ['dialogo', {foto: 'secretaria-noite', fy: 50, esc: 40, a: 'O teu perfil é essa loja. Quem chega tem três segundos para perceber o que fazes e para quem.', c: 'Não basta publicar bem. **Tens de dizer claramente o que vendes.**'}],
@@ -21,7 +21,7 @@
   legenda: 'Visualizações sem conversas não pagam contas.\n\nA maioria das pessoas gosta do que publicas, guarda e segue em frente. Não por falta de interesse: ninguém lhes disse o que fazer a seguir.\n\nQual destes vais testar primeiro?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: [],
   slides: [
-    ['centro', {foto: 'tweed', fy: 25, esc: 30, a: 'Porque é que as tuas seguidoras não te mandam mensagem'}],
+    ['centro', {foto: 'alfama-tarde', fy: 25, esc: 30, a: 'Porque é que as tuas seguidoras não te mandam mensagem'}],
     ['dialogo', {foto: 'telemovel-cafe', fy: 45, a: 'Podes ter milhares de visualizações.', b: 'E zero mensagens no direct.\n\n**Não é falta de interesse ->**'}],
     ['notas', {fundo: 'branco', a: 'Imagina que acabaste de ler um post que te ajudou muito.', b: 'O que fazes a seguir?', c: 'Mando mensagem a agradecer\nGuardo e continuo a fazer scroll'}],
     ['dialogo', {foto: 'comboio-noite', fy: 45, esc: 40, a: 'A maioria guarda e segue em frente. Porque ninguém lhe disse o que fazer a seguir.', c: 'Não basta ajudar. **Tens de abrir a porta para a conversa.**'}],
