@@ -55,6 +55,12 @@ main{max-width:1320px;margin:0 auto;padding:20px max(16px,4vw) 48px}
 .pv-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 .pv-dots i.on{background:var(--hot)}
 @media(max-width:600px){#pv .navbtn{display:none}}
+#inl{position:absolute;z-index:5;background:var(--card);border-radius:12px;box-shadow:0 10px 30px #0006;padding:8px;display:flex;flex-direction:column;gap:6px}
+#inl[hidden]{display:none}
+#inl textarea{min-height:90px;font-size:16px}
+.inl-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.inl-bar .btn{min-height:36px}
+#bigFrame [data-f]{cursor:text}
 #bigFrame .t{cursor:grab;touch-action:none;outline:1px dashed transparent;outline-offset:4px;border-radius:2px}
 #bigFrame .t:hover,#bigFrame .t.drag{outline-color:#E77FA8}
 #bigFrame .t.drag{cursor:grabbing}
@@ -139,6 +145,7 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .pr .leg{white-space:pre-wrap;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;margin:0}
 .pr .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pr .st{font-size:13px;color:var(--mute)}
+.pr .mine{color:var(--hot);font-weight:600}
 .tg{display:flex;flex-direction:column;gap:10px}
 .tg ol{margin:0;padding-left:20px;font-size:13.5px;font-weight:300}
 
@@ -195,6 +202,7 @@ dialog::backdrop{background:#1a0e09aa}
     <div class="acts">
       <select id="carSel" aria-label="Carrossel aberto"></select>
       <button class="btn" id="novoBtn">Novo</button>
+      <button class="btn" id="saveBtn">Guardar</button>
       <button class="btn pri" id="expBtn">Exportar PNG</button>
     </div>
   </div>
@@ -212,7 +220,7 @@ dialog::backdrop{background:#1a0e09aa}
   <div class="pr-top">
     <div class="panel">
       <h2>Carrosséis prontos</h2>
-      <p class="hint">Carrosséis modelados para ti, da Tay e da análise da Luiza: o mesmo formato e a mesma estrutura, escritos com outras palavras, na tua voz. Cada um tem as fotos escolhidas para o tema, a legenda e o que tens de confirmar antes de publicar.</p>
+      <p class="hint">Carrosséis modelados para ti, na tua voz. Os da Tay contam o conteúdo dela em forma de história, com a fórmula da Luiza e sem nenhuma frase igual. Os da Luiza seguem os formatos dos reels mais vistos dela. Cada um tem as fotos escolhidas para o tema, a legenda e o que tens de confirmar antes de publicar.</p>
       <p class="hint">"Descarregar" dá-te um ZIP com os PNG 1080×1350 e a legenda. "Enviar para o Telegram" manda os slides um a um para o teu Telegram, e a legenda no fim.</p>
     </div>
     <details class="panel tg" id="tgBox">
@@ -260,11 +268,11 @@ dialog::backdrop{background:#1a0e09aa}
     <div class="stage">
       <div class="stage-row">
         <button class="navbtn" id="prevBtn" aria-label="Slide anterior">‹</button>
-        <div class="big"><div class="frame" id="bigFrame"></div></div>
+        <div class="big" style="position:relative"><div class="frame" id="bigFrame"></div><div id="inl" hidden><textarea id="inlTa" aria-label="Editar texto"></textarea><div class="inl-bar"><span>**palavra** = destaque</span><button class="btn pri" id="inlOk">Feito</button></div></div></div>
         <button class="navbtn" id="nextBtn" aria-label="Slide seguinte">›</button>
       </div>
       <div class="meta"><span id="slideInfo"></span><span id="saveInfo">A carregar…</span></div>
-      <div class="meta"><span>Arrasta o texto no slide para o pôr onde quiseres. Guarda sozinho.</span><button class="btn" id="posReset" style="min-height:36px">Repor o texto no sítio</button></div>
+      <div class="meta"><span>Carrega no texto para o editar. Arrasta-o para o mudar de sítio. Guarda sozinho.</span><button class="btn" id="posReset" style="min-height:36px">Repor o texto no sítio</button></div>
       <div class="strip" id="strip"></div>
     </div>
     <div class="panel" id="editor">
@@ -508,7 +516,7 @@ function urlFor(f) {
   return f.src;
 }
 let rpT = 0;
-function repaintFoto() { clearTimeout(rpT); rpT = setTimeout(() => { renderStage(); if (!$('#v-biblioteca').hidden) renderLib(); if (!$('#v-prontos').hidden) document.querySelectorAll('#prList .pr').forEach(a => { const car = buildPronto(window.PRONTOS[+a.dataset.k]); a.querySelectorAll('.frame').forEach((fr, i) => mount(fr, car.slides[i])); }); }, 60); }
+function repaintFoto() { clearTimeout(rpT); rpT = setTimeout(() => { renderStage(); if (!$('#v-biblioteca').hidden) renderLib(); if (!$('#v-prontos').hidden) document.querySelectorAll('#prList .pr').forEach(a => { const car = prCar(window.PRONTOS[+a.dataset.k]); a.querySelectorAll('.frame').forEach((fr, i) => mount(fr, car.slides[i])); }); }, 60); }
 
 /* ---------- desenhar um slide ---------- */
 function slideHTML(s) {
@@ -518,8 +526,9 @@ function slideHTML(s) {
   const ov = css => `<div class="ov" style="background:${css}"></div>`;
   const e = (s.esc ?? 30) / 100;
   let bi = 0; const blk = (html, css) => { const k = bi++, o = (s.pos || {})[k] || [0, 0]; return html ? `<div class="t" data-b="${k}" style="${css}"><div class="mv" style="position:relative;left:${o[0]}px;top:${o[1]}px">${html}</div></div>` : ''; };
-  const B = (x, c, z = 15.5) => x ? `<p class="b" style="color:${c};font-size:${z}px">${fmt(x)}</p>` : '';
-  const R = (x, c, z = 14) => x ? `<p class="r" style="color:${c};font-size:${z}px">${fmt(x)}</p>` : '';
+  const fo = x => ['a', 'b', 'c'].find(f => s[f] === x) || '';
+  const B = (x, c, z = 15.5) => x ? `<p class="b" data-f="${fo(x)}" style="color:${c};font-size:${z}px">${fmt(x)}</p>` : '';
+  const R = (x, c, z = 14) => x ? `<p class="r" data-f="${fo(x)}" style="color:${c};font-size:${z}px">${fmt(x)}</p>` : '';
   const gap = '<div class="g"></div>';
   const fit = (txt, lim) => Math.max(0.6, Math.min(1, Math.sqrt(lim / Math.max(1, String(txt || '').length))));
   let h = '', bg = '#3B2418';
@@ -539,7 +548,7 @@ function slideHTML(s) {
       break;
     case 'cinema':
       h = hlCss('#FFFFFF') + bgp() + ov(`linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,${0.1+e}) 100%)`)
-        + blk(s.a ? `<p style="font-style:italic;font-weight:400;color:#FFF399;font-size:13px;text-shadow:0 1px 3px #000a">${fmt(s.a)}</p>` : '', 'left:24px;right:24px;bottom:46px;text-align:center');
+        + blk(s.a ? `<p data-f="a" style="font-style:italic;font-weight:400;color:#FFF399;font-size:13px;text-shadow:0 1px 3px #000a">${fmt(s.a)}</p>` : '', 'left:24px;right:24px;bottom:46px;text-align:center');
       break;
     case 'caixa': {
       const items = (s.b || '').split('\n').filter(Boolean).map(x => `<li>${fmt(x)}</li>`).join(''), kb = fit(s.b, 190);
@@ -555,8 +564,8 @@ function slideHTML(s) {
       break;
     case 'citacao':
       bg = BG[s.fundo];
-      h = hlCss(t.hl) + blk(`<p class="r" style="color:${t.tx};font-size:15px;font-weight:400">${fmt(s.a)}</p>`
-        + (s.b ? `<p style="color:${t.sub};font-size:10.5px;font-style:italic;font-weight:300;margin-top:8px">${esc(s.b)}</p>` : ''), 'left:60px;right:60px;top:50%;transform:translateY(-50%);text-align:center');
+      h = hlCss(t.hl) + blk(`<p class="r" data-f="a" style="color:${t.tx};font-size:15px;font-weight:400">${fmt(s.a)}</p>`
+        + (s.b ? `<p data-f="b" style="color:${t.sub};font-size:10.5px;font-style:italic;font-weight:300;margin-top:8px">${esc(s.b)}</p>` : ''), 'left:60px;right:60px;top:50%;transform:translateY(-50%);text-align:center');
       break;
     case 'prova':
       bg = BG[s.fundo];
@@ -567,15 +576,15 @@ function slideHTML(s) {
     case 'revista':
       bg = BG[s.fundo];
       h = hlCss('#E77FA8') + (u ? `<div style="position:absolute;left:0;right:0;top:0;height:46%;overflow:hidden">${bgp()}</div>` : '')
-        + blk(`<p class="ser" style="color:${s.fundo === 'rosaforte' ? '#2E1B12' : DARK[s.fundo] ? '#E77FA8' : '#5E1420'};font-size:${u ? 34 : 42}px">${fmt(s.a)}</p>`
-        + (s.b ? `<p class="r" style="color:${t.tx};font-size:12px;margin-top:10px">${fmt(s.b)}</p>` : '')
-        + (s.c ? `<div class="pbox" style="margin-top:12px">${fmt(s.c)}</div>` : ''), `left:36px;right:36px;${u ? 'top:52%' : 'top:50%;transform:translateY(-50%)'}`);
+        + blk(`<p class="ser" data-f="a" style="color:${s.fundo === 'rosaforte' ? '#2E1B12' : DARK[s.fundo] ? '#E77FA8' : '#5E1420'};font-size:${u ? 34 : 42}px">${fmt(s.a)}</p>`
+        + (s.b ? `<p class="r" data-f="b" style="color:${t.tx};font-size:12px;margin-top:10px">${fmt(s.b)}</p>` : '')
+        + (s.c ? `<div class="pbox" data-f="c" style="margin-top:12px">${fmt(s.c)}</div>` : ''), `left:36px;right:36px;${u ? 'top:52%' : 'top:50%;transform:translateY(-50%)'}`);
       break;
     case 'cta':
       bg = BG[s.fundo];
       h = hlCss(t.hl) + blk(R(s.a, t.tx, 14) + `<p style="color:${t.tx};font-size:13px;font-weight:600;margin-top:18px">Comenta</p>`
-        + `<p class="kw" style="color:${DARK[s.fundo] ? '#F7E59B' : '#5E1420'};font-size:${Math.max(30, 64 - (s.b||'').length * 3)}px;margin-top:4px">${esc(s.b || 'PALAVRA')}</p>`
-        + (s.c ? `<p class="r" style="color:${t.sub};font-size:13px;margin-top:14px">${fmt(s.c)}</p>` : ''), 'left:56px;right:56px;top:50%;transform:translateY(-50%);text-align:center');
+        + `<p class="kw" data-f="b" style="color:${DARK[s.fundo] ? '#F7E59B' : '#5E1420'};font-size:${Math.max(30, 64 - (s.b||'').length * 3)}px;margin-top:4px">${esc(s.b || 'PALAVRA')}</p>`
+        + (s.c ? `<p class="r" data-f="c" style="color:${t.sub};font-size:13px;margin-top:14px">${fmt(s.c)}</p>` : ''), 'left:56px;right:56px;top:50%;transform:translateY(-50%);text-align:center');
       break;
   }
   return `<div class="slide" style="background:${bg};--hl:${hlc}">${h}</div>`;
@@ -658,7 +667,7 @@ $('#bigFrame').addEventListener('pointerdown', e => {
   const el = e.target.closest('.t[data-b]'); if (!el || e.button > 0) return;
   e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('drag');
   const k = +el.dataset.b, o = (cur.slides[sel].pos || {})[k] || [0, 0];
-  drag = {el, k, x: e.clientX, y: e.clientY, o, sc: $('#bigFrame').clientWidth / 420, d: [o[0], o[1]]};
+  drag = {el, k, x: e.clientX, y: e.clientY, o, sc: $('#bigFrame').clientWidth / 420, d: [o[0], o[1]], f: e.target.closest('[data-f]')?.dataset.f || ''};
 });
 $('#bigFrame').addEventListener('pointermove', e => {
   if (!drag) return;
@@ -667,13 +676,28 @@ $('#bigFrame').addEventListener('pointermove', e => {
   const mv = drag.el.firstElementChild; mv.style.left = drag.d[0] + 'px'; mv.style.top = drag.d[1] + 'px';
 });
 const endDrag = () => {
-  if (!drag) return; const {k, d, o} = drag; drag.el.classList.remove('drag'); drag = null;
-  if (d[0] === o[0] && d[1] === o[1]) return;
+  if (!drag) return; const {k, d, o, el, f} = drag; drag.el.classList.remove('drag'); drag = null;
+  if (Math.abs(d[0] - o[0]) < 3 && Math.abs(d[1] - o[1]) < 3) { const mv = el.firstElementChild; mv.style.left = o[0] + 'px'; mv.style.top = o[1] + 'px'; return inlOpen(f || 'a', el); }
   edit(s => { s.pos = Object.assign({}, s.pos, {[k]: d}); });
   toast('Texto mudado de sítio. Usa "Desfazer" para voltar atrás.');
 };
 $('#bigFrame').addEventListener('pointerup', endDrag);
 $('#bigFrame').addEventListener('pointercancel', endDrag);
+/* editar o texto no próprio slide */
+let inlF = '';
+function inlOpen(f, el) {
+  inlF = f; const box = $('#inl'), big = box.parentElement.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const w = Math.max(240, Math.min(big.width, r.width + 24));
+  box.style.width = w + 'px';
+  box.style.left = Math.max(0, Math.min(big.width - w, r.left - big.left - 12)) + 'px';
+  box.style.top = Math.max(0, Math.min(big.height - 150, r.top - big.top - 8)) + 'px';
+  box.hidden = false; const ta = $('#inlTa'); ta.value = cur.slides[sel][f] || ''; ta.focus(); ta.select();
+}
+const inlClose = () => { $('#inl').hidden = true; inlF = ''; lastField = ''; };
+$('#inlTa').addEventListener('input', e => { if (!inlF) return; const f = inlF; edit(s => s[f] = e.target.value, 'inl' + f); const ta = $('#t' + f); if (ta) ta.value = e.target.value; renderScore(); });
+$('#inlTa').addEventListener('keydown', e => { if (e.key === 'Escape' || (e.key === 'Enter' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); inlClose(); } });
+$('#inlOk').onclick = inlClose;
+document.addEventListener('pointerdown', e => { if (!$('#inl').hidden && !e.target.closest('#inl')) inlClose(); }, true);
 $('#posReset').onclick = () => { if (!cur.slides[sel].pos) return toast('O texto deste slide já está no sítio original.'); edit(s => { delete s.pos; }); toast('Texto reposto no sítio original.'); };
 $('#esc').addEventListener('input', e => edit(s => s.esc = +e.target.value, 'esc'));
 $('#carName').addEventListener('input', e => { if (lastField !== 'nome') snap(); lastField = 'nome'; cur.nome = e.target.value; unsaved = true; scheduleSave(); renderCarSel(); });
@@ -784,6 +808,10 @@ $('#carSel').addEventListener('change', e => {
   else if (cars[v]) { cur = JSON.parse(JSON.stringify(cars[v])); curId = v; }
   sel = 0; undo = []; lastField = ''; renderAll();
 });
+$('#saveBtn').onclick = async () => {
+  unsaved = true; flushSave(); await saving;
+  toast(cur.origem ? 'Guardado. Os Prontos já mostram esta versão.' : 'Guardado.');
+};
 $('#novoBtn').onclick = () => { flushSave(); cur = MODELOS.molde(); curId = null; sel = 0; undo = []; renderAll(); toast('Molde novo aberto. Guarda-se sozinho quando editares.'); };
 $('#delCar').onclick = async () => {
   if (!curId) { cur = MODELOS.molde(); renderAll(); return; }
@@ -845,6 +873,8 @@ async function saveZip(car) {
 
 /* ---------- prontos + Telegram ---------- */
 const prCache = {};
+const myId = p => Object.keys(cars).find(id => cars[id].origem === p.id);
+const prCar = p => { const id = myId(p); return id ? cars[id] : buildPronto(p); };
 function buildPronto(p) {
   return prCache[p.id] ||= {nome: p.nome.replace(/^\d+ · /, ''), legenda: p.legenda, slides: p.slides.map(([l, o], i) => S(l, Object.assign({id: p.id + '-' + i}, o)))};
 }
@@ -910,25 +940,26 @@ function renderProntos() {
   const L0 = window.PRONTOS || [];
   let grp = '';
   $('#prList').innerHTML = L0.map((p, k) => {
-    const car = buildPronto(p);
+    const car = prCar(p), mine = myId(p);
     const prints = car.slides.map((s, i) => !s.foto && s.p ? `Falta o print do slide ${i + 1}: ${s.p}` : '').filter(Boolean), rev = [...p.rever, ...prints];
     const head = p.grupo && p.grupo !== grp ? `<h2 class="pr-sec">${esc(grp = p.grupo)}</h2>${p.grupoInfo ? `<p class="hint">${esc(p.grupoInfo)}</p>` : ''}` : '';
     return head + `<article class="pr" data-k="${k}">
-      <div><h2>${esc(p.nome)}</h2><p class="from">${p.origem ? esc(p.origem) : 'Modelado de: ' + esc(p.tay)} · ${car.slides.length} slides</p></div>
+      <div><h2>${esc(p.nome)}</h2><p class="from">${p.origem ? esc(p.origem) : 'Modelado de: ' + esc(p.tay)} · ${car.slides.length} slides${mine ? ` · <b class="mine">a tua versão, guardada ${new Date(cars[mine].at || Date.now()).toLocaleString('pt-PT', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</b>` : ''}</p></div>
       <div class="strip">${car.slides.map((s, i) => `<button class="th" title="Ver em grande"><div class="frame"></div><span>${i + 1} · ${esc(L[s.l].n)}</span></button>`).join('')}</div>
       ${rev.length ? `<ul class="rever">${rev.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-      <div><label>Legenda</label><p class="leg">${esc(p.legenda)}</p></div>
+      <div><label>Legenda</label><p class="leg">${esc(car.legenda || '')}</p></div>
       <div class="row">
         <button class="btn pri" data-a="zip">Descarregar</button>
         <button class="btn dark" data-a="tg">Enviar para o Telegram</button>
         <button class="btn" data-a="leg">Copiar legenda</button>
         <button class="btn" data-a="pv">Ver em grande</button>
-        <button class="btn" data-a="ed">Abrir no editor</button>
+        <button class="btn" data-a="ed">${mine ? 'Editar a minha versão' : 'Abrir no editor'}</button>
+        ${mine ? '<button class="btn" data-a="orig">Repor o original</button>' : ''}
         <span class="st" aria-live="polite"></span>
       </div></article>`;
   }).join('');
   document.querySelectorAll('#prList .pr').forEach(a => {
-    const car = buildPronto(L0[+a.dataset.k]);
+    const car = prCar(L0[+a.dataset.k]);
     a.querySelectorAll('.frame').forEach((fr, i) => { ro.observe(fr); mount(fr, car.slides[i]); });
   });
 }
@@ -936,9 +967,9 @@ function openPronto(p, car, i) {
   flushSave();
   const had = Object.keys(cars).find(id => cars[id].origem === p.id);
   if (had) { cur = JSON.parse(JSON.stringify(cars[had])); curId = had; }
-  else { cur = JSON.parse(JSON.stringify(car)); cur.origem = p.id; cur.slides.forEach(s => s.id = uid()); curId = null; unsaved = true; flushSave(); }
+  else { cur = JSON.parse(JSON.stringify(car)); cur.origem = p.id; cur.slides.forEach(s => s.id = uid()); curId = null; }
   sel = Math.min(i, cur.slides.length - 1); undo = []; renderAll(); showView('criar');
-  toast(had ? 'Aberta a tua versão deste carrossel.' : 'Aberto no editor como cópia tua. Arrasta o texto para o mudar de sítio.');
+  toast(had ? 'Aberta a tua versão deste carrossel.' : 'Aberto no editor. Quando mudares alguma coisa, carrega em Guardar.');
 }
 let pvS = null;
 function pvShow() {
@@ -948,7 +979,7 @@ function pvShow() {
   $('#pvDots').innerHTML = car.slides.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('');
   $('#pvPrev').disabled = i === 0; $('#pvNext').disabled = i === n - 1;
 }
-function pvOpen(p, i) { pvS = {p, car: buildPronto(p), i}; $('#pvName').textContent = p.nome; $('#pv').showModal(); pvShow(); requestAnimationFrame(pvShow); }
+function pvOpen(p, i) { pvS = {p, car: prCar(p), i}; $('#pvName').textContent = p.nome; $('#pv').showModal(); pvShow(); requestAnimationFrame(pvShow); }
 const pvGo = d => { if (!pvS) return; const j = pvS.i + d; if (j < 0 || j >= pvS.car.slides.length) return; pvS.i = j; pvShow(); };
 $('#pvPrev').onclick = () => pvGo(-1); $('#pvNext').onclick = () => pvGo(1);
 $('#pvClose').onclick = () => $('#pv').close();
@@ -966,8 +997,15 @@ $('#prList').addEventListener('click', e => {
 });
 $('#prList').addEventListener('click', async e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
-  const art = b.closest('.pr'), p = window.PRONTOS[+art.dataset.k], car = buildPronto(p), st = art.querySelector('.st');
-  if (b.dataset.a === 'leg') { try { await navigator.clipboard.writeText(p.legenda); toast('Legenda copiada.'); } catch (x) { toast('Não deu para copiar. Seleciona o texto da legenda.'); } return; }
+  const art = b.closest('.pr'), p = window.PRONTOS[+art.dataset.k], car = prCar(p), st = art.querySelector('.st');
+  if (b.dataset.a === 'orig') {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Confirmar: apagar a minha versão'; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.textContent = 'Repor o original'; } }, 4000); return; }
+    const id = myId(p), old = cars[id]; delete cars[id]; if (curId === id) { curId = null; cur = JSON.parse(JSON.stringify(buildPronto(p))); } renderCarSel(); renderProntos();
+    try { if (db && dbReady) await db.doc('carrosseis/' + id).delete(); else saveLocal(); toast('Reposto o carrossel original.'); }
+    catch (x) { cars[id] = old; renderProntos(); toast('Não foi possível repor. Tenta outra vez.'); }
+    return;
+  }
+  if (b.dataset.a === 'leg') { try { await navigator.clipboard.writeText(car.legenda || ''); toast('Legenda copiada.'); } catch (x) { toast('Não deu para copiar. Seleciona o texto da legenda.'); } return; }
   if (b.dataset.a === 'ed') return openPronto(p, car, 0);
   if (b.dataset.a === 'pv') return pvOpen(p, 0);
   b.disabled = true;

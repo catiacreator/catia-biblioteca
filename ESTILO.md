@@ -12,8 +12,10 @@ Exemplo de referência: [Algoritmo 2027](carrosseis/estilo-tay/README.md) · ger
 
 ## "Modela os carrosséis da Tay" — o que quer dizer
 Quando a Cátia pede para **modelar** um carrossel da Tay:
-- **Mantém o conteúdo:** as mesmas ideias, pela mesma ordem, a mesma estrutura de slides (gancho, viragem, lista, prova, fecho) e os mesmos dados.
-- **Escreve tudo com outras palavras,** na voz da Cátia (português de Portugal, tom de conversa). Nenhuma frase copiada nem traduzida à letra. Os ganchos e as frases de destaque são reescritos de raiz.
+- **Mantém o conteúdo da Tay:** a mesma ideia, a mesma mensagem e os mesmos dados.
+- **A forma é a fórmula da Luiza,** contada em storytelling: capa com um gancho de história → "**Não é X. Nem Y.**" → o que aconteceu → a viragem → passos 1, 2, 3 → "O que muda: ~~antes~~ → **depois**" → desafio ("faz isto e conta-me nos comentários") → CTA CLUBE / MENTORIA.
+- **Escreve tudo com outras palavras,** na voz da Cátia (português de Portugal, tom de conversa). Nenhuma frase igual, copiada ou traduzida à letra. Os ganchos e as frases de destaque são reescritos de raiz.
+- Histórias pessoais e números só se forem verdadeiros. Quando não se sabe, marca-se para a Cátia confirmar.
 - Os exemplos passam a ser os da Cátia (Instagram, conteúdo, IA, clientes dela) quando os da Tay forem pessoais.
 - O visual segue este guia, e as fotos vêm da biblioteca do estúdio.
 - Depois cola-se o texto no separador "Do roteiro" do estúdio, que o divide pelos slides.
