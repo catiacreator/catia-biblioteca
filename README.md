@@ -12,9 +12,13 @@ Arquivo de publicações de referência do @catiacreator: texto de cada slide, m
 | 2026-01-11 | [7 prompts do ChatGPT que duplicam os teus seguidores em silêncio](posts/2026-01-11-7-prompts-chatgpt-seguidores/README.md) | Carrossel · 9 slides | 104 mil | 2 408 |
 | 2026-01-11 | [O Instagram está a roubar os teus seguidores!](posts/2026-01-11-instagram-roubar-seguidores/README.md) | Carrossel · 7 slides (tutorial desenhado) | 129 mil | 2 222 |
 
-## Padrões comuns
+## Estilo atual
 
-- Estética única: papel texturado branco + letra manuscrita azul-marinho, sem ruído visual.
+Desde dezembro de 2026: foto + fundo sólido, no registo da @tay.ldantas. Guia completo em [ESTILO.md](ESTILO.md).
+
+## Padrões comuns (publicações de jan. 2026)
+
+- Estética da altura (já substituída): papel texturado branco + letra manuscrita azul-marinho, sem ruído visual.
 - Capa = só o título, em letra grande.
 - Último slide igual: "Guarda para mais tarde — E — Segue Cátia Creator".
 - Partilhas sempre acima dos gostos: conteúdo prático que se envia a alguém.
