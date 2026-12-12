@@ -10,6 +10,14 @@ Exemplo de referência: [Algoritmo 2027](carrosseis/estilo-tay/README.md) · ger
 - Sem barra de progresso, setas, logótipos ou etiquetas.
 - Último slide em fundo sólido: "Guarda para mais tarde" + envio + @catiacreator.
 
+## "Modela os carrosséis da Tay" — o que quer dizer
+Quando a Cátia pede para **modelar** um carrossel da Tay:
+- **Mantém o conteúdo:** as mesmas ideias, pela mesma ordem, a mesma estrutura de slides (gancho, viragem, lista, prova, fecho) e os mesmos dados.
+- **Escreve tudo com outras palavras,** na voz da Cátia (português de Portugal, tom de conversa). Nenhuma frase copiada nem traduzida à letra. Os ganchos e as frases de destaque são reescritos de raiz.
+- Os exemplos passam a ser os da Cátia (Instagram, conteúdo, IA, clientes dela) quando os da Tay forem pessoais.
+- O visual segue este guia, e as fotos vêm da biblioteca do estúdio.
+- Depois cola-se o texto no separador "Do roteiro" do estúdio, que o divide pelos slides.
+
 ## Cores
 | Uso | Cor | Hex |
 |---|---|---|
