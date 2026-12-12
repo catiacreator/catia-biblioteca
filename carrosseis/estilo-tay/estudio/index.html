@@ -45,6 +45,19 @@ main{max-width:1320px;margin:0 auto;padding:20px max(16px,4vw) 48px}
 .big{flex:1 1 auto;max-width:460px}
 .frame{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:6px;box-shadow:0 10px 40px #2e1a1230}
 .frame>.slide{position:absolute;left:0;top:0;transform-origin:0 0}
+#pv{border:0;border-radius:20px;padding:16px;background:var(--card);color:var(--ink);width:min(560px,96vw);max-height:96vh;overflow:auto}
+#pv::backdrop{background:#150f0dd9}
+.pv-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pv-row{display:flex;align-items:center;gap:8px;margin:12px 0}
+.pv-big{flex:1;margin:0 auto;width:min(100%,calc((96vh - 190px) * .8))}
+#pvFrame{touch-action:pan-y}
+.pv-dots{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.pv-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.pv-dots i.on{background:var(--hot)}
+@media(max-width:600px){#pv .navbtn{display:none}}
+#bigFrame .t{cursor:grab;touch-action:none;outline:1px dashed transparent;outline-offset:4px;border-radius:2px}
+#bigFrame .t:hover,#bigFrame .t.drag{outline-color:#E77FA8}
+#bigFrame .t.drag{cursor:grabbing}
 .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
 .th{flex:none;width:96px;scroll-snap-align:start;border:0;background:none;padding:0;text-align:center;font-size:11px;color:var(--mute)}
@@ -251,6 +264,7 @@ dialog::backdrop{background:#1a0e09aa}
         <button class="navbtn" id="nextBtn" aria-label="Slide seguinte">›</button>
       </div>
       <div class="meta"><span id="slideInfo"></span><span id="saveInfo">A carregar…</span></div>
+      <div class="meta"><span>Arrasta o texto no slide para o pôr onde quiseres. Guarda sozinho.</span><button class="btn" id="posReset" style="min-height:36px">Repor o texto no sítio</button></div>
       <div class="strip" id="strip"></div>
     </div>
     <div class="panel" id="editor">
@@ -333,6 +347,16 @@ dialog::backdrop{background:#1a0e09aa}
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 <div id="exp" aria-hidden="true"></div>
+<dialog id="pv" aria-label="Pré-visualização do carrossel">
+  <div class="pv-top"><b id="pvName"></b><button class="btn" id="pvClose">Fechar</button></div>
+  <div class="pv-row">
+    <button class="navbtn" id="pvPrev" aria-label="Slide anterior">‹</button>
+    <div class="pv-big"><div class="frame" id="pvFrame"></div></div>
+    <button class="navbtn" id="pvNext" aria-label="Slide seguinte">›</button>
+  </div>
+  <div class="pv-dots" id="pvDots"></div>
+  <div class="pv-top"><span id="pvInfo" class="st"></span><button class="btn pri" id="pvEdit">Editar este slide</button></div>
+</dialog>
 <input type="file" id="fileIn" accept="image/jpeg,image/png,image/webp" multiple hidden>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -493,7 +517,7 @@ function slideHTML(s) {
   const bgp = (pos = s.fy) => u ? `<div class="bgp" style="background-image:url('${esc(u)}');background-position:50% ${+pos}%"></div>` : `<div class="empty">Escolhe uma foto</div>`;
   const ov = css => `<div class="ov" style="background:${css}"></div>`;
   const e = (s.esc ?? 30) / 100;
-  const blk = (html, css) => `<div class="t" style="${css}">${html}</div>`;
+  let bi = 0; const blk = (html, css) => { const k = bi++, o = (s.pos || {})[k] || [0, 0]; return html ? `<div class="t" data-b="${k}" style="${css}"><div class="mv" style="position:relative;left:${o[0]}px;top:${o[1]}px">${html}</div></div>` : ''; };
   const B = (x, c, z = 15.5) => x ? `<p class="b" style="color:${c};font-size:${z}px">${fmt(x)}</p>` : '';
   const R = (x, c, z = 14) => x ? `<p class="r" style="color:${c};font-size:${z}px">${fmt(x)}</p>` : '';
   const gap = '<div class="g"></div>';
@@ -628,6 +652,29 @@ $('#lays').addEventListener('click', e => { const b = e.target.closest('button[d
 $('#sws').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; edit(s => s.fundo = b.dataset.f); renderEditor(); });
 for (const f of ['a','b','c']) $('#t' + f).addEventListener('input', e => edit(s => s[f] = e.target.value, 't' + f));
 $('#fy').addEventListener('input', e => edit(s => s.fy = +e.target.value, 'fy'));
+/* arrastar o texto no slide grande */
+let drag = null;
+$('#bigFrame').addEventListener('pointerdown', e => {
+  const el = e.target.closest('.t[data-b]'); if (!el || e.button > 0) return;
+  e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('drag');
+  const k = +el.dataset.b, o = (cur.slides[sel].pos || {})[k] || [0, 0];
+  drag = {el, k, x: e.clientX, y: e.clientY, o, sc: $('#bigFrame').clientWidth / 420, d: [o[0], o[1]]};
+});
+$('#bigFrame').addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = Math.round(drag.o[0] + (e.clientX - drag.x) / drag.sc), dy = Math.round(drag.o[1] + (e.clientY - drag.y) / drag.sc);
+  drag.d = [Math.max(-400, Math.min(400, dx)), Math.max(-500, Math.min(500, dy))];
+  const mv = drag.el.firstElementChild; mv.style.left = drag.d[0] + 'px'; mv.style.top = drag.d[1] + 'px';
+});
+const endDrag = () => {
+  if (!drag) return; const {k, d, o} = drag; drag.el.classList.remove('drag'); drag = null;
+  if (d[0] === o[0] && d[1] === o[1]) return;
+  edit(s => { s.pos = Object.assign({}, s.pos, {[k]: d}); });
+  toast('Texto mudado de sítio. Usa "Desfazer" para voltar atrás.');
+};
+$('#bigFrame').addEventListener('pointerup', endDrag);
+$('#bigFrame').addEventListener('pointercancel', endDrag);
+$('#posReset').onclick = () => { if (!cur.slides[sel].pos) return toast('O texto deste slide já está no sítio original.'); edit(s => { delete s.pos; }); toast('Texto reposto no sítio original.'); };
 $('#esc').addEventListener('input', e => edit(s => s.esc = +e.target.value, 'esc'));
 $('#carName').addEventListener('input', e => { if (lastField !== 'nome') snap(); lastField = 'nome'; cur.nome = e.target.value; unsaved = true; scheduleSave(); renderCarSel(); });
 $('#legenda').addEventListener('input', e => { if (lastField !== 'leg') snap(); lastField = 'leg'; cur.legenda = e.target.value; unsaved = true; scheduleSave(); renderScore(); });
@@ -749,7 +796,7 @@ function scheduleSave() { $('#saveInfo').textContent = 'Por guardar…'; clearTi
 function flushSave() {
   clearTimeout(saveT); if (!unsaved) return; unsaved = false;
   if (!curId) curId = uid();
-  const body = {nome: cur.nome || 'Sem nome', legenda: cur.legenda || '', slides: cur.slides, at: Date.now()};
+  const body = {nome: cur.nome || 'Sem nome', legenda: cur.legenda || '', slides: cur.slides, at: Date.now(), ...(cur.origem ? {origem: cur.origem} : {})};
   cars[curId] = JSON.parse(JSON.stringify(body)); renderCarSel();
   const id = curId;
   saving = saving.then(async () => {
@@ -868,13 +915,14 @@ function renderProntos() {
     const head = p.grupo && p.grupo !== grp ? `<h2 class="pr-sec">${esc(grp = p.grupo)}</h2>${p.grupoInfo ? `<p class="hint">${esc(p.grupoInfo)}</p>` : ''}` : '';
     return head + `<article class="pr" data-k="${k}">
       <div><h2>${esc(p.nome)}</h2><p class="from">${p.origem ? esc(p.origem) : 'Modelado de: ' + esc(p.tay)} · ${car.slides.length} slides</p></div>
-      <div class="strip">${car.slides.map((s, i) => `<div class="th"><div class="frame"></div><span>${i + 1} · ${esc(L[s.l].n)}</span></div>`).join('')}</div>
+      <div class="strip">${car.slides.map((s, i) => `<button class="th" title="Ver em grande"><div class="frame"></div><span>${i + 1} · ${esc(L[s.l].n)}</span></button>`).join('')}</div>
       ${rev.length ? `<ul class="rever">${rev.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <div><label>Legenda</label><p class="leg">${esc(p.legenda)}</p></div>
       <div class="row">
         <button class="btn pri" data-a="zip">Descarregar</button>
         <button class="btn dark" data-a="tg">Enviar para o Telegram</button>
         <button class="btn" data-a="leg">Copiar legenda</button>
+        <button class="btn" data-a="pv">Ver em grande</button>
         <button class="btn" data-a="ed">Abrir no editor</button>
         <span class="st" aria-live="polite"></span>
       </div></article>`;
@@ -884,11 +932,44 @@ function renderProntos() {
     a.querySelectorAll('.frame').forEach((fr, i) => { ro.observe(fr); mount(fr, car.slides[i]); });
   });
 }
+function openPronto(p, car, i) {
+  flushSave();
+  const had = Object.keys(cars).find(id => cars[id].origem === p.id);
+  if (had) { cur = JSON.parse(JSON.stringify(cars[had])); curId = had; }
+  else { cur = JSON.parse(JSON.stringify(car)); cur.origem = p.id; cur.slides.forEach(s => s.id = uid()); curId = null; unsaved = true; flushSave(); }
+  sel = Math.min(i, cur.slides.length - 1); undo = []; renderAll(); showView('criar');
+  toast(had ? 'Aberta a tua versão deste carrossel.' : 'Aberto no editor como cópia tua. Arrasta o texto para o mudar de sítio.');
+}
+let pvS = null;
+function pvShow() {
+  const {car, i} = pvS, n = car.slides.length;
+  ro.observe($('#pvFrame')); mount($('#pvFrame'), car.slides[i]);
+  $('#pvInfo').textContent = `Slide ${i + 1} de ${n} · ${L[car.slides[i].l].n}`;
+  $('#pvDots').innerHTML = car.slides.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('');
+  $('#pvPrev').disabled = i === 0; $('#pvNext').disabled = i === n - 1;
+}
+function pvOpen(p, i) { pvS = {p, car: buildPronto(p), i}; $('#pvName').textContent = p.nome; $('#pv').showModal(); pvShow(); requestAnimationFrame(pvShow); }
+const pvGo = d => { if (!pvS) return; const j = pvS.i + d; if (j < 0 || j >= pvS.car.slides.length) return; pvS.i = j; pvShow(); };
+$('#pvPrev').onclick = () => pvGo(-1); $('#pvNext').onclick = () => pvGo(1);
+$('#pvClose').onclick = () => $('#pv').close();
+$('#pv').addEventListener('close', () => { pvS = null; });
+$('#pv').addEventListener('click', e => { if (e.target === $('#pv')) $('#pv').close(); });
+$('#pv').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') pvGo(-1); if (e.key === 'ArrowRight') pvGo(1); });
+let pvX = null;
+$('#pvFrame').addEventListener('pointerdown', e => { pvX = e.clientX; });
+$('#pvFrame').addEventListener('pointerup', e => { if (pvX === null) return; const d = e.clientX - pvX; pvX = null; if (Math.abs(d) > 40) pvGo(d < 0 ? 1 : -1); else pvGo(1); });
+$('#pvEdit').onclick = () => { const {p, car, i} = pvS; $('#pv').close(); openPronto(p, car, i); };
+$('#prList').addEventListener('click', e => {
+  const th = e.target.closest('.th'); if (!th) return;
+  const art = th.closest('.pr');
+  pvOpen(window.PRONTOS[+art.dataset.k], [...art.querySelectorAll('.th')].indexOf(th));
+});
 $('#prList').addEventListener('click', async e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
   const art = b.closest('.pr'), p = window.PRONTOS[+art.dataset.k], car = buildPronto(p), st = art.querySelector('.st');
   if (b.dataset.a === 'leg') { try { await navigator.clipboard.writeText(p.legenda); toast('Legenda copiada.'); } catch (x) { toast('Não deu para copiar. Seleciona o texto da legenda.'); } return; }
-  if (b.dataset.a === 'ed') { flushSave(); cur = JSON.parse(JSON.stringify(car)); cur.slides.forEach(s => s.id = uid()); curId = null; sel = 0; undo = []; unsaved = true; flushSave(); renderAll(); showView('criar'); return toast('Aberto no editor como cópia tua.'); }
+  if (b.dataset.a === 'ed') return openPronto(p, car, 0);
+  if (b.dataset.a === 'pv') return pvOpen(p, 0);
   b.disabled = true;
   try { if (b.dataset.a === 'zip') await saveZip(car); else await sendTelegram(car, st); } finally { b.disabled = false; }
 });
