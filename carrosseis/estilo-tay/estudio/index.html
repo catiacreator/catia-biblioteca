@@ -271,6 +271,7 @@ dialog::backdrop{background:#1a0e09aa}
       <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn dark" id="tgSave">Guardar</button><button class="btn" id="tgTest">Enviar mensagem de teste</button></div>
     </details>
   </div>
+  <div class="chips" id="prCri" role="group" aria-label="Filtrar por criadora" style="margin:4px 0 14px"></div>
   <div class="pr-list" id="prList"></div>
 </section>
 <section class="view" id="v-roteiro" hidden>
@@ -1125,12 +1126,22 @@ async function sendTelegram(car, st) {
     toast('O envio direto foi bloqueado. Usa "Descarregar".');
   }
 }
+const CRIADORAS = ['Tay', 'Luiza', 'Isabella', 'Cleice', 'Kênia', 'Bárbara'];
+let prCri = 'Todas';
+const criOf = p => p.meu ? 'Meus' : (p.criador || (/luiza/i.test(p.grupo || '') ? 'Luiza' : /etiquetas|isabella/i.test(p.grupo || '') ? 'Isabella' : 'Tay'));
+function renderCri(L0, pubMode) {
+  const n = k => L0.filter(p => !!pub[p.id] === pubMode && (k === 'Todas' || criOf(p) === k)).length;
+  const ks = ['Todas', ...CRIADORAS, ...(L0.some(p => p.meu) ? ['Meus'] : [])];
+  $('#prCri').innerHTML = ks.map(k => `<button class="chip" data-c="${k}" aria-pressed="${k === prCri}">${k === 'Meus' ? 'Os meus' : k} <span style="opacity:.6">${n(k)}</span></button>`).join('');
+}
 function renderProntos() {
   const L0 = allPr();
   let grp = '';
   const pubMode = prMode === 'publicados';
+  renderCri(L0, pubMode);
   const html = L0.map((p, k) => {
     if (!!pub[p.id] !== pubMode) return '';
+    if (prCri !== 'Todas' && criOf(p) !== prCri) return '';
     const car = prCar(p), mine = myId(p);
     const prints = car.slides.map((s, i) => !s.foto && s.p ? `Falta o print do slide ${i + 1}: ${s.p}` : '').filter(Boolean), rev = [...p.rever, ...prints];
     const head = p.grupo && p.grupo !== grp ? `<h2 class="pr-sec">${esc(grp = p.grupo)}</h2>${p.grupoInfo ? `<p class="hint">${esc(p.grupoInfo)}</p>` : ''}` : '';
@@ -1153,7 +1164,7 @@ function renderProntos() {
   }).join('');
   $('#prTitle').textContent = pubMode ? 'Carrosséis publicados' : 'Carrosséis prontos';
   document.querySelectorAll('.prOnly').forEach(x => x.hidden = pubMode); document.querySelectorAll('.pubOnly').forEach(x => x.hidden = !pubMode); $('#tgBox').hidden = pubMode;
-  $('#prList').innerHTML = html || `<p class="hint" style="padding:20px 4px">${pubMode ? 'Ainda não marcaste nenhum carrossel como publicado. Nos Prontos, carrega em «Marcar como publicado».' : 'Já publicaste todos. 🎉 Estão no separador Publicados.'}</p>`;
+  $('#prList').innerHTML = html || `<p class="hint" style="padding:20px 4px">${prCri !== 'Todas' ? (prCri === 'Meus' ? 'Ainda não há carrosséis teus aqui.' : `Ainda não há carrosséis modelados da ${prCri}${pubMode ? ' publicados' : ''}. Manda-me o @ dela ou um post e eu faço.`) : pubMode ? 'Ainda não marcaste nenhum carrossel como publicado. Nos Prontos, carrega em «Marcar como publicado».' : 'Já publicaste todos. 🎉 Estão no separador Publicados.'}</p>`;
   document.querySelectorAll('#prList .pr').forEach(a => {
     const car = prCar(L0[+a.dataset.k]);
     a.querySelectorAll('.frame').forEach((fr, i) => { ro.observe(fr); mount(fr, car.slides[i]); });
@@ -1236,6 +1247,7 @@ let pvX = null;
 $('#pvFrame').addEventListener('pointerdown', e => { pvX = e.clientX; });
 $('#pvFrame').addEventListener('pointerup', e => { if (pvX === null) return; const d = e.clientX - pvX; pvX = null; if (Math.abs(d) > 40) pvGo(d < 0 ? 1 : -1); else pvGo(1); });
 $('#pvEdit').onclick = () => { const {p, car, i} = pvS; $('#pv').close(); openPronto(p, car, i); };
+$('#prCri').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { prCri = b.dataset.c; renderProntos(); } });
 $('#prList').addEventListener('click', e => {
   const th = e.target.closest('.th'); if (!th) return;
   const art = th.closest('.pr');

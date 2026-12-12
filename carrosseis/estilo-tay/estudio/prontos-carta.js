@@ -2,7 +2,7 @@
    Só o visual vem de lá; os temas e as frases são da Cátia. Fotos: as da biblioteca que mais se aproximam (ainda faltam as fotos novas neste estilo). */
 (window.PRONTOS = window.PRONTOS || []).push(
 {
-  id: 'c1-desistir', grupo: 'Estilo carta', grupoInfo: 'Capa com título ao centro, notas com frase marcada e opções, lista de bolinhas e frase serifada no fim. Para usar também nos carrosséis da Cleice e da Kenia.',
+  id: 'c1-desistir', criador: 'Tay', grupo: 'Estilo carta', grupoInfo: 'Capa com título ao centro, notas com frase marcada e opções, lista de bolinhas e frase serifada no fim. Para usar também nos carrosséis da Cleice e da Kenia.',
   nome: 'C1 · Antes de desistires do Instagram, lê isto', origem: 'Estilo carta · texto novo',
   legenda: 'Quem chega ao teu perfil tem três segundos para perceber o que fazes.\n\nSe precisar de adivinhar, sai.\n\nQual destes quatro já tens no teu perfil?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: [],
@@ -17,7 +17,7 @@
   ]
 },
 {
-  id: 'c2-conversa', nome: 'C2 · Porque é que as tuas seguidoras não te mandam mensagem', origem: 'Estilo carta · texto novo',
+  criador: 'Tay', id: 'c2-conversa', nome: 'C2 · Porque é que as tuas seguidoras não te mandam mensagem', origem: 'Estilo carta · texto novo',
   legenda: 'Visualizações sem conversas não pagam contas.\n\nA maioria das pessoas gosta do que publicas, guarda e segue em frente. Não por falta de interesse: ninguém lhes disse o que fazer a seguir.\n\nQual destes vais testar primeiro?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: [],
   slides: [

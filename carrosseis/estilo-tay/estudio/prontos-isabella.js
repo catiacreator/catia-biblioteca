@@ -8,7 +8,7 @@ const LEG = '\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pel
 const NP = 'não\nprecisas de';
 (window.PRONTOS = window.PRONTOS || []).push(
 {
-  id: 'i1-nao-precisas', grupo: 'Estilo etiquetas e sublinhados', grupoInfo: 'Estilos do perfil @draisabellasartori: etiquetas rosa, palavras espalhadas, texto justificado, citação bordô e título sublinhado. As fotos ficam melhor com humor (animais, pessoas mais velhas, fotos antigas).',
+  criador: 'Isabella', id: 'i1-nao-precisas', grupo: 'Estilo etiquetas e sublinhados', grupoInfo: 'Estilos do perfil @draisabellasartori: etiquetas rosa, palavras espalhadas, texto justificado, citação bordô e título sublinhado. As fotos ficam melhor com humor (animais, pessoas mais velhas, fotos antigas).',
   nome: 'I1 · O que achas que precisas para crescer no Instagram', origem: 'Estilo etiquetas rosa · texto novo',
   legenda: 'Passei muito tempo a achar que me faltava alguma coisa para começar a sério.\n\nUma ferramenta, mais seguidores, um feed mais bonito.\n\nNão faltava. Faltava saber para quem estava a falar.\n\nQual destes ainda achas que precisas?' + LEG,
   rever: ['Legenda: é na primeira pessoa. Confirma se é verdade para ti.'],
@@ -25,7 +25,7 @@ const NP = 'não\nprecisas de';
   ]
 },
 {
-  id: 'i2-disciplina', nome: 'I2 · Não é falta de disciplina', origem: 'Estilo título sublinhado · texto novo',
+  criador: 'Isabella', id: 'i2-disciplina', nome: 'I2 · Não é falta de disciplina', origem: 'Estilo título sublinhado · texto novo',
   legenda: 'Muita gente acha que deixa de publicar por preguiça.\n\nNa maior parte das vezes, montou um plano que não cabe na vida real.\n\nQual destas te soa familiar?' + LEG,
   rever: [],
   slides: [
@@ -40,7 +40,7 @@ const NP = 'não\nprecisas de';
   ]
 },
 {
-  id: 'i3-rascunhos', nome: 'I3 · O post que nunca publicaste', origem: 'Estilo palavras espalhadas + citação bordô · texto novo',
+  criador: 'Isabella', id: 'i3-rascunhos', nome: 'I3 · O post que nunca publicaste', origem: 'Estilo palavras espalhadas + citação bordô · texto novo',
   legenda: 'Quantos rascunhos tens guardados à espera do momento certo?\n\nO post imperfeito que publicas hoje ensina-te mais do que o perfeito que fica na gaveta.\n\nPublica um esta semana e conta-me.' + LEG,
   rever: ['As frases nas citações são tuas (sem autor). Se preferires, põe o teu nome por baixo.'],
   slides: [

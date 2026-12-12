@@ -7,7 +7,7 @@ const LEG = '\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pel
 const F = (foto, foto2, foto3, a, b, c, o) => ['filme', Object.assign({foto, foto2, foto3, a, b: b || '', c: c || '', fy: 35, esc: 30}, o)];
 (window.PRONTOS = window.PRONTOS || []).push(
 {
-  id: 'f1-nao-e-para-mim', grupo: 'Estilo filme', grupoInfo: 'Modelado de um post da Tay em formato de filme: 2 ou 3 fotos tuas por slide e uma frase que continua de foto para foto. No editor, o layout «Filme (2–3 fotos)» tem um botão para cada foto.',
+  criador: 'Tay', id: 'f1-nao-e-para-mim', grupo: 'Estilo filme', grupoInfo: 'Modelado de um post da Tay em formato de filme: 2 ou 3 fotos tuas por slide e uma frase que continua de foto para foto. No editor, o layout «Filme (2–3 fotos)» tem um botão para cada foto.',
   nome: 'F1 · E se «isto não é para mim» for só medo?', origem: 'Estilo filme · texto novo',
   legenda: 'Durante muito tempo disse que o Instagram não era para mim.\n\nQue não tinha jeito para a câmara. Que já tinha passado a idade de começar.\n\nNão era verdade. Era medo, com outro nome.\n\nQual destas frases ainda dizes a ti mesma?' + LEG,
   rever: ['Legenda: é na primeira pessoa. Confirma se é verdade para ti.'],
