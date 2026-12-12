@@ -34,3 +34,4 @@ Combinações: castanho → manteiga + rosa · vermelho → branco + rosa · ros
 - Fotos tuas, luz quente e natural, ar de filme (esplanada, jardim, casa, bastidores).
 - Em ecrã inteiro, sem molduras.
 - Passar sempre pelo filtro de filme (`carrosseis/estilo-tay/filtro.py`): menos saturação, meios-tons escuros, pretos lavados, tons âmbar, vinheta e grão.
+- Misturar fotos tuas com **fotos do dia a dia sem pessoas** (secretária à noite, mãos a escrever, café, rua, sofá, janela com chuva), como a Tay faz. Banco em `carrosseis/estilo-tay/fotos/dia-a-dia/`. São fotos que podes tirar tu com o telemóvel: luz de candeeiro ou de fim de tarde, de perto, com espaço vazio para o texto.
