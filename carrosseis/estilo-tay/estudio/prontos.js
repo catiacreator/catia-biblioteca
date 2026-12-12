@@ -15,7 +15,7 @@ window.PRONTOS = [
   rever: ['Slide 3: faz mesmo o teste no ChatGPT (ou noutra IA) e escreve o que aconteceu contigo. Se apareceste, muda a história para «apareci, mas…».'],
   slides: [
     ['capa', {foto: 'retrato-noite', fy: 25, a: 'Perguntei ao ChatGPT\nquem me recomendava para aprender Instagram.', b: 'A resposta deixou-me a pensar ->'}],
-    ['liso', {fundo: 'castanho', a: '**Não é o Google. Nem são os teus seguidores.**', b: 'Cada vez mais, quem decide a quem a cliente chega é uma IA. ->'}],
+    ['liso', {fundo: 'castanho', a: '**Não é o Google. Nem são os teus seguidores.**', b: 'A primeira opinião que a cliente ouve já vem, muitas vezes, de uma IA. ->'}],
     ['dialogo', {foto: 'computador', fy: 40, a: 'O que aconteceu:', b: 'deu-me uma lista de nomes, com uma frase sobre cada um.', c: '**Quem tinha uma frase clara sobre o que faz, aparecia. Quem não tinha, não existia.**'}],
     ['liso', {fundo: 'rosa', a: '**A IA só recomenda quem consegue explicar.**', c: 'Se nem tu dizes numa frase o que fazes, ela também não vai dizer por ti. ->'}],
     ['dialogo', {foto: 'secretaria-pb', fy: 35, a: '1. Escreve a tua frase.', b: '«Ajudo [quem] a [resultado] com [como].»', c: '**Põe-na na bio, no site e na primeira linha dos posts.**'}],
@@ -54,7 +54,7 @@ window.PRONTOS = [
     ['liso', {fundo: 'castanho', a: '**A rotina perfeita não existe.**', c: 'Existe a que te leva ao que queres, com a energia que tens. ->'}],
     ['dialogo', {foto: 'maos-escrever', fy: 45, a: '1. Descobre a tua hora boa.', b: 'Durante uma semana, aponta quando te sentes mais desperta.', c: '**É aí que vai o trabalho difícil.**'}],
     ['dialogo', {foto: 'tripe-gravar', fy: 40, a: '2. Protege essa hora.', b: 'Sem reuniões, sem mensagens, sem lavar loiça.', c: '**Uma hora boa vale mais do que quatro distraídas.**'}],
-    ['caixa', {foto: 'biblioteca-noite', esc: 50, a: '3. Arruma o resto à volta.', b: 'Tarefas leves quando estás cansada\nPausas antes de te esgotares\nUm fim de dia que seja teu', c: 'E esquece o despertador das 5h. ->'}],
+    ['caixa', {foto: 'biblioteca-noite', esc: 50, a: '3. Arruma o resto à volta.', b: 'Tarefas leves quando estás cansada\nPausas antes de te esgotares\nUm fim de dia que seja teu', c: 'E esquece a rotina dos outros. ->'}],
     ['liso', {fundo: 'vermelho', a: 'O que muda:', b: '~~a manhã de outra pessoa~~ → **o teu dia, ao teu ritmo**'}],
     ['dialogo', {foto: 'alfama-tarde', fy: 25, a: 'Conta-me nos comentários:', b: 'és de manhã, de tarde ou de noite?', c: '**Quero ver quantas somos do clube da noite.**'}],
     CTA('rosa')
@@ -108,19 +108,19 @@ window.PRONTOS = [
     ['dialogo', {foto: 'maos-caderno', fy: 50, a: '2. Ideias no papel, não nas notas da app.', b: 'Um caderno não te manda notificações.', c: '**E as ideias ficam mais tuas.**'}],
     ['dialogo', {foto: 'rua-eletrico', fy: 40, a: '3. Sai à rua de mãos vazias.', b: 'Dez minutos, à volta do quarteirão.', c: '**É lá fora que estão as histórias para contar.**'}],
     ['liso', {fundo: 'vermelho', a: 'O que muda:', b: '~~96 desbloqueios por dia~~ → **mais vida para contar**'}],
-    ['frase', {foto: 'campo-dourado', fy: 50, esc: 20, a: 'Para teres o que contar,\n**primeiro tens de viver.**'}],
+    ['frase', {foto: 'campo-dourado', fy: 50, esc: 20, a: 'Ontem foram 96.\n**Hoje quero que sejam menos.**'}],
     ['dialogo', {foto: 'quarto-manha', fy: 50, a: 'Vai ver o teu número agora', b: 'e escreve-o nos comentários.', c: '**Sem julgamentos. Eu já disse o meu.**'}],
     CTA('rosa')
   ]
 },
 {
   id: 'p07-talento', nome: '07 · O que fazias aos 10 anos sem ninguém pedir?', tay: 'Negar seu talento é negar à Deus',
-  legenda: 'Muitas vezes, aquilo que nos torna diferentes é a primeira coisa que escondemos para parecer profissionais.\n\nO que fazias em criança sem ninguém te pedir?' + LEG,
+  legenda: 'O que fazias sem esforço em criança ainda está aí. Muitas vezes, é a melhor pista para o teu conteúdo.\n\nO que fazias em criança sem ninguém te pedir?' + LEG,
   rever: ['Slide 3: põe o que tu fazias em criança (ex.: escrever, desenhar, inventar histórias). Confirma que é verdade.'],
   slides: [
     ['capa', {foto: 'campo-retrato', fy: 25, a: 'O que fazias aos 10 anos\nsem ninguém te pedir?'}],
     ['liso', {fundo: 'castanho', a: '**Não era um passatempo. Nem uma fase.**', b: 'Era uma pista sobre aquilo em que és boa. ->'}],
-    ['dialogo', {foto: 'maos-escrever', fy: 45, a: 'Eu passava as tardes a escrever histórias em cadernos.', b: 'Depois cresci e achei que isso não era coisa de adulta séria.', c: '**Hoje escrevo legendas todos os dias. E é o que me paga as contas.**'}],
+    ['dialogo', {foto: 'maos-escrever', fy: 45, a: 'Eu passava as tardes a escrever histórias em cadernos.', b: 'Inventava personagens, dava-lhes nomes e escrevia o que lhes acontecia.', c: '**Hoje escrevo legendas todos os dias. Afinal, é o mesmo gesto.**'}],
     ['liso', {fundo: 'rosa', a: '**O que te torna diferente costuma estar aí.**', c: 'No que fazias sem esforço, antes de te dizerem o que era «útil». ->'}],
     ['dialogo', {foto: 'livraria', fy: 30, a: '1. Faz a lista.', b: 'Três coisas que fazias em criança sem ninguém mandar.', c: '**Não as julgues ainda.**'}],
     ['dialogo', {foto: 'secretaria-pb', fy: 35, a: '2. Procura onde já aparecem.', b: 'Nos teus posts mais comentados, nas tuas melhores aulas, nos elogios que recebes.', c: '**Já lá estão. Só não lhes deste nome.**'}],
@@ -138,7 +138,7 @@ window.PRONTOS = [
     ['capa', {foto: 'tweed', fy: 20, a: 'Duas criadoras vendem o mesmo curso.\nUma cobra o triplo e esgota.'}],
     ['liso', {fundo: 'castanho', a: '**Não é o conteúdo. Nem o número de seguidores.**', b: 'É aquilo que cada uma faz a cliente sentir. ->'}],
     ['dialogo', {foto: 'computador', fy: 40, a: 'Uma diz: «12 aulas sobre Reels.»', b: 'A outra diz: «Vais deixar de ter vergonha de aparecer.»', c: '**Adivinha qual vende mais.**'}],
-    ['liso', {fundo: 'rosa', a: '**As pessoas compram uma versão nova de si.**', c: 'O teu produto é só o caminho até lá. ->'}],
+    ['liso', {fundo: 'rosa', a: '**As pessoas compram uma versão nova de si.**', c: 'O curso é o veículo. A mudança é o produto. ->'}],
     ['dialogo', {foto: 'maos-escrever', fy: 45, a: '1. Descobre a transformação.', b: 'Pergunta às tuas clientes: o que mudou em ti depois?', c: '**Usa as palavras delas, não as tuas.**'}],
     ['dialogo', {foto: 'secretaria-noite', fy: 50, a: '2. Vende o depois, não o conteúdo.', b: 'Troca «12 aulas» por aquilo que ela vai conseguir fazer.', c: '**A lista de aulas vem no fim.**'}],
     ['caixa', {foto: 'tripe-sala', esc: 50, a: '3. Mostra quem já lá chegou.', b: 'O antes e o depois de uma aluna\nUma mensagem real\nO que ela faz hoje', c: 'É isso que cria desejo. ->'}],
