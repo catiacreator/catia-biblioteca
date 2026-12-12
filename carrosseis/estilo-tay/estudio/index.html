@@ -383,6 +383,8 @@ const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>').
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 /* ---------- dados fixos ---------- */
+/* Fotos geradas com o cabelo comprido: a Cátia tem o cabelo pelos ombros. Ficam escondidas (podes mostrá-las na biblioteca). */
+const CABELO_LONGO = ['aula','bastidor','chiado','comboio','espelho','fato','janela','mercado','pintar','sofa','esplanada-riso','janela-cidade'];
 const BUILTIN = [
  ['fato','Retrato','Luz de dia'],['tweed','Retrato','Dourado'],['selfie','Retrato','Escuro quente'],
  ['computador','Em ação','Escuro quente'],['bastidor','Em ação','Dourado'],['chiado','Retrato','Dourado'],['janela','Em ação','Dourado'],
@@ -396,7 +398,7 @@ const BUILTIN = [
  ['campo-dourado','Ambiente','Dourado'],['biblioteca-noite','Ambiente','Escuro quente'],['comboio-noite','Em ação','Frio'],['quarto-manha','Ambiente','Dourado'],
   ['esplanada-riso','Em ação','Dourado'],['tripe-sala','Em ação','Escuro quente'],['alfama-tarde','Retrato','Dourado'],['secretaria-pb','Em ação','Preto e branco'],['retrato-noite','Retrato','Escuro quente'],['livraria','Em ação','Escuro quente'],['nata-balcao','Ambiente','Dourado'],['eletrico-chuva','Ambiente','Frio'],['flores-mercado','Em ação','Dourado'],['quarto-gravar','Ambiente','Escuro quente'],['escadas-pb','Ambiente','Preto e branco'],
   ['campo-retrato','Retrato','Dourado'],['sofa-riso','Retrato','Escuro quente'],['passadeira-multidao','Retrato','Frio'],['telemovel-cama','Ambiente','Frio'],['maos-planear','Em ação','Escuro quente'],['correr-parque','Em ação','Dourado']
-].map(([id,tipo,luz]) => ({id, src:'fotos/'+id+'.jpg', tipo, luz, nome:id.replace(/-/g,' '), oculta:false}));
+].map(([id,tipo,luz]) => ({id, src:'fotos/'+id+'.jpg', tipo, luz, nome:id.replace(/-/g,' '), oculta:CABELO_LONGO.includes(id)}));
 const TIPOS = ['Retrato','Em ação','Ambiente','Prova'];
 const LUZES = ['Escuro quente','Dourado','Luz de dia','Frio','Preto e branco'];
 const ALVO_T = {'Retrato':27,'Em ação':31,'Ambiente':37,'Prova':5};
@@ -427,7 +429,7 @@ const SOLID = {liso:1, citacao:1, prova:1, cta:1};
 const S = (l, o) => Object.assign({id:uid(), l, foto:null, fy:35, esc:30, fundo:'castanho', a:'', b:'', c:''}, o);
 const MODELOS = {
  algoritmo: () => ({nome:'O algoritmo de 2027', legenda:'O Instagram de 2027 já não te mede em likes.\n\nQual destes mitos ainda segues?', slides:[
-  S('capa',{foto:'fato', fy:20, a:'O algoritmo de 2027\nacabou de ser exposto.'}),
+  S('capa',{foto:'tweed', fy:20, a:'O algoritmo de 2027\nacabou de ser exposto.'}),
   S('liso',{fundo:'castanho', a:'Em 2026, o Instagram mudou as regras **sem fazer barulho.**', b:'Para 2027, a direção já está escrita. E quem a escreveu foi o próprio Mosseri. ->'}),
   S('dialogo',{foto:'computador', fy:30, a:'Isto vai mudar três coisas:', c:'quem te descobre,\nquem confia em ti\ne quem carrega em "seguir".'}),
   S('liso',{fundo:'branco', a:'Um feed perfeito já não vende.\nRepostar virais já não dá alcance.\nAs hashtags já não trazem descoberta.', b:'Estes mitos vão deixar muitos criadores para trás.'}),
@@ -435,7 +437,7 @@ const MODELOS = {
   S('citacao',{fundo:'vermelho', a:'"A autenticidade tornou-se infinitamente reproduzível."', b:'Adam Mosseri'}),
   S('dialogo',{foto:'selfie', fy:40, b:'Com a IA a copiar tudo, o imperfeito deixa de ser estética.', c:'**Passa a ser prova de que és real.**'}),
   S('frase',{foto:'secretaria-noite', fy:50, a:'Clareza de nicho é a nova moeda.'}),
-  S('caixa',{foto:'bastidor', fy:30, esc:45, a:'Se queres crescer em 2027:', b:'cria original\nlegendas com o que o teu cliente pesquisa\nconteúdo que dê vontade de enviar\naparece: cara, voz, bastidores', c:'Guarda isto ->'}),
+  S('caixa',{foto:'tripe-sala', fy:30, esc:45, a:'Se queres crescer em 2027:', b:'cria original\nlegendas com o que o teu cliente pesquisa\nconteúdo que dê vontade de enviar\naparece: cara, voz, bastidores', c:'Guarda isto ->'}),
   S('cta',{fundo:'rosa', a:'Queres o guia completo?', b:'2027', c:'e envio-te o guia por DM.'})
  ]}),
  molde: () => ({nome:'Novo carrossel', legenda:'', slides:[

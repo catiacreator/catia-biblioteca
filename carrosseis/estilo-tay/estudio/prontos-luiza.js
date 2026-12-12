@@ -7,15 +7,15 @@
   legenda: 'São 2 minutos: metade à noite, metade de manhã.\n\nTesta amanhã e conta-me nos comentários quantas visualizações tiveste.\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: ['O truque dos 0,1 s vem da @lucureau: testa-o antes de publicar.', 'No slide 8, usa os teus números reais.', 'Slide 7: se quiseres, troca a foto por um print de um story teu com sondagem.'],
   slides: [
-    ['capa', {foto: 'espelho', fy: 25, a: 'O erro que deixa os teus stories\ncom 30 visualizações.'}],
+    ['capa', {foto: 'retrato-noite', fy: 25, a: 'O erro que deixa os teus stories\ncom 30 visualizações.'}],
     ['liso', {fundo: 'castanho', a: '**Não é o horário. Nem o conteúdo.**', b: 'É a forma como começas o dia nos stories. ->'}],
-    ['dialogo', {foto: 'sofa', fy: 40, a: 'O erro:', c: 'acordar e publicar por cima dos stories de ontem.\n**O de hoje fica lá no fim, onde quase ninguém chega.**'}],
+    ['dialogo', {foto: 'telemovel-cama', fy: 40, a: 'O erro:', c: 'acordar e publicar por cima dos stories de ontem.\n**O de hoje fica lá no fim, onde quase ninguém chega.**'}],
     ['liso', {fundo: 'rosa', a: '**A solução leva 2 minutos.**', c: 'Metade fazes à noite. A outra metade, de manhã, antes do primeiro café. ->'}],
     ['prova', {fundo: 'branco', a: '1. À noite, tira do ar todos os stories do dia.', b: 'Amanhã começas do zero.', p: 'menu ⋯ de um story aberto, com a opção «Eliminar»'}],
     ['prova', {fundo: 'castanho', a: '2. De manhã, tira uma fotografia e abre-a no Edits.\n3. Encurta-a para 0,1 segundos e exporta.', p: 'linha do tempo do Edits com a duração em 0,1 s'}],
     ['dialogo', {foto: 'telemovel-cafe', fy: 45, a: '4. Publica essa foto nos stories. Só isso.', c: 'Logo a seguir, o teu story de bom dia: **uma checklist, uma reação ou uma sondagem.**'}],
     ['prova', {fundo: 'vermelho', a: 'Os teus stories passam de **dezenas para milhares.**', b: '~~30 visualizações~~ → **8 222 visualizações**', p: 'as visualizações reais de um story teu'}],
-    ['dialogo', {foto: 'bastidor', fy: 30, a: 'Faz isto amanhã de manhã.', c: 'E à noite vem contar-me nos comentários **se resultou.**'}],
+    ['dialogo', {foto: 'tripe-sala', fy: 30, a: 'Faz isto amanhã de manhã.', c: 'E à noite vem contar-me nos comentários **se resultou.**'}],
     ['liso', {fundo: 'rosa', a: 'Guarda para mais tarde.', b: 'E segue para mais truques que fazem o Instagram trabalhar por ti.', c: '@catiacreator'}],
     ['cta', {fundo: 'castanho', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
@@ -26,7 +26,7 @@
   legenda: 'Abre as definições agora: são 2 minutos.\n\nQual destas ainda tinhas desligada?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: ['Os nomes dos menus mudam com as versões da app: confirma cada caminho no teu telemóvel quando tirares os prints.'],
   slides: [
-    ['capa', {foto: 'esplanada-riso', fy: 30, a: 'Não publiques mais nada\nantes de mudar estas 7 definições.'}],
+    ['capa', {foto: 'sofa-riso', fy: 30, a: 'Não publiques mais nada\nantes de mudar estas 7 definições.'}],
     ['liso', {fundo: 'branco', a: 'São 2 minutos dentro das Definições.', b: 'E mudam a forma como o Instagram mostra o teu conteúdo. ->'}],
     ['prova', {fundo: 'castanho', a: '1. Conta de criador', b: 'Dá-te as estatísticas e as ferramentas que as contas pessoais não têm.', p: 'Definições › Tipo de conta e ferramentas'}],
     ['prova', {fundo: 'branco', a: '2. Carregar na qualidade mais alta', b: 'Sem isto, o Instagram comprime os teus vídeos.', p: 'Definições › Qualidade dos multimédia › Carregar na qualidade mais alta'}],
