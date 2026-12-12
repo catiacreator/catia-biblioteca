@@ -87,7 +87,7 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
 .hint{font-size:13px;color:var(--mute);font-weight:300;margin:4px 0 0}
 input[type=text],textarea,select.f{width:100%;font-size:16px;border:1px solid var(--line);background:var(--field);border-radius:12px;padding:10px 12px;min-height:44px}
 textarea{resize:vertical;min-height:64px;line-height:1.4}
-.sts{display:grid;gap:14px}.st b{font-size:15px}.st p{margin:4px 0 8px;font-size:13.5px}
+.sts{display:grid;gap:22px}.st+.st{border-top:1px solid var(--line);padding-top:18px}.st .ex{margin:14px 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.st .ex .btn{min-height:36px;padding:4px 12px;font-size:12.5px}.st b{font-size:15px}.st p{margin:4px 0 8px;font-size:13.5px}
 .lays{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
 .lays .lay-st{grid-column:1/-1;margin:8px 0 0;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted,#8A7F78)}
 .lays .lay-st:first-child{margin-top:0}
@@ -476,9 +476,9 @@ const L = {
  cta:    {n:'Palavra-chave', fundo:1, a:'Frase antes', b:'PALAVRA', c:'O que a pessoa recebe', h:'Último slide: "Comenta PALAVRA". Dá muitos mais comentários do que "link na bio".'}
 };
 const ESTILOS = [
- {n:'Estilo Tay', d:'Fotos quentes a toda a página e fundos lisos castanhos, com destaques a amarelo manteiga.', ls:['capa','dialogo','frase','liso','citacao','prova','caixa','cinema','revista','cta']},
- {n:'Estilo carta', d:'Tom de carta aberta: capa centrada, notas com escolhas, listas de bolinhas e frases serifadas em fundo claro.', ls:['centro','notas','lista','marca']},
- {n:'Estilo etiquetas e sublinhados', d:'Fotos vintage ou engraçadas, etiquetas rosa, palavras espalhadas, texto justificado e citações em bordô.', ls:['etiqueta','espalhado','justificado','aspas','sublinhado']},
+ {n:'Estilo Tay', g:'Modelados da Tay', d:'Fotos quentes a toda a página e fundos lisos castanhos, com destaques a amarelo manteiga.', ls:['capa','dialogo','frase','liso','citacao','prova','caixa','cinema','revista','cta']},
+ {n:'Estilo carta', g:'Estilo carta', d:'Tom de carta aberta: capa centrada, notas com escolhas, listas de bolinhas e frases serifadas em fundo claro.', ls:['centro','notas','lista','marca']},
+ {n:'Estilo etiquetas e sublinhados', g:'Estilo etiquetas e sublinhados', d:'Fotos vintage ou engraçadas, etiquetas rosa, palavras espalhadas, texto justificado e citações em bordô.', ls:['etiqueta','espalhado','justificado','aspas','sublinhado']},
 ];
 const SOLID = {liso:1, citacao:1, prova:1, cta:1, notas:1, lista:1, marca:1, justificado:1, aspas:1};
 
@@ -1461,12 +1461,32 @@ function showView(v) {
   if (v === 'biblioteca') renderLib();
   if (v === 'criar') renderStage();
   if (v === 'roteiro') planRot();
+  if (v === 'guia' && typeof renderEstilos === 'function') renderEstilos();
   if (v === 'prontos' || v === 'publicados') renderProntos();
   if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v);
 }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) showView(b.dataset.v); });
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (['prontos','publicados','roteiro','criar','biblioteca','guia'].includes(v)) showView(v); });
-$('#sts').innerHTML = ESTILOS.map(e => `<div class="st"><b>${e.n}</b><p>${e.d}</p><div class="seq">${e.ls.map(k => `<span>${L[k].n}</span>`).join('')}</div></div>`).join('');
+function renderEstilos() {
+  const PR = window.PRONTOS || [];
+  $('#sts').innerHTML = ESTILOS.map((e, k) => {
+    const ex = PR.find(p => p.grupo === e.g), car = ex && prCar(ex);
+    return `<div class="st" data-k="${k}"><b>${e.n}</b><p>${e.d}</p><div class="seq">${e.ls.map(l => `<span>${L[l].n}</span>`).join('')}</div>
+      ${car ? `<p class="ex">Exemplo completo: <b>${esc(ex.nome)}</b> · ${car.slides.length} slides <button class="btn" data-pv>Ver em grande</button></p>
+      <div class="strip">${car.slides.map((sl, i) => `<button class="th" data-i="${i}" title="Ver em grande"><div class="frame"></div><span>${i + 1} · ${esc(L[sl.l].n)}</span></button>`).join('')}</div>` : ''}</div>`;
+  }).join('');
+  document.querySelectorAll('#sts .st').forEach(d => {
+    const ex = PR.find(p => p.grupo === ESTILOS[+d.dataset.k].g); if (!ex) return;
+    const car = prCar(ex);
+    d.querySelectorAll('.frame').forEach((fr, i) => { ro.observe(fr); mount(fr, car.slides[i]); });
+  });
+}
+$('#sts').addEventListener('click', e => {
+  const b = e.target.closest('.th,[data-pv]'); if (!b) return;
+  const ex = (window.PRONTOS || []).find(p => p.grupo === ESTILOS[+b.closest('.st').dataset.k].g);
+  if (ex) pvOpen(ex, +(b.dataset.i || 0));
+});
+renderEstilos();
 $('#pal').innerHTML = [['#3B2418','Castanho','fundo, texto escuro'],['#5E1420','Vermelho escuro','fundo de citação'],['#FFFFFF','Branco','o fundo liso mais usado'],['#F2D6D3','Rosa claro','fundo e texto sobre castanho'],
   ['#F7E59B','Amarelo manteiga','títulos sobre foto'],['#FFF399','Amarelo legenda','legenda de cinema'],['#E77FA8','Rosa forte','1–2 palavras de destaque'],['#3A2414','Castanho texto','texto em fundo claro']]
   .map(([c, n, u]) => `<div><i style="background:${c}"></i><p><b>${n}</b><br>${c}<br>${u}</p></div>`).join('');
