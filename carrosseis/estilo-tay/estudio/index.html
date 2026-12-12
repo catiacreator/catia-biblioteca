@@ -668,7 +668,7 @@ function slideHTML(s) {
     case 'espalhado': {
       const ls = (s.a || '').split('\n').filter(Boolean);
       h = hlCss('#FFFFFF') + bgp() + ov(`rgba(10,8,6,${0.1 + e * .7})`)
-        + blk(`<div class="hv esp" data-f="a" style="display:flex;flex-direction:column;justify-content:space-between;height:${Math.min(420, 40 + ls.length * 52)}px;color:#FFFFFF;font-size:13.5px;font-weight:600;text-shadow:0 1px 4px #0008">${ls.map(ln => `<div class="row">${ln.trim().split(/\s+/).map(x => `<span>${fmt(x)}</span>`).join('')}</div>`).join('')}</div>`, `left:36px;right:36px;top:${Math.round((525 - Math.min(420, 40 + ls.length * 52)) / 2)}px`);
+        + blk(`<div class="hv esp" data-f="a" style="display:flex;flex-direction:column;justify-content:space-between;height:${Math.min(420, 40 + ls.length * 52)}px;color:#FFFFFF;font-size:17.5px;font-weight:600;letter-spacing:-.2px;text-shadow:0 1px 4px #0008">${ls.map(ln => `<div class="row">${ln.trim().split(/\s+/).map(x => `<span>${fmt(x)}</span>`).join('')}</div>`).join('')}</div>`, `left:36px;right:36px;top:${Math.round((525 - Math.min(420, 40 + ls.length * 52)) / 2)}px`);
       break; }
     case 'justificado':
       bg = BG[s.fundo] || '#F1ECE4';
