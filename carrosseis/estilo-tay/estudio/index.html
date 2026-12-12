@@ -592,7 +592,7 @@ function slideHTML(s) {
     case 'prova':
       bg = BG[s.fundo];
       h = hlCss(t.hl) + blk(B(s.a, DARK[s.fundo] ? '#FFFFFF' : t.tx, 14), 'left:44px;right:44px;top:40px')
-        + (u ? `<div class="card" style="top:${s.a ? 96 : 60}px;background-image:url('${esc(u)}');background-position:50% ${+s.fy}%"></div>` : `<div class="card" style="top:96px;border:2px dashed ${t.sub};box-shadow:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:${t.sub};font-size:11px;font-weight:600;line-height:1.35">${s.p ? 'PRINT: ' + esc(s.p) : ''}</div>`)
+        + (u ? `<div class="card" style="top:${s.a ? 96 : 60}px;background-image:url('${esc(u)}');background-position:50% ${+s.fy}%"></div>` : `<div class="card" style="top:96px;border:2px dashed ${t.sub};box-shadow:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:${t.sub};font-size:5.5px;font-weight:500;letter-spacing:.2px;line-height:1.4">${s.p ? '<span style="opacity:.7">print: ' + esc(s.p) + '</span>' : ''}</div>`)
         + blk(R(s.b, t.sub, 13), 'left:44px;right:44px;bottom:38px');
       break;
     case 'revista':
