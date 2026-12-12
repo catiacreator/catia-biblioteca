@@ -6,7 +6,7 @@
 <title>Estúdio de carrosséis</title>
 <meta name="claude:search" content="Estúdio para montar carrosséis de Instagram num estilo editorial: foto de filme a toda a página alternada com fundos lisos e texto pequeno em Poppins. Escolhe-se um layout por slide, uma foto da biblioteca com filtro de filme aplicado no navegador, escreve-se o texto e vê-se a pré-visualização 4:5, com uma verificação do ritmo do carrossel. Inclui biblioteca de fotos com etiquetas, guia de estilo e exportação dos slides em PNG.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Instrument+Serif&family=Homemade+Apple&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Instrument+Serif&family=Homemade+Apple&family=Inter:wght@400;500&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#F4ECE6,#170E0A);--card:light-dark(#FFFFFF,#24160F);--ink:light-dark(#2E1B12,#F3E6DE);--mute:light-dark(#7A6358,#B79E92);
@@ -126,6 +126,16 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .box ol{margin:0;padding-left:18px;font-weight:600;font-size:11.5px;line-height:1.5}
 .slide .pbox{background:#E77FA8;color:#2E1B12;padding:10px 12px;font-size:11.5px;font-weight:600;line-height:1.4}
 .slide .card{position:absolute;left:50%;transform:translateX(-50%);width:62%;aspect-ratio:4/5;background-size:cover;background-position:center;box-shadow:0 8px 24px #0005;border-radius:3px}
+.slide .nt{font-family:Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;color:#3C3C3C;font-weight:400}
+.slide .nt p{line-height:1.5}
+.slide .nt .sel{background:#FBEFC8;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 0}
+.slide .hd{display:inline-block;position:relative;width:1.5px;height:1.2em;background:#D9A21B;vertical-align:-.25em}
+.slide .hd::after{content:'';position:absolute;left:50%;width:7px;height:7px;border-radius:50%;background:#D9A21B;transform:translateX(-50%)}
+.slide .hd.s::after{top:-6px}.slide .hd.e::after{bottom:-6px}
+.slide .rd{display:flex;gap:9px;align-items:flex-start;margin-top:9px}
+.slide .rd i{flex:none;width:10px;height:10px;border:1.2px solid #AEAEAE;border-radius:50%;margin-top:2px}
+.slide .mk{font-family:'Crimson Pro',Georgia,serif;color:#1E1A17;font-weight:400;letter-spacing:-.2px}
+.slide .mk .hl{color:inherit;font-weight:inherit;background:linear-gradient(transparent 22%,#BFE3A1 22%,#BFE3A1 88%,transparent 88%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .slide .kw{font-weight:700;letter-spacing:-.5px;line-height:1}
 .slide .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffffff88;font-size:13px}
 /* roteiro */
@@ -391,6 +401,7 @@ dialog::backdrop{background:#1a0e09aa}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="prontos.js"></script>
 <script src="prontos-luiza.js"></script>
+<script src="prontos-carta.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -420,8 +431,8 @@ const LUZES = ['Escuro quente','Dourado','Luz de dia','Frio','Preto e branco'];
 const ALVO_T = {'Retrato':27,'Em ação':31,'Ambiente':37,'Prova':5};
 const ALVO_L = {'Escuro quente':46,'Dourado':37,'Luz de dia':0,'Frio':12,'Preto e branco':5};
 
-const BG = {castanho:'#3B2418', vermelho:'#5E1420', preto:'#150F0D', branco:'#FFFFFF', rosa:'#F2D6D3', rosaforte:'#E77FA8'};
-const BGN = {castanho:'Castanho', vermelho:'Vermelho escuro', preto:'Preto', branco:'Branco', rosa:'Rosa claro', rosaforte:'Rosa forte'};
+const BG = {castanho:'#3B2418', vermelho:'#5E1420', preto:'#150F0D', branco:'#FFFFFF', creme:'#F1ECE4', rosa:'#F2D6D3', rosaforte:'#E77FA8'};
+const BGN = {castanho:'Castanho', vermelho:'Vermelho escuro', preto:'Preto', branco:'Branco', creme:'Creme', rosa:'Rosa claro', rosaforte:'Rosa forte'};
 const DARK = {castanho:1, vermelho:1, preto:1};
 const tone = f => DARK[f] ? {tx:'#FFFFFF', sub:'#F2D6D3', hl:'#F7E59B'} :
   f === 'rosaforte' ? {tx:'#2E1B12', sub:'#2E1B12', hl:'#5E1420'} :
@@ -437,9 +448,13 @@ const L = {
  caixa:  {n:'Caixa + lista', foto:1, a:'Título', b:'Lista (um item por linha)', c:'Nota final', h:'Foto escura, título amarelo e caixa branca com uma lista numerada.'},
  cinema: {n:'Cinema', foto:1, a:'Legenda', h:'Legenda em itálico amarelo, como num filme. A frase continua de slide para slide.'},
  revista:{n:'Revista', foto:1, fundo:1, a:'Título grande', b:'Texto', c:'Caixa rosa', h:'Formato notícia com letra serifada. Foi o que lhe deu mais comentários.'},
+ centro: {n:'Capa centrada', foto:1, a:'Título', b:'Subtítulo (opcional)', h:'Foto inteira e título branco ao centro, sem caixa. Tom de carta aberta.'},
+ notas:  {n:'Notas + escolha', fundo:1, a:'Frase marcada', b:'Pergunta', c:'Opções (uma por linha)', h:'Fundo branco, uma frase marcada a amarelo como nas Notas do iPhone, uma pergunta e opções com bolinhas.'},
+ lista:  {n:'Lista de bolinhas', fundo:1, a:'Itens (um por linha)', b:'Nota final (opcional)', h:'Fundo branco e uma lista curta com bolinhas, como uma checklist.'},
+ marca:  {n:'Frase serifada', fundo:1, a:'Frase (as palavras entre ** ficam marcadas a verde)', h:'Fundo creme, letra de livro e as primeiras palavras marcadas a verde. Bom para fechar.'},
  cta:    {n:'Palavra-chave', fundo:1, a:'Frase antes', b:'PALAVRA', c:'O que a pessoa recebe', h:'Último slide: "Comenta PALAVRA". Dá muitos mais comentários do que "link na bio".'}
 };
-const SOLID = {liso:1, citacao:1, prova:1, cta:1};
+const SOLID = {liso:1, citacao:1, prova:1, cta:1, notas:1, lista:1, marca:1};
 
 /* ---------- modelos ---------- */
 const S = (l, o) => Object.assign({id:uid(), l, foto:null, fy:35, esc:30, fundo:'castanho', a:'', b:'', c:''}, o);
@@ -601,6 +616,30 @@ function slideHTML(s) {
         + blk(`<p class="ser" data-f="a" style="color:${s.fundo === 'rosaforte' ? '#2E1B12' : DARK[s.fundo] ? '#E77FA8' : '#5E1420'};font-size:${u ? 34 : 42}px">${fmt(s.a)}</p>`
         + (s.b ? `<p class="r" data-f="b" style="color:${t.tx};font-size:12px;margin-top:10px">${fmt(s.b)}</p>` : '')
         + (s.c ? `<div class="pbox" data-f="c" style="margin-top:12px">${fmt(s.c)}</div>` : ''), `left:36px;right:36px;${u ? 'top:52%' : 'top:50%;transform:translateY(-50%)'}`);
+      break;
+    case 'centro':
+      h = hlCss('#F7E59B') + bgp() + ov(`rgba(20,12,8,${0.12 + e * .5})`)
+        + blk(`<p class="b" data-f="a" style="color:#FFFFFF;font-weight:600;font-size:${21 * fit(s.a, 60)}px;line-height:1.15;text-shadow:0 1px 8px #0004">${fmt(s.a)}</p>`
+        + (s.b ? `<p class="r" data-f="b" style="color:#FFFFFF;font-size:12px;margin-top:8px">${fmt(s.b)}</p>` : ''), 'left:50px;right:50px;top:56%;transform:translateY(-50%);text-align:center');
+      break;
+    case 'notas': {
+      bg = BG[s.fundo] || '#FFFFFF';
+      const ops = (s.c || '').split('\n').filter(Boolean), k = fit([s.a, s.b, s.c].join(''), 260);
+      h = hlCss('#3C3C3C') + blk(`<div class="nt">`
+        + (s.a ? `<p data-f="a" style="font-size:${12.5 * k}px"><span class="sel"><i class="hd s"></i>${fmt(s.a)}<i class="hd e"></i></span></p>` : '')
+        + (s.b ? `<p data-f="b" style="font-size:${12.5 * k}px;margin-top:18px">${fmt(s.b)}</p>` : '')
+        + (ops.length ? `<div data-f="c" style="margin-top:6px">${ops.map(x => `<div class="rd"><i></i><span style="font-size:${12 * k}px;line-height:1.45">${fmt(x)}</span></div>`).join('')}</div>` : '')
+        + `</div>`, 'left:56px;right:52px;top:46%;transform:translateY(-50%)');
+      break; }
+    case 'lista': {
+      bg = BG[s.fundo] || '#FFFFFF';
+      const its = (s.a || '').split('\n').filter(Boolean), k = fit(s.a, 230);
+      h = hlCss('#3C3C3C') + blk(`<div class="nt"><div data-f="a">${its.map(x => `<div class="rd" style="margin-top:12px"><i></i><span style="font-size:${12 * k}px;line-height:1.45">${fmt(x)}</span></div>`).join('')}</div>`
+        + (s.b ? `<p data-f="b" style="font-size:${11 * k}px;margin-top:20px;font-weight:500">${fmt(s.b)}</p>` : '') + `</div>`, 'left:76px;right:70px;top:50%;transform:translateY(-50%)');
+      break; }
+    case 'marca':
+      bg = BG[s.fundo] || '#F1ECE4';
+      h = hlCss('#1E1A17') + blk(`<p class="mk" data-f="a" style="font-size:${25 * fit(s.a, 70)}px;line-height:1.14">${fmt(s.a)}</p>`, 'left:112px;right:92px;top:50%;transform:translateY(-50%)');
       break;
     case 'cta':
       bg = BG[s.fundo];
@@ -1306,7 +1345,7 @@ function planear(txt, opts) {
     };
     let alt = 0;
     for (const s of slides) {
-      if (s.l === 'capa') s.foto = pick(['Retrato'], 'Escuro quente');
+      if (s.l === 'capa' || s.l === 'centro') s.foto = pick(['Retrato'], 'Escuro quente');
       else if (s.l === 'dialogo') s.foto = pick(alt++ % 2 ? ['Ambiente', 'Em ação'] : ['Em ação', 'Ambiente']);
       else if (s.l === 'frase') s.foto = pick(['Ambiente']);
       else if (s.l === 'caixa') s.foto = pick(['Em ação', 'Retrato']);
