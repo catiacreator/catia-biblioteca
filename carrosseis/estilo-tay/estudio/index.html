@@ -404,7 +404,7 @@ dialog::backdrop{background:#1a0e09aa}
 </dialog>
 <dialog id="ph" aria-label="Guardar no telemóvel">
   <div class="pv-top"><b id="phName"></b><button class="btn" id="phClose">Fechar</button></div>
-  <p class="ph-tip"><b>No iPhone:</b> mantém o dedo numa foto e escolhe <b>«Guardar nas Fotos»</b>. Ou carrega em <b>Guardar</b> por baixo de cada slide.</p>
+  <p class="ph-tip"><b>No iPhone:</b> carrega no botão rosa e, na folha de partilha, escolhe <b>«Guardar imagens»</b>. Os slides vão todos de uma vez para as Fotos, pela ordem certa. Também podes manter o dedo numa foto e escolher «Guardar nas Fotos».</p>
   <div class="row"><button class="btn pri" id="phAll">Guardar todos</button><button class="btn" id="phLeg">Copiar legenda</button><span class="st" id="phSt" aria-live="polite"></span></div>
   <div id="phGrid"></div>
 </dialog>
@@ -1163,6 +1163,11 @@ async function phOpen(p, car) {
   }
   const base = slug(car.nome);
   phS = {car, urls, names: urls.map((_, i) => `${base}-${String(i + 1).padStart(2, '0')}.${mine || p.meu ? 'png' : 'jpg'}`)};
+  phS.files = null; const tok = phS, all = $('#phAll');
+  all.disabled = true; all.textContent = 'A preparar…';
+  Promise.all(urls.map(async (u, i) => { const bl = await (await fetch(u)).blob(); return new File([bl], phS.names[i], {type: bl.type || 'image/jpeg'}); }))
+    .then(f => { if (phS !== tok) return; phS.files = f; all.disabled = false; all.textContent = `Guardar os ${n} slides nas Fotos`; })
+    .catch(() => { if (phS !== tok) return; all.disabled = false; all.textContent = 'Guardar todos'; });
   $('#phGrid').innerHTML = urls.map((u, i) => `<figure><img src="${esc(u)}" alt="Slide ${i + 1} de ${n}"><button class="btn" data-i="${i}">Guardar ${i + 1}</button></figure>`).join('');
 }
 async function phBlob(i) { const r = await fetch(phS.urls[i]); return r.blob(); }
@@ -1180,9 +1185,11 @@ $('#phGrid').addEventListener('click', async e => {
 $('#phAll').onclick = async () => {
   if (!phS) return; const st = $('#phSt');
   try {
-    const files = await Promise.all(phS.urls.map(async (_, i) => { const bl = await phBlob(i); return new File([bl], phS.names[i], {type: bl.type || 'image/jpeg'}); }));
+    // os ficheiros já vêm preparados ao abrir, para o iPhone abrir a partilha logo no toque
+    const files = phS.files || await Promise.all(phS.urls.map(async (_, i) => { const bl = await phBlob(i); return new File([bl], phS.names[i], {type: bl.type || 'image/jpeg'}); }));
     if (navigator.canShare?.({files})) {
-      try { await navigator.share({files}); st.textContent = 'Escolhe «Guardar imagens» para irem todas para as Fotos.'; return; } catch (x) { if (x?.name === 'AbortError') return; }
+      try { await navigator.share({files}); st.textContent = 'Feito. Se escolheste «Guardar imagens», estão nas Fotos pela ordem 1, 2, 3…'; return; }
+      catch (x) { if (x?.name === 'AbortError') return; }
     }
     if (downloads) { for (let i = 0; i < files.length; i++) { st.textContent = `A guardar ${i + 1} de ${files.length}…`; await downloads.save({filename: files[i].name, data: files[i]}); } st.textContent = 'Guardados.'; return; }
     st.textContent = 'Mantém o dedo em cada foto e escolhe «Guardar nas Fotos».';
