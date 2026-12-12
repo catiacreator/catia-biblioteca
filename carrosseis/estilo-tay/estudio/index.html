@@ -434,7 +434,7 @@ const MODELOS = {
   S('liso',{fundo:'castanho', a:'A viragem:', b:'**Mas a verdade é que** ->'}),
   S('dialogo',{foto:'cafe-manha', a:'Uma confissão curta.', c:'E a lição.'}),
   S('frase',{foto:'janela-chuva', a:'Uma frase de fecho.'}),
-  S('cta',{fundo:'rosa', a:'Queres isto em detalhe?', b:'PALAVRA', c:'e envio-te tudo por DM.'})
+  S('cta',{fundo:'rosa', a:'Queres todos os meus cursos e skills pelo preço de um?', b:'CLUBE', c:'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'})
  ]}),
  cinema: () => ({nome:'Legenda de cinema', legenda:'', slides:
   ['janela-chuva','cafe-manha','rua-eletrico','maos-caderno','sofa-domingo','secretaria-noite','telemovel-cafe'].map((f,i)=>S('cinema',{foto:f, fy:50, esc:10,
@@ -1144,7 +1144,7 @@ function planear(txt, opts) {
   for (let i = 1; i < slides.length; i++) if (SOLID[slides[i].l] && SOLID[slides[i-1].l] && slides[i].l === 'liso') {
     const s = slides[i]; slides[i] = S('dialogo', {a: s.a || s.b, c: s.a ? s.b : ''});
   }
-  if (opts.cta && slides[slides.length - 1].l !== 'cta') { slides.push(S('cta', {fundo: 'rosa', a: 'Queres saber mais?', b: 'PALAVRA', c: 'e envio-te tudo por DM.'})); notes.push('Juntei um último slide de palavra-chave: troca "PALAVRA" pela tua.'); }
+  if (opts.cta && slides[slides.length - 1].l !== 'cta') { slides.push(S('cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'})); notes.push('Juntei o slide final da campanha: CLUBE e MENTORIA (até 26/12).'); }
   // fotos
   if (opts.fotos) {
     const vis = allFotos().filter(f => !f.oculta), used = new Set();

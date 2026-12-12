@@ -4,7 +4,7 @@
 window.PRONTOS = [
 {
   id: 'p01-muse', nome: '01 · O ChatGPT tem um rival a sério', tay: 'É O FIM DO CHATGPT (notícia + palavra-chave)',
-  legenda: 'A IA vai começar a escolher por nós. A tua marca está na lista?\n\nJá compraste alguma coisa através de uma IA?',
+  legenda: 'A IA vai começar a escolher por nós. A tua marca está na lista?\n\nJá compraste alguma coisa através de uma IA?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: ['O Muse foi lançado no Brasil. Confirma se já chegou a Portugal antes de publicar.'],
   slides: [
     ['capa', {foto: 'retrato-noite', fy: 25, a: 'O ChatGPT acabou de ganhar\num rival a sério.', b: 'Chama-se Muse, é a IA da Meta, e quer fazer tudo por ti ->'}],
@@ -13,12 +13,12 @@ window.PRONTOS = [
     ['liso', {fundo: 'branco', a: 'Antes, era o cliente que pesquisava, comparava e decidia.', b: 'Agora vai deixar a IA escolher por ele, do início ao fim.', c: 'Não chega o teu cliente conhecer-te. A IA também tem de te conhecer. ->'}],
     ['dialogo', {foto: 'janela-cidade', fy: 40, a: 'As grandes marcas perceberam logo.', b: 'Entraram no primeiro dia e já lhe chamam o novo canal de vendas orgânico.', c: '**Orgânico.** Mais anúncios não te põem lá dentro.'}],
     ['caixa', {foto: 'maos-planear', esc: 45, a: 'O que fazer já:', b: 'Uma marca clara: o que fazes e para quem\nEstar nos canais onde o teu cliente está\nConteúdo constante, com as palavras que ele pesquisa', c: 'E há uma boa notícia ->'}],
-    ['cta', {fundo: 'rosa', a: 'Queres o meu guia para a tua marca aparecer nas respostas da IA?', b: 'MUSE', c: 'e envio-to por DM.'}]
+    ['cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
 },
 {
   id: 'p02-numero', nome: '02 · Faturei X € este mês', tay: 'Eu fiz R$8.8 milhões na segunda-feira',
-  legenda: 'Falar de dinheiro ainda incomoda muita gente.\n\nTu falas abertamente do que ganhas com o teu trabalho?',
+  legenda: 'Falar de dinheiro ainda incomoda muita gente.\n\nTu falas abertamente do que ganhas com o teu trabalho?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: ['Troca "X €" pelo teu número real nos slides 1 e 2.', 'Se tiveres prints de mensagens de alunas, junta-os à biblioteca como "Prova" e acrescenta um slide de prova depois do 5.'],
   slides: [
     ['capa', {foto: 'sofa-riso', fy: 30, a: 'Faturei X €\neste mês com o Instagram.'}],
@@ -29,12 +29,12 @@ window.PRONTOS = [
     ['dialogo', {foto: 'tripe-sala', fy: 30, a: 'E ainda bem que não sou a única.', c: 'Há cada vez mais gente a viver do que cria ->'}],
     ['liso', {fundo: 'rosa', a: 'Que sorte poder construir uma coisa bonita', b: 'que me dá prosperidade precisamente por dar prosperidade aos outros.'}],
     ['frase', {foto: 'poltrona-noite', fy: 50, esc: 20, a: 'Gente diferente faz **dinheiro e arte** ao mesmo tempo.'}],
-    ['cta', {fundo: 'castanho', a: 'Queres ver como monto as minhas ofertas?', b: 'OFERTA', c: 'e envio-te o passo a passo por DM.'}]
+    ['cta', {fundo: 'castanho', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
 },
 {
   id: 'p03-rotina', nome: '03 · Dá para ter sucesso a acordar às 10h', tay: 'Dá pra ter sucesso acordando às 10am',
-  legenda: 'Não existe uma rotina certa. Existe a tua.\n\nConta-me: o que é sucesso para ti?',
+  legenda: 'Não existe uma rotina certa. Existe a tua.\n\nConta-me: o que é sucesso para ti?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: ['Slide 5 é uma confissão: confirma que os teus horários são mesmo assim ou ajusta.'],
   slides: [
     ['capa', {foto: 'campo-retrato', fy: 25, a: 'Dá para ter sucesso\na acordar às 10h.', c: 'Não te vou mentir'}],
@@ -46,12 +46,12 @@ window.PRONTOS = [
     ['dialogo', {foto: 'alfama-tarde', fy: 25, b: 'Para mim, sucesso é ajudar criadoras a viver do que sabem e ser das melhores a fazê-lo.', c: '**E os resultados das minhas alunas dizem-me que vou no caminho certo.**'}],
     ['dialogo', {foto: 'biblioteca-noite', fy: 50, a: 'Antes de decidires a que horas acordas,', b: 'decide o que é sucesso para ti.', c: 'A tua rotina vai ajustar-se à tua ambição.'}],
     ['citacao', {fundo: 'castanho', a: '"Primeiro, diz a ti mesmo quem queres ser. Depois, faz o que tens de fazer."', b: 'Epicteto'}],
-    ['cta', {fundo: 'rosa', a: 'Queres ver a minha rotina real de criadora?', b: 'ROTINA', c: 'e envio-ta por DM.'}]
+    ['cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
 },
 {
   id: 'p04-concorrencia', nome: '04 · A concorrência não existe', tay: 'Não existe "competição"',
-  legenda: 'Ninguém está a competir contigo. Estão quase todos a desistir.\n\nO que vais levar a sério em 2027?',
+  legenda: 'Ninguém está a competir contigo. Estão quase todos a desistir.\n\nO que vais levar a sério em 2027?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: [],
   slides: [
     ['capa', {foto: 'chiado', fy: 20, a: 'A "concorrência"\nnão existe.'}],
@@ -63,12 +63,12 @@ window.PRONTOS = [
     ['liso', {fundo: 'branco', a: 'Quando comecei a ensinar Instagram, sabia que queria dar às minhas alunas o método mais claro e atual que houvesse.', b: 'Não o mais bonito. O que funciona.'}],
     ['dialogo', {foto: 'secretaria-pb', fy: 35, a: 'Eu levo as minhas coisas a sério.', c: 'E hoje não tenho dúvidas: o que ensino muda os resultados de quem aplica.'}],
     ['liso', {fundo: 'castanho', a: 'Acredito em quem tem fome, coragem e ambição. E em quem aceita o risco de perder.', b: 'A vitória é de quem fica obcecada.'}],
-    ['cta', {fundo: 'rosa', a: 'Queres o plano que dou às alunas para levarem o Instagram a sério?', b: 'SÉRIO', c: 'e envio-to por DM.'}]
+    ['cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
 },
 {
   id: 'p05-enganada', nome: '05 · E se estiveres enganada? (cinema)', tay: '"Quantas coisas você deixou de viver" (legenda de cinema)',
-  legenda: 'E se estiveres enganada sobre ti?\n\nQual foi a última certeza que deixaste cair?',
+  legenda: 'E se estiveres enganada sobre ti?\n\nQual foi a última certeza que deixaste cair?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: [],
   slides: [
     ['cinema', {foto: 'campo-dourado', fy: 50, esc: 10, a: 'Quantas coisas já deixaste por viver'}],
@@ -79,12 +79,13 @@ window.PRONTOS = [
     ['cinema', {foto: 'maos-escrever', fy: 50, esc: 10, a: 'Estar enganada pode querer dizer'}],
     ['cinema', {foto: 'quarto-manha', fy: 50, esc: 10, a: 'que tens mais caminhos do que pensavas.'}],
     ['cinema', {foto: 'janela-chuva', fy: 50, esc: 10, a: 'Pergunta. Muda de ideias. Cresce.'}],
-    ['cinema', {foto: 'poltrona-noite', fy: 50, esc: 10, a: 'Há um mundo inteiro para lá das tuas certezas.'}]
+    ['cinema', {foto: 'poltrona-noite', fy: 50, esc: 10, a: 'Há um mundo inteiro para lá das tuas certezas.'}],
+    ['cta', {fundo: 'castanho', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
 },
 {
   id: 'p06-colapso', nome: '06 · Um colapso de que ninguém fala', tay: 'Estamos vivendo um colapso bizarro',
-  legenda: 'Publicar não é viver.\n\nQuando foi a última vez que saíste sem o telemóvel?',
+  legenda: 'Publicar não é viver.\n\nQuando foi a última vez que saíste sem o telemóvel?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: [],
   slides: [
     ['capa', {foto: 'passadeira-multidao', fy: 30, a: 'Estamos a viver um colapso estranho\ne quase ninguém fala disso.'}],
@@ -96,12 +97,13 @@ window.PRONTOS = [
     ['dialogo', {foto: 'sofa-domingo', fy: 40, a: 'Sê honesta:', c: 'precisas de ajuda até para escrever uma mensagem de amor.'}],
     ['dialogo', {foto: 'comboio-noite', fy: 50, a: 'Olhas para um ponto, tentas concentrar-te e a mão vai sozinha ao bolso.', c: 'A cabeça salta de notificação em notificação **e nunca aterra.**'}],
     ['liso', {fundo: 'branco', a: 'Ainda existes? Ainda existimos?', b: 'Toda a gente publica uma vida perfeita e quase ninguém a está a viver.'}],
-    ['frase', {foto: 'campo-dourado', fy: 50, esc: 20, a: 'Vive um bocadinho antes de morrer.\n**O feed fica. A vida acaba.**'}]
+    ['frase', {foto: 'campo-dourado', fy: 50, esc: 20, a: 'Vive um bocadinho antes de morrer.\n**O feed fica. A vida acaba.**'}],
+    ['cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
 },
 {
   id: 'p07-talento', nome: '07 · Esconder o teu talento', tay: 'Negar seu talento é negar à Deus',
-  legenda: 'O teu talento não foi um acaso.\n\nQue talento andas a esconder?',
+  legenda: 'O teu talento não foi um acaso.\n\nQue talento andas a esconder?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: ['Slide 5 é uma confissão tua (esconder o lado criativo). Confirma que é verdade ou troca pela tua história.'],
   slides: [
     ['capa', {foto: 'correr-parque', fy: 30, a: 'Negar o teu talento\né negar a Deus.'}],
@@ -111,12 +113,12 @@ window.PRONTOS = [
     ['dialogo', {foto: 'secretaria-pb', fy: 35, b: 'Durante muito tempo escondi o meu lado mais criativo. Tinha medo de parecer menos séria e menos profissional.', c: '**Mas a verdade é que:**'}],
     ['dialogo', {foto: 'livraria', fy: 30, a: 'Quando juntei a criatividade à estratégia de negócio,', b: 'aprendi a ler melhor as pessoas e a ver o que antes me escapava.', c: '**O meu lado criativo deu-me mais dinheiro e mais alegria.**'}],
     ['dialogo', {foto: 'escadas-pb', fy: 50, a: 'Seria muito infeliz a passar a vida sem fazer o que me faz o coração bater.', c: 'O meu convite: põe alma em tudo o que fazes. Para honrares a tua vida, o teu talento e Deus. 🤍'}],
-    ['cta', {fundo: 'rosa', a: 'Queres transformar o teu talento em conteúdo?', b: 'TALENTO', c: 'e envio-te o primeiro passo por DM.'}]
+    ['cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
 },
 {
   id: 'p08-desejo', nome: '08 · Que se lixe se o teu produto é bom', tay: 'F*D@-se se o seu produto é bom',
-  legenda: 'Ninguém compra só o produto. Compra o que ele diz sobre si.\n\nQue marca compras pelo que representa?',
+  legenda: 'Ninguém compra só o produto. Compra o que ele diz sobre si.\n\nQue marca compras pelo que representa?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: [],
   slides: [
     ['capa', {foto: 'fato', fy: 20, a: 'Que se lixe se o teu produto é bom.\nEle tem é de vender.'}],
@@ -128,12 +130,12 @@ window.PRONTOS = [
     ['caixa', {foto: 'biblioteca-noite', esc: 50, a: 'Vender tudo o que ele representa:', b: 'vitórias\nambição\ndomínio\nestatuto', c: 'A sapatilha passou a ser só o meio ->'}],
     ['liso', {fundo: 'branco', a: 'O desejo por um produto vai muito além do que ele faz.', b: 'Uma sapatilha é só uma sapatilha até o Jordan a calçar.', c: 'Um produto é só um produto até lhe dares significado.'}],
     ['dialogo', {foto: 'secretaria-noite', fy: 50, a: 'Escolhe bem o significado da tua marca e do que vendes.', c: 'Porque o sucesso não aceita preguiça **nem falta de estratégia.**'}],
-    ['cta', {fundo: 'rosa', a: 'Queres o exercício que uso para dar significado a uma oferta?', b: 'DESEJO', c: 'e envio-to por DM.'}]
+    ['cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
 },
 {
   id: 'p09-falhar', nome: '09 · Falhar é um alívio', tay: 'Fracassar é um alívio',
-  legenda: 'Mostrar o que correu mal também cria ligação.\n\nJá viste os fracassos de alguém por aqui?',
+  legenda: 'Mostrar o que correu mal também cria ligação.\n\nJá viste os fracassos de alguém por aqui?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: [],
   slides: [
     ['capa', {foto: 'alfama-tarde', fy: 25, a: 'Falhar é um alívio.', b: 'E ainda dá mais de 100 mil visualizações.'}],
@@ -141,12 +143,12 @@ window.PRONTOS = [
     ['dialogo', {foto: 'poltrona-noite', fy: 50, a: 'A vida não é um mar de rosas', b: 'e dá um certo alívio saber que não fomos só nós a ter um dia mau.', c: 'Mostrar a vida real, com dores e delícias, cria mais ligação do que os "sucessos". **E isto não é de agora ->**'}],
     ['liso', {fundo: 'branco', a: 'Sempre que nasce um movimento forte (como mostrar a vida perfeita no Instagram), nasce logo o contrário: mostrar a vida difícil e real.', b: 'Há gosto (e mercado) para tudo.'}],
     ['dialogo', {foto: 'janela-chuva', fy: 50, a: 'As melhores oportunidades para quem tem um negócio raramente estão onde toda a gente está a olhar.', c: 'Costumam estar em sítios menos disputados. **Se o teu público valoriza uma vida leve e verdadeira, esta tendência joga a teu favor.**'}],
-    ['cta', {fundo: 'rosa', a: 'Queres 5 ideias de posts de "vida real" para o teu nicho?', b: 'REAL', c: 'e envio-tas por DM.'}]
+    ['cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
 },
 {
   id: 'p10-metas', nome: '10 · O erro das metas de todos os anos', tay: 'Todo ano eu vejo empresários cometendo o mesmo erro',
-  legenda: 'Meta sem caminho é só um desejo.\n\nJá tens o teu 2027 planeado em números?',
+  legenda: 'Meta sem caminho é só um desejo.\n\nJá tens o teu 2027 planeado em números?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: [],
   slides: [
     ['capa', {foto: 'tweed', fy: 20, a: 'Todos os anos vejo empreendedoras\na cometer o mesmo erro.'}],
@@ -156,7 +158,7 @@ window.PRONTOS = [
     ['liso', {fundo: 'branco', a: 'Anúncios pagos.', b: 'O custo de cada clique não para de subir de ano para ano.', c: 'Para saíres à frente, faz isto ->'}],
     ['caixa', {foto: 'secretaria-pb', esc: 45, a: 'Um plano de faturação que diga:', b: 'Quanto precisas de faturar em cada mês\nQuanto vem da base e quanto vem de lançamentos\nQuantos clientes e conversas isso quer dizer\nQue número acompanhar em cada etapa\nQuem é responsável por cada número', c: 'E junta-lhe ->'}],
     ['caixa', {foto: 'tripe-sala', esc: 50, a: 'Um plano de conteúdo que transforme os meses fracos nas melhores oportunidades do ano:', b: 'Quanto vem de cada fase: meses fracos, base e picos\nQuantos clientes isso significa\nQuem é responsável por cada objetivo'}],
-    ['cta', {fundo: 'rosa', a: 'Queres a minha folha de planeamento para 2027?', b: 'PLANO', c: 'e envio-ta por DM.'}]
+    ['cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
 }
 ];
