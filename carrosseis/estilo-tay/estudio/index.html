@@ -249,6 +249,7 @@ dialog::backdrop{background:#1a0e09aa}
       <h2 id="prTitle">Carrosséis prontos</h2>
       <p class="hint pubOnly" hidden>Os carrosséis que já publicaste. Se marcaste algum por engano, carrega em «Voltar aos Prontos».</p>
       <p class="hint prOnly">Carrosséis modelados para ti, na tua voz. Os da Tay contam o conteúdo dela em forma de história, com a fórmula da Luiza e sem nenhuma frase igual. Os da Luiza seguem os formatos dos reels mais vistos dela. Cada um tem as fotos escolhidas para o tema, a legenda e o que tens de confirmar antes de publicar.</p>
+      <p class="hint prOnly">Para mudar a foto de um slide, toca nele e carrega em «Trocar foto»: escolhes outra da biblioteca e fica guardada como a tua versão.</p>
       <p class="hint prOnly">Quando publicares um, carrega em «Marcar como publicado» e ele passa para o separador Publicados.</p>
       <p class="hint prOnly">"Descarregar" dá-te um ZIP com os PNG 1080×1350 e a legenda. "Enviar para o Telegram" manda os slides um a um para o teu Telegram, e a legenda no fim.</p>
     </div>
@@ -393,7 +394,7 @@ dialog::backdrop{background:#1a0e09aa}
     <button class="navbtn" id="pvNext" aria-label="Slide seguinte">›</button>
   </div>
   <div class="pv-dots" id="pvDots"></div>
-  <div class="pv-top"><span id="pvInfo" class="st"></span><button class="btn pri" id="pvEdit">Editar este slide</button></div>
+  <div class="pv-top"><span id="pvInfo" class="st"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn dark" id="pvFoto">Trocar foto</button><button class="btn pri" id="pvEdit">Editar este slide</button></span></div>
 </dialog>
 <dialog id="ph" aria-label="Guardar no telemóvel">
   <div class="pv-top"><b id="phName"></b><button class="btn" id="phClose">Fechar</button></div>
@@ -829,10 +830,22 @@ function renderDlg() {
   const fs = allFotos().filter(f => !f.oculta && (dlgTipo === 'Todas' || f.tipo === dlgTipo));
   $('#dlgGrid').innerHTML = fs.map(f => `<button data-id="${esc(f.id)}" style="background-image:url('${esc(f.src)}')" aria-label="${esc(f.nome)}"><span>${esc(f.nome)}</span></button>`).join('') || '<p class="hint">Nenhuma foto deste tipo. Junta fotos na Biblioteca.</p>';
 }
-$('#pickBtn').onclick = () => { dlgTipo = 'Todas'; renderDlg(); $('#dlg').showModal(); };
+let dlgPv = false;
+$('#pickBtn').onclick = () => { dlgPv = false; dlgTipo = 'Todas'; renderDlg(); $('#dlg').showModal(); };
+/* Trocar a foto de um slide a partir dos Prontos: guarda como "a tua versão" desse carrossel. */
+async function pvSetFoto(fid) {
+  const {p, i} = pvS; let id = myId(p);
+  if (!id) { id = uid(); cars[id] = JSON.parse(JSON.stringify(pvS.car)); cars[id].origem = p.id; cars[id].slides.forEach(x => x.id = x.id || uid()); }
+  cars[id].slides[i].foto = fid; cars[id].at = Date.now();
+  if (curId === id) { cur.slides[i].foto = fid; renderStage(); renderEditor(); }
+  pvS.car = cars[id]; pvShow(); renderProntos(); renderCarSel();
+  try { if (db && dbReady) await db.doc('carrosseis/' + id).set(cars[id]); else saveLocal(); toast('Foto trocada. Ficou guardada como a tua versão deste carrossel.'); }
+  catch (e) { saveLocal(); toast('Foto trocada neste navegador.'); }
+}
+$('#pvFoto').onclick = () => { dlgPv = true; dlgTipo = 'Todas'; renderDlg(); $('#dlg').showModal(); };
 $('#dlgChips').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { dlgTipo = b.dataset.t; renderDlg(); } });
-$('#dlgGrid').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; edit(s => s.foto = b.dataset.id); $('#dlg').close(); renderEditor(); });
-$('#dlgNone').onclick = () => { edit(s => s.foto = null); $('#dlg').close(); renderEditor(); };
+$('#dlgGrid').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; if (dlgPv) { $('#dlg').close(); return pvSetFoto(b.dataset.id); } edit(s => s.foto = b.dataset.id); $('#dlg').close(); renderEditor(); });
+$('#dlgNone').onclick = () => { if (dlgPv) { $('#dlg').close(); return pvSetFoto(null); } edit(s => s.foto = null); $('#dlg').close(); renderEditor(); };
 $('#dlgClose').onclick = () => $('#dlg').close();
 
 /* ---------- biblioteca ---------- */
@@ -1168,6 +1181,7 @@ function pvShow() {
   $('#pvInfo').textContent = `Slide ${i + 1} de ${n} · ${L[car.slides[i].l].n}`;
   $('#pvDots').innerHTML = car.slides.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('');
   $('#pvPrev').disabled = i === 0; $('#pvNext').disabled = i === n - 1;
+  $('#pvFoto').hidden = !L[car.slides[i].l].foto;
 }
 function pvOpen(p, i) { pvS = {p, car: prCar(p), i}; $('#pvName').textContent = p.nome; $('#pv').showModal(); pvShow(); requestAnimationFrame(pvShow); }
 const pvGo = d => { if (!pvS) return; const j = pvS.i + d; if (j < 0 || j >= pvS.car.slides.length) return; pvS.i = j; pvShow(); };
