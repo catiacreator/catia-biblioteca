@@ -63,7 +63,7 @@ main{max-width:1320px;margin:0 auto;padding:20px max(16px,4vw) 48px}
 .pv-dots i.on{background:var(--hot)}
 @media(max-width:600px){#pv .navbtn{display:none}}
 #inl{position:absolute;z-index:5;background:var(--card);border-radius:12px;box-shadow:0 10px 30px #0006;padding:8px;display:flex;flex-direction:column;gap:6px}
-#inl[hidden]{display:none}
+#inl[hidden],#fotosMais[hidden]{display:none}
 #inl textarea{min-height:90px;font-size:16px}
 .inl-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
 .inl-bar .btn{min-height:36px}
@@ -322,6 +322,7 @@ dialog::backdrop{background:#1a0e09aa}
             <button class="btn" id="pickBtn">Escolher da biblioteca</button>
             <span class="hint" id="pickName"></span>
           </div></div>
+        <div id="fotosMais" class="row2" style="margin-top:10px"></div>
         <div class="row2" style="margin-top:10px">
           <div><label for="fy">Enquadrar (altura)</label><input type="range" id="fy" min="0" max="100"></div>
           <div><label for="esc">Escurecer</label><input type="range" id="esc" min="0" max="80"></div>
@@ -416,6 +417,7 @@ dialog::backdrop{background:#1a0e09aa}
 <script src="prontos-luiza.js"></script>
 <script src="prontos-carta.js"></script>
 <script src="prontos-isabella.js"></script>
+<script src="prontos-filme.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -473,11 +475,13 @@ const L = {
  justificado:{n:'Texto justificado', fundo:1, a:'Nota de cima, sublinhada (opcional)', b:'Texto grande (**negrito**)', h:'Fundo creme ou branco, letra grande justificada com partes a negrito.'},
  aspas:  {n:'Citação bordô', fundo:1, a:'Citação (as palavras entre ** ficam em itálico)', b:'Fonte, sublinhada (opcional)', h:'Fundo vinho, citação pequena em serifa rosa com aspas grandes.'},
  sublinhado:{n:'Título sublinhado', foto:1, cor:1, a:'Título (repete em todos os slides)', b:'Texto de baixo, sublinhado', h:'Título branco grande com uma linha por baixo e frase sublinhada em baixo. O título repete-se em todos os slides.'},
+ filme:  {n:'Filme (2–3 fotos)', foto:1, fotos:1, a:'Legenda do 1.º quadro', b:'Legenda do 2.º quadro (cria o quadro)', c:'Legenda do 3.º quadro (opcional)', h:'Duas ou três fotos empilhadas, como fotogramas de um filme, cada uma com a sua legenda em itálico amarelo. A frase continua de quadro para quadro. Só com a 1.ª legenda, fica uma foto inteira com a frase ao centro.'},
  cta:    {n:'Palavra-chave', fundo:1, a:'Frase antes', b:'PALAVRA', c:'O que a pessoa recebe', h:'Último slide: "Comenta PALAVRA". Dá muitos mais comentários do que "link na bio".'}
 };
 const ESTILOS = [
  {n:'Estilo Tay', g:'Modelados da Tay', d:'Fotos quentes a toda a página e fundos lisos castanhos, com destaques a amarelo manteiga.', ls:['capa','dialogo','frase','liso','citacao','prova','caixa','cinema','revista','cta']},
  {n:'Estilo carta', g:'Estilo carta', d:'Tom de carta aberta: capa centrada, notas com escolhas, listas de bolinhas e frases serifadas em fundo claro.', ls:['centro','notas','lista','marca']},
+ {n:'Estilo filme', g:'Estilo filme', d:'Fotogramas de cinema: duas ou três fotos tuas empilhadas em cada slide, luz dourada e uma legenda em itálico amarelo que continua de foto para foto.', ls:['filme']},
  {n:'Estilo etiquetas e sublinhados', g:'Estilo etiquetas e sublinhados', d:'Fotos vintage ou engraçadas, etiquetas rosa, palavras espalhadas, texto justificado e citações em bordô.', ls:['etiqueta','espalhado','justificado','aspas','sublinhado']},
 ];
 const SOLID = {liso:1, citacao:1, prova:1, cta:1, notas:1, lista:1, marca:1, justificado:1, aspas:1};
@@ -609,6 +613,17 @@ function slideHTML(s) {
     case 'frase':
       h = hlCss('#F7E59B') + bgp() + ov(`rgba(20,12,8,${e})`) + blk(R(s.a, '#FFFFFF', 14 * fit(s.a, 140)), 'left:70px;right:70px;top:50%;transform:translateY(-50%);text-align:center');
       break;
+    case 'filme': {
+      const ks = ['a', 'b', 'c'].filter(f => s[f]); if (!ks.length) ks.push('a');
+      const n = ks.length, gap = 3, hh = (525 - gap * (n - 1)) / n, ids = [s.foto, s.foto2, s.foto3];
+      const cap = 'font-style:italic;font-weight:500;color:#F7E08C;font-size:12.5px;letter-spacing:.1px;line-height:1.35;text-shadow:0 1px 3px #000,0 0 10px #0009';
+      h = `<div style="position:absolute;inset:0;background:#120C08"></div>` + ks.map((f, k) => {
+        const Fk = fotoById(ids[k]), uk = Fk ? urlFor(Fk) : null, top = k * (hh + gap), pos = k ? (s['fy' + (k + 1)] ?? 50) : s.fy;
+        return `<div style="position:absolute;left:0;right:0;top:${top}px;height:${hh}px;overflow:hidden">${uk ? `<div class="bgp" style="background-image:url('${esc(uk)}');background-position:50% ${+pos}%"></div>` : `<div class="empty">Escolhe a foto ${k + 1}</div>`}<div class="ov" style="background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,${0.08 + e * .8}) 100%)"></div>${n === 1 ? `<div class="ov" style="background:rgba(0,0,0,${e * .7})"></div>` : ''}</div>`;
+      }).join('') + ks.map((f, k) => blk(`<p data-f="${f}" style="${cap}">${fmt(s[f])}</p>`,
+        n === 1 ? 'left:40px;right:40px;top:240px;text-align:center' : `left:24px;right:24px;top:${k * (hh + gap) + hh - 34}px;text-align:center`)).join('');
+      break;
+    }
     case 'cinema':
       h = hlCss('#FFFFFF') + bgp() + ov(`linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,${0.1+e}) 100%)`)
         + blk(s.a ? `<p data-f="a" style="font-style:italic;font-weight:400;color:#FFF399;font-size:13px;text-shadow:0 1px 3px #000a">${fmt(s.a)}</p>` : '', 'left:24px;right:24px;bottom:46px;text-align:center');
@@ -737,6 +752,8 @@ function renderEditor() {
   const F = fotoById(s.foto);
   $('#pickPh').style.backgroundImage = F ? `url('${F.src}')` : 'none';
   $('#pickName').textContent = F ? `${F.nome} · ${F.tipo} · ${F.luz}` : 'Sem foto';
+  $('#fotosMais').hidden = !lay.fotos;
+  $('#fotosMais').innerHTML = lay.fotos ? ['foto2', 'foto3'].map((k, j) => { const G = fotoById(s[k]); return `<div class="pick"><div class="ph" style="background-image:${G ? `url('${esc(G.src)}')` : 'none'}"></div><button class="btn" data-slot="${k}">Foto do ${j + 2}.º quadro</button></div>`; }).join('') : '';
   $('#fy').value = s.fy; $('#esc').value = s.esc;
   $('#sws').innerHTML = Object.keys(BG).map(k => `<button class="sw" data-f="${k}" style="background:${BG[k]}" aria-pressed="${k === s.fundo}" aria-label="${BGN[k]}" title="${BGN[k]}"></button>`).join('');
   for (const [f, id, lab] of [['a','#fA','#la'],['b','#fB','#lb'],['c','#fC','#lc']]) {
@@ -847,7 +864,9 @@ function renderDlg() {
   $('#dlgGrid').innerHTML = fs.map(f => `<button data-id="${esc(f.id)}" style="background-image:url('${esc(f.src)}')" aria-label="${esc(f.nome)}"><span>${esc(f.nome)}</span></button>`).join('') || '<p class="hint">Nenhuma foto deste tipo. Junta fotos na Biblioteca.</p>';
 }
 let dlgPv = false;
-$('#pickBtn').onclick = () => { dlgPv = false; dlgTipo = 'Todas'; renderDlg(); $('#dlg').showModal(); };
+let dlgSlot = 'foto';
+$('#fotosMais').addEventListener('click', e => { const b = e.target.closest('[data-slot]'); if (!b) return; dlgPv = false; dlgSlot = b.dataset.slot; dlgTipo = 'Todas'; renderDlg(); $('#dlg').showModal(); });
+$('#pickBtn').onclick = () => { dlgSlot = 'foto'; dlgPv = false; dlgTipo = 'Todas'; renderDlg(); $('#dlg').showModal(); };
 /* Trocar a foto de um slide a partir dos Prontos: guarda como "a tua versão" desse carrossel. */
 async function pvSetFoto(fid) {
   const {p, i} = pvS; let id = myId(p);
@@ -858,10 +877,10 @@ async function pvSetFoto(fid) {
   try { if (db && dbReady) await db.doc('carrosseis/' + id).set(cars[id]); else saveLocal(); toast('Foto trocada. Ficou guardada como a tua versão deste carrossel.'); }
   catch (e) { saveLocal(); toast('Foto trocada neste navegador.'); }
 }
-$('#pvFoto').onclick = () => { dlgPv = true; dlgTipo = 'Todas'; renderDlg(); $('#dlg').showModal(); };
+$('#pvFoto').onclick = () => { dlgSlot = 'foto'; dlgPv = true; dlgTipo = 'Todas'; renderDlg(); $('#dlg').showModal(); };
 $('#dlgChips').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { dlgTipo = b.dataset.t; renderDlg(); } });
-$('#dlgGrid').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; if (dlgPv) { $('#dlg').close(); return pvSetFoto(b.dataset.id); } edit(s => s.foto = b.dataset.id); $('#dlg').close(); renderEditor(); });
-$('#dlgNone').onclick = () => { if (dlgPv) { $('#dlg').close(); return pvSetFoto(null); } edit(s => s.foto = null); $('#dlg').close(); renderEditor(); };
+$('#dlgGrid').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; if (dlgPv) { $('#dlg').close(); return pvSetFoto(b.dataset.id); } edit(s => s[dlgSlot] = b.dataset.id); $('#dlg').close(); renderEditor(); });
+$('#dlgNone').onclick = () => { if (dlgPv) { $('#dlg').close(); return pvSetFoto(null); } edit(s => s[dlgSlot] = null); $('#dlg').close(); renderEditor(); };
 $('#dlgClose').onclick = () => $('#dlg').close();
 
 /* ---------- biblioteca ---------- */
@@ -978,7 +997,7 @@ $('#expBtn').onclick = async () => {
 };
 async function renderPNGs(car, label = 'Slide') {
   const box = $('#exp'), out = [];
-  await Promise.all(car.slides.map(s => fotoById(s.foto)).filter(Boolean).map(f => (urlFor(f), pending[f.id])));
+  await Promise.all(car.slides.flatMap(s => [s.foto, s.foto2, s.foto3]).map(fotoById).filter(Boolean).map(f => (urlFor(f), pending[f.id])));
   await document.fonts.ready;
   try {
     for (let i = 0; i < car.slides.length; i++) {
