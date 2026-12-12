@@ -64,6 +64,9 @@ main{max-width:1320px;margin:0 auto;padding:20px max(16px,4vw) 48px}
 #bigFrame .t{cursor:grab;touch-action:none;outline:1px dashed transparent;outline-offset:4px;border-radius:2px}
 #bigFrame .t:hover,#bigFrame .t.drag{outline-color:#E77FA8}
 #bigFrame .t.drag{cursor:grabbing}
+.savebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:light-dark(#FBF3D2,#2E2214);border:1px solid light-dark(#E9D58A,#6B5A2A)}
+.savebar label{font-weight:700;color:var(--ink)}
+.savebar select{flex:1;min-width:200px;max-width:460px;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:inherit;font-size:15px}
 .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
 .th{flex:none;width:96px;scroll-snap-align:start;border:0;background:none;padding:0;text-align:center;font-size:11px;color:var(--mute)}
@@ -207,11 +210,11 @@ dialog::backdrop{background:#1a0e09aa}
     </div>
   </div>
   <nav role="tablist">
-    <button role="tab" id="tab-prontos" aria-selected="false" data-v="prontos">Prontos</button>
+    <button role="tab" id="tab-guia" aria-selected="false" data-v="guia">Guia de estilo</button>
+    <button role="tab" id="tab-biblioteca" aria-selected="false" data-v="biblioteca">Biblioteca de fotos</button>
     <button role="tab" id="tab-roteiro" aria-selected="false" data-v="roteiro">Do roteiro</button>
     <button role="tab" id="tab-criar" aria-selected="true" data-v="criar">Criar carrossel</button>
-    <button role="tab" id="tab-biblioteca" aria-selected="false" data-v="biblioteca">Biblioteca de fotos</button>
-    <button role="tab" id="tab-guia" aria-selected="false" data-v="guia">Guia de estilo</button>
+    <button role="tab" id="tab-prontos" aria-selected="false" data-v="prontos">Prontos</button>
   </nav>
 </header>
 
@@ -273,6 +276,7 @@ dialog::backdrop{background:#1a0e09aa}
       </div>
       <div class="meta"><span id="slideInfo"></span><span id="saveInfo">A carregar…</span></div>
       <div class="meta"><span>Carrega no texto para o editar. Arrasta-o para o mudar de sítio. Guarda sozinho.</span><button class="btn" id="posReset" style="min-height:36px">Repor o texto no sítio</button></div>
+      <div class="savebar"><label for="prDest">Guardar nos Prontos</label><select id="prDest"></select><button class="btn pri" id="prSave">Guardar nos Prontos</button></div>
       <div class="strip" id="strip"></div>
     </div>
     <div class="panel" id="editor">
@@ -516,7 +520,7 @@ function urlFor(f) {
   return f.src;
 }
 let rpT = 0;
-function repaintFoto() { clearTimeout(rpT); rpT = setTimeout(() => { renderStage(); if (!$('#v-biblioteca').hidden) renderLib(); if (!$('#v-prontos').hidden) document.querySelectorAll('#prList .pr').forEach(a => { const car = prCar(window.PRONTOS[+a.dataset.k]); a.querySelectorAll('.frame').forEach((fr, i) => mount(fr, car.slides[i])); }); }, 60); }
+function repaintFoto() { clearTimeout(rpT); rpT = setTimeout(() => { renderStage(); if (!$('#v-biblioteca').hidden) renderLib(); if (!$('#v-prontos').hidden) document.querySelectorAll('#prList .pr').forEach(a => { const car = prCar(prL[+a.dataset.k]); a.querySelectorAll('.frame').forEach((fr, i) => mount(fr, car.slides[i])); }); }, 60); }
 
 /* ---------- desenhar um slide ---------- */
 function slideHTML(s) {
@@ -624,7 +628,7 @@ function renderEditor() {
   }
   $('#carName').value = cur.nome || ''; $('#legenda').value = cur.legenda || '';
 }
-function renderAll() { renderStage(); renderEditor(); renderCarSel(); }
+function renderAll() { renderStage(); renderEditor(); renderCarSel(); renderPrDest(); }
 
 function checks() {
   const sl = cur.slides, n = sl.length, foto = sl.filter(s => !SOLID[s.l] && s.foto).length;
@@ -874,6 +878,32 @@ async function saveZip(car) {
 /* ---------- prontos + Telegram ---------- */
 const prCache = {};
 const myId = p => Object.keys(cars).find(id => cars[id].origem === p.id);
+let prL = [];
+function allPr() {
+  const meus = Object.keys(cars).filter(id => (cars[id].origem || '').startsWith('meu-')).sort((a, b) => (cars[b].at || 0) - (cars[a].at || 0))
+    .map(id => ({id: cars[id].origem, meu: true, nome: cars[id].nome || 'Sem nome', origem: 'Criado por ti', legenda: cars[id].legenda || '', rever: [], slides: [], grupo: 'Os meus carrosséis', grupoInfo: 'Os que guardaste em "Criar carrossel" como carrossel novo.'}));
+  return prL = [...meus, ...(window.PRONTOS || [])];
+}
+function renderPrDest() {
+  const o = cur.origem || '', L0 = window.PRONTOS || [];
+  const opts = [`<option value="novo"${!o || o.startsWith('meu-') ? ' selected' : ''}>${o.startsWith('meu-') ? 'Atualizar o meu carrossel nos Prontos' : 'Como carrossel novo nos Prontos'}</option>`]
+    .concat(L0.map(p => `<option value="${esc(p.id)}"${p.id === o ? ' selected' : ''}>Substituir: ${esc(p.nome)}</option>`));
+  $('#prDest').innerHTML = opts.join('');
+}
+$('#prSave').onclick = async () => {
+  const d = $('#prDest').value;
+  if (d === 'novo') { if (!(cur.origem || '').startsWith('meu-')) cur.origem = 'meu-' + uid(); }
+  else {
+    const other = Object.keys(cars).find(id => id !== curId && cars[id].origem === d);
+    if (other) { delete cars[other].origem; const body = cars[other]; try { if (db && dbReady) await db.doc('carrosseis/' + other).set(body); else saveLocal(); } catch (e) {} }
+    cur.origem = d;
+  }
+  unsaved = true; flushSave(); await saving; renderPrDest();
+  const p = allPr().find(x => x.id === cur.origem);
+  toast(d === 'novo' ? 'Guardado nos Prontos, em "Os meus carrosséis".' : `Guardado. Substituiu "${p ? p.nome : ''}" nos Prontos.`);
+  showView('prontos');
+  const k = prL.findIndex(x => x.id === cur.origem); const a = document.querySelector(`#prList .pr[data-k="${k}"]`); if (a) a.scrollIntoView({behavior: 'smooth', block: 'start'});
+};
 const prCar = p => { const id = myId(p); return id ? cars[id] : buildPronto(p); };
 function buildPronto(p) {
   return prCache[p.id] ||= {nome: p.nome.replace(/^\d+ · /, ''), legenda: p.legenda, slides: p.slides.map(([l, o], i) => S(l, Object.assign({id: p.id + '-' + i}, o)))};
@@ -937,7 +967,7 @@ async function sendTelegram(car, st) {
   }
 }
 function renderProntos() {
-  const L0 = window.PRONTOS || [];
+  const L0 = allPr();
   let grp = '';
   $('#prList').innerHTML = L0.map((p, k) => {
     const car = prCar(p), mine = myId(p);
@@ -954,7 +984,7 @@ function renderProntos() {
         <button class="btn" data-a="leg">Copiar legenda</button>
         <button class="btn" data-a="pv">Ver em grande</button>
         <button class="btn" data-a="ed">${mine ? 'Editar a minha versão' : 'Abrir no editor'}</button>
-        ${mine ? '<button class="btn" data-a="orig">Repor o original</button>' : ''}
+        ${p.meu ? '<button class="btn" data-a="orig">Tirar dos Prontos</button>' : mine ? '<button class="btn" data-a="orig">Repor o original</button>' : ''}
         <span class="st" aria-live="polite"></span>
       </div></article>`;
   }).join('');
@@ -993,11 +1023,16 @@ $('#pvEdit').onclick = () => { const {p, car, i} = pvS; $('#pv').close(); openPr
 $('#prList').addEventListener('click', e => {
   const th = e.target.closest('.th'); if (!th) return;
   const art = th.closest('.pr');
-  pvOpen(window.PRONTOS[+art.dataset.k], [...art.querySelectorAll('.th')].indexOf(th));
+  pvOpen(prL[+art.dataset.k], [...art.querySelectorAll('.th')].indexOf(th));
 });
 $('#prList').addEventListener('click', async e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
-  const art = b.closest('.pr'), p = window.PRONTOS[+art.dataset.k], car = prCar(p), st = art.querySelector('.st');
+  const art = b.closest('.pr'), p = prL[+art.dataset.k], car = prCar(p), st = art.querySelector('.st');
+  if (b.dataset.a === 'orig' && p.meu) {
+    const id = myId(p); delete cars[id].origem; if (curId === id) delete cur.origem; renderPrDest(); renderProntos();
+    try { if (db && dbReady) await db.doc('carrosseis/' + id).set(cars[id]); else saveLocal(); } catch (x) {}
+    return toast('Tirado dos Prontos. Continua no editor, em "Criar carrossel".');
+  }
   if (b.dataset.a === 'orig') {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Confirmar: apagar a minha versão'; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.textContent = 'Repor o original'; } }, 4000); return; }
     const id = myId(p), old = cars[id]; delete cars[id]; if (curId === id) { curId = null; cur = JSON.parse(JSON.stringify(buildPronto(p))); } renderCarSel(); renderProntos();
