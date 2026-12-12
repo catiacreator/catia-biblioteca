@@ -12,7 +12,7 @@ Exemplo de referência: [Algoritmo 2027](carrosseis/estilo-tay/README.md) · ger
 
 ## "Modela os carrosséis da Tay" — o que quer dizer
 Quando a Cátia pede para **modelar** um carrossel da Tay:
-- **Mantém o conteúdo da Tay:** a mesma ideia, a mesma mensagem e os mesmos dados.
+- **Da Tay só fica a ideia central** (o tema numa frase). Quem ler não pode reconhecer a origem: nada de nomes, casos, citações, números, metáforas, frases finais ou ordem de argumentos dela. Os exemplos são novos e do mundo da Cátia (Instagram, conteúdo, IA, alunas).
 - **A forma é a fórmula da Luiza,** contada em storytelling: capa com um gancho de história → "**Não é X. Nem Y.**" → o que aconteceu → a viragem → passos 1, 2, 3 → "O que muda: ~~antes~~ → **depois**" → desafio ("faz isto e conta-me nos comentários") → CTA CLUBE / MENTORIA.
 - **Escreve tudo com outras palavras,** na voz da Cátia (português de Portugal, tom de conversa). Nenhuma frase igual, copiada ou traduzida à letra. Os ganchos e as frases de destaque são reescritos de raiz.
 - Histórias pessoais e números só se forem verdadeiros. Quando não se sabe, marca-se para a Cátia confirmar.
