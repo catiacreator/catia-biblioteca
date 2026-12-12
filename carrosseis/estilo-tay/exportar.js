@@ -5,8 +5,7 @@ const path = require('path');
 const fs = require('fs');
 
 const MODO = process.argv[2] || 'preview';
-const ESTILOS = ['editorial', 'so-texto', 'colagem'];
-const TOTAL = 10;
+const ESTILOS = process.argv[3] ? process.argv.slice(3) : ['editorial', 'so-texto', 'colagem'];
 
 (async () => {
   const browser = await chromium.launch();
@@ -23,6 +22,7 @@ const TOTAL = 10;
     });
     const out = path.join(__dirname, MODO === 'export' ? e : 'preview-' + e);
     fs.mkdirSync(out, { recursive: true });
+    const TOTAL = await page.evaluate(() => document.querySelectorAll('.slide').length);
     for (let i = 0; i < TOTAL; i++) {
       await page.evaluate(i => {
         const t = document.querySelector('.carousel-track');

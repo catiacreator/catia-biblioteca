@@ -1,4 +1,15 @@
-# Algoritmo 2027 · 3 versões no "estilo da Tay"
+# Algoritmo 2027 · estilo da Tay (@tay.ldantas)
+
+## Versão final: estilo Tay
+
+Foto em ecrã inteiro com pouco texto em Poppins (destaque a negrito em amarelo manteiga, resto em branco fino), alternada com slides de fundo sólido (castanho, vermelho escuro, rosa claro). Sem barra de progresso nem setas, como nos posts dela.
+
+- Pré-visualização: [grid-tay.png](grid-tay.png) · abrir: [tay.html](tay.html)
+- Gerar: `python3 tay.py fato.png tweed.png selfie.png [computador.png] [bastidor.png]`
+- Exportar: `node exportar.js export tay`
+- Os slides 3 e 9 ainda repetem fotos: ficam para as 2 fotos geradas (tu ao computador, tu a gravar um bastidor).
+
+## Primeiras explorações
 
 Texto: [roteiro do algoritmo 2027](../../roteiros/carrossel-algoritmo-2027-exposto.md). 10 slides, 1080×1350.
 
