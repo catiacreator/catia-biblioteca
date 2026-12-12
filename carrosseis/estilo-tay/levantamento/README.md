@@ -8,6 +8,7 @@ Este levantamento cobre 10 carrosséis de @tay.ldantas e @taynavinci (83 slides)
 | `2-layouts.png` | os 10 layouts, do mais usado para o menos usado, com um exemplo real e as regras de cada um |
 | `3-sequencias.png` | a ordem dos layouts em cada carrossel |
 | `4-capas.png` | as 10 capas ordenadas por comentários e o que têm em comum |
+| `5-imagens.png` | as 52 fotos dela: tipos, luz, tratamento de cor medido (dela vs. teu), antes e depois com o filtro v2, enquadramento, cenários e roupa |
 
 ## Resumo
 
@@ -27,3 +28,10 @@ Este levantamento cobre 10 carrosséis de @tay.ldantas e @taynavinci (83 slides)
 | Slides de **prova** (prints, números) | não tem | criar o layout "prova" para prints de clientes |
 | Seta "→" a puxar o swipe | não tem | pôr "→" nos slides de viragem |
 | Rosa **forte** #E77FA8 como destaque | rosa claro | usar o rosa forte só em 1–2 palavras |
+
+## Imagens
+
+- **Tipos:** retrato dela 27 %, ela em ação 31 %, ambiente sem cara 37 %, memória e outras pessoas 6 %.
+- **Luz:** escuro quente com candeeiro 46 %, dourado 37 %, frio 12 %, preto e branco 5 %.
+- **Tratamento medido:** as fotos dela têm saturação 0,36, calor 25, preto 16, branco 213, contraste 55 e grão 14. As tuas, com o filtro atual, estão mais laranja (47), mais baças (contraste 37, branco 162) e têm metade do grão.
+- **`../filtro_v2.py`** mede cada foto e leva-a até às medidas da Tay: `python3 filtro_v2.py entrada.png saida.jpg`.
