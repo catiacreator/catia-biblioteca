@@ -91,6 +91,8 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .g{height:12px}
 .slide .scr{font-family:'Homemade Apple',cursive;font-weight:400}
 .slide .ser{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.3px}
+.slide .hl{color:var(--hl);font-weight:700}
+.slide .box .hl{color:#5E1420}
 .slide .box{background:#fff;color:#3A2414;padding:14px 16px;border-radius:2px}
 .slide .box ol{margin:0;padding-left:18px;font-weight:600;font-size:11.5px;line-height:1.5}
 .slide .pbox{background:#E77FA8;color:#2E1B12;padding:10px 12px;font-size:11.5px;font-weight:600;line-height:1.4}
@@ -110,6 +112,21 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .plan .pi b{color:var(--ink);display:block;font-size:12.5px}
 .plan .pi .frame{box-shadow:none;border-radius:4px;margin-bottom:6px}
 .notes{font-size:13.5px;font-weight:300;margin:0;padding-left:18px}
+/* prontos */
+.pr-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,420px);gap:20px;align-items:start;margin-bottom:20px}
+@media(max-width:900px){.pr-top{grid-template-columns:minmax(0,1fr)}}
+.pr-list{display:flex;flex-direction:column;gap:18px}
+.pr{background:var(--card);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.pr h2{font-size:18px;margin:0}
+.pr .from{font-size:13px;color:var(--mute);font-weight:300;margin:2px 0 0}
+.pr .strip .th{width:120px}
+.pr .rever{background:#F7E59B55;border-radius:12px;padding:10px 14px 10px 30px;margin:0;font-size:13.5px}
+.pr .leg{white-space:pre-wrap;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;margin:0}
+.pr .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pr .st{font-size:13px;color:var(--mute)}
+.tg{display:flex;flex-direction:column;gap:10px}
+.tg ol{margin:0;padding-left:20px;font-size:13.5px;font-weight:300}
+
 /* biblioteca */
 .libtop{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -167,6 +184,7 @@ dialog::backdrop{background:#1a0e09aa}
     </div>
   </div>
   <nav role="tablist">
+    <button role="tab" id="tab-prontos" aria-selected="false" data-v="prontos">Prontos</button>
     <button role="tab" id="tab-roteiro" aria-selected="false" data-v="roteiro">Do roteiro</button>
     <button role="tab" id="tab-criar" aria-selected="true" data-v="criar">Criar carrossel</button>
     <button role="tab" id="tab-biblioteca" aria-selected="false" data-v="biblioteca">Biblioteca de fotos</button>
@@ -175,6 +193,29 @@ dialog::backdrop{background:#1a0e09aa}
 </header>
 
 <main>
+<section class="view" id="v-prontos" hidden>
+  <div class="pr-top">
+    <div class="panel">
+      <h2>Carrosséis prontos</h2>
+      <p class="hint">10 carrosséis da Tay modelados para ti: o mesmo conteúdo e a mesma estrutura, escritos com outras palavras, na tua voz. Cada um tem as fotos escolhidas para o tema, a legenda e o que tens de confirmar antes de publicar.</p>
+      <p class="hint">"Descarregar" dá-te um ZIP com os PNG 1080×1350 e a legenda. "Enviar para o Telegram" manda os slides um a um para o teu Telegram, e a legenda no fim.</p>
+    </div>
+    <details class="panel tg" id="tgBox">
+      <summary><b>Ligar o meu Telegram</b> <span class="st" id="tgState"></span></summary>
+      <ol>
+        <li>No Telegram, abre o <b>@BotFather</b>, escreve <b>/newbot</b> e segue os passos. No fim ele dá-te um token.</li>
+        <li>Abre o teu bot novo e carrega em <b>Iniciar</b> (ou escreve /start).</li>
+        <li>Abre o <b>@userinfobot</b>: ele diz-te o teu número de ID.</li>
+        <li>Cola os dois aqui. Ficam guardados só neste navegador.</li>
+      </ol>
+      <div><label for="tgToken">Token do bot</label><input type="password" id="tgToken" autocomplete="off" placeholder="123456789:AA…"></div>
+      <div><label for="tgChat">O teu ID</label><input type="text" id="tgChat" inputmode="numeric" placeholder="123456789"></div>
+      <label><input type="checkbox" id="tgDoc"> Enviar como ficheiro (sem compressão, qualidade máxima)</label>
+      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn dark" id="tgSave">Guardar</button><button class="btn" id="tgTest">Enviar mensagem de teste</button></div>
+    </details>
+  </div>
+  <div class="pr-list" id="prList"></div>
+</section>
 <section class="view" id="v-roteiro" hidden>
   <div class="rot">
     <div class="panel">
@@ -294,6 +335,7 @@ dialog::backdrop{background:#1a0e09aa}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="prontos.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -305,15 +347,16 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const BUILTIN = [
  ['fato','Retrato','Luz de dia'],['tweed','Retrato','Dourado'],['selfie','Retrato','Escuro quente'],
  ['computador','Em ação','Escuro quente'],['bastidor','Em ação','Dourado'],['chiado','Retrato','Dourado'],['janela','Em ação','Dourado'],
- ['comboio','Em ação','Dourado'],['praia','Em ação','Dourado'],['mercado','Em ação','Dourado'],['cafe','Em ação','Escuro quente'],
+ ['comboio','Em ação','Dourado'],['mercado','Em ação','Dourado'],['cafe','Em ação','Escuro quente'],
  ['aula','Em ação','Dourado'],['sofa','Em ação','Dourado'],['pintar','Em ação','Dourado'],['espelho','Retrato','Dourado'],
  ['secretaria-noite','Ambiente','Escuro quente'],['maos-caderno','Ambiente','Escuro quente'],['telemovel-cafe','Ambiente','Dourado'],
  ['canto-gravacao','Ambiente','Dourado'],['cafe-manha','Ambiente','Dourado'],['rua-eletrico','Ambiente','Dourado'],
  ['sofa-domingo','Ambiente','Dourado'],['janela-chuva','Ambiente','Escuro quente'],
- ['paredao-mar','Em ação','Frio'],['rua-hora-azul','Ambiente','Frio'],['poltrona-noite','Ambiente','Escuro quente'],['secretaria-cima','Ambiente','Escuro quente'],
+ ['rua-hora-azul','Ambiente','Frio'],['poltrona-noite','Ambiente','Escuro quente'],['secretaria-cima','Ambiente','Escuro quente'],
  ['maos-escrever','Em ação','Escuro quente'],['janela-cidade','Em ação','Frio'],['cafe-pb','Em ação','Preto e branco'],['tripe-gravar','Ambiente','Escuro quente'],
  ['campo-dourado','Ambiente','Dourado'],['biblioteca-noite','Ambiente','Escuro quente'],['comboio-noite','Em ação','Frio'],['quarto-manha','Ambiente','Dourado'],
-  ['esplanada-riso','Em ação','Dourado'],['tripe-sala','Em ação','Escuro quente'],['alfama-tarde','Retrato','Dourado'],['secretaria-pb','Em ação','Preto e branco'],['cacilheiro','Retrato','Frio'],['retrato-noite','Retrato','Escuro quente'],['livraria','Em ação','Escuro quente'],['nata-balcao','Ambiente','Dourado'],['eletrico-chuva','Ambiente','Frio'],['flores-mercado','Em ação','Dourado'],['quarto-gravar','Ambiente','Escuro quente'],['escadas-pb','Ambiente','Preto e branco']
+  ['esplanada-riso','Em ação','Dourado'],['tripe-sala','Em ação','Escuro quente'],['alfama-tarde','Retrato','Dourado'],['secretaria-pb','Em ação','Preto e branco'],['retrato-noite','Retrato','Escuro quente'],['livraria','Em ação','Escuro quente'],['nata-balcao','Ambiente','Dourado'],['eletrico-chuva','Ambiente','Frio'],['flores-mercado','Em ação','Dourado'],['quarto-gravar','Ambiente','Escuro quente'],['escadas-pb','Ambiente','Preto e branco'],
+  ['campo-retrato','Retrato','Dourado'],['sofa-riso','Retrato','Escuro quente'],['passadeira-multidao','Retrato','Frio'],['telemovel-cama','Ambiente','Frio'],['maos-planear','Em ação','Escuro quente'],['correr-parque','Em ação','Dourado']
 ].map(([id,tipo,luz]) => ({id, src:'fotos/'+id+'.jpg', tipo, luz, nome:id.replace(/-/g,' '), oculta:false}));
 const TIPOS = ['Retrato','Em ação','Ambiente','Prova'];
 const LUZES = ['Escuro quente','Dourado','Luz de dia','Frio','Preto e branco'];
@@ -324,8 +367,8 @@ const BG = {castanho:'#3B2418', vermelho:'#5E1420', preto:'#150F0D', branco:'#FF
 const BGN = {castanho:'Castanho', vermelho:'Vermelho escuro', preto:'Preto', branco:'Branco', rosa:'Rosa claro', rosaforte:'Rosa forte'};
 const DARK = {castanho:1, vermelho:1, preto:1};
 const tone = f => DARK[f] ? {tx:'#FFFFFF', sub:'#F2D6D3', hl:'#F7E59B'} :
-  f === 'rosaforte' ? {tx:'#2E1B12', sub:'#2E1B12', hl:'#FFFFFF'} :
-  f === 'rosa' ? {tx:'#3A2414', sub:'#150F0D', hl:'#5E1420'} : {tx:'#3A2414', sub:'#3A2414', hl:'#E77FA8'};
+  f === 'rosaforte' ? {tx:'#2E1B12', sub:'#2E1B12', hl:'#5E1420'} :
+  f === 'rosa' ? {tx:'#3A2414', sub:'#150F0D', hl:'#5E1420'} : {tx:'#3A2414', sub:'#3A2414', hl:'#C2457A'};
 
 const L = {
  capa:   {n:'Capa', foto:1, a:'Título', b:'Subtítulo (opcional)', c:'Linha manuscrita (opcional)', h:'A tua cara, título a Bold amarelo. Tomada de posição, não tema de aula.'},
@@ -438,12 +481,12 @@ function urlFor(f) {
   return f.src;
 }
 let rpT = 0;
-function repaintFoto() { clearTimeout(rpT); rpT = setTimeout(() => { renderStage(); if (!$('#v-biblioteca').hidden) renderLib(); }, 60); }
+function repaintFoto() { clearTimeout(rpT); rpT = setTimeout(() => { renderStage(); if (!$('#v-biblioteca').hidden) renderLib(); if (!$('#v-prontos').hidden) document.querySelectorAll('#prList .pr').forEach(a => { const car = buildPronto(window.PRONTOS[+a.dataset.k]); a.querySelectorAll('.frame').forEach((fr, i) => mount(fr, car.slides[i])); }); }, 60); }
 
 /* ---------- desenhar um slide ---------- */
 function slideHTML(s) {
   const lay = L[s.l] || L.liso, F = fotoById(s.foto), u = F ? urlFor(F) : null;
-  const t = tone(s.fundo), hlCss = c => `<style>.hl{color:${c};font-weight:700}</style>`;
+  const t = tone(s.fundo); let hlc = '#F7E59B'; const hlCss = c => (hlc = c, '');
   const bgp = (pos = s.fy) => u ? `<div class="bgp" style="background-image:url('${esc(u)}');background-position:50% ${+pos}%"></div>` : `<div class="empty">Escolhe uma foto</div>`;
   const ov = css => `<div class="ov" style="background:${css}"></div>`;
   const e = (s.esc ?? 30) / 100;
@@ -473,7 +516,7 @@ function slideHTML(s) {
       break;
     case 'caixa': {
       const items = (s.b || '').split('\n').filter(Boolean).map(x => `<li>${fmt(x)}</li>`).join(''), kb = fit(s.b, 190);
-      h = hlCss('#5E1420') + `<div style="position:absolute;inset:0;filter:grayscale(${e > .4 ? 1 : 0})">${bgp()}</div>` + ov(`rgba(20,12,8,${e})`)
+      h = hlCss('#F7E59B') + `<div style="position:absolute;inset:0;filter:grayscale(${e > .4 ? 1 : 0})">${bgp()}</div>` + ov(`rgba(20,12,8,${e})`)
         + blk(B(s.a, '#F7E59B', 16), 'left:40px;right:40px;top:44px')
         + blk(items ? `<div class="box"><ol style="font-size:${11.5 * kb}px">${items}</ol></div>` : '', `left:${kb < .9 ? 40 : 54}px;right:${kb < .9 ? 40 : 54}px;top:50%;transform:translateY(-40%)`)
         + blk(B(s.c, '#F7E59B', 12), 'right:36px;bottom:40px;text-align:right');
@@ -504,11 +547,11 @@ function slideHTML(s) {
     case 'cta':
       bg = BG[s.fundo];
       h = hlCss(t.hl) + blk(R(s.a, t.tx, 14) + `<p style="color:${t.tx};font-size:13px;font-weight:600;margin-top:18px">Comenta</p>`
-        + `<p class="kw" style="color:${DARK[s.fundo] ? '#F7E59B' : s.fundo === 'rosaforte' ? '#FFFFFF' : '#5E1420'};font-size:${Math.max(30, 64 - (s.b||'').length * 3)}px;margin-top:4px">${esc(s.b || 'PALAVRA')}</p>`
+        + `<p class="kw" style="color:${DARK[s.fundo] ? '#F7E59B' : '#5E1420'};font-size:${Math.max(30, 64 - (s.b||'').length * 3)}px;margin-top:4px">${esc(s.b || 'PALAVRA')}</p>`
         + (s.c ? `<p class="r" style="color:${t.sub};font-size:13px;margin-top:14px">${fmt(s.c)}</p>` : ''), 'left:56px;right:56px;top:50%;transform:translateY(-50%);text-align:center');
       break;
   }
-  return `<div class="slide" style="background:${bg}">${h}</div>`;
+  return `<div class="slide" style="background:${bg};--hl:${hlc}">${h}</div>`;
 }
 function mount(frame, s) {
   frame.innerHTML = slideHTML(s);
@@ -718,27 +761,132 @@ function loadLocal() { try { const c = JSON.parse(localStorage.getItem('estudio.
 $('#expBtn').onclick = async () => {
   if (typeof html2canvas !== 'function' || typeof JSZip !== 'function') return toast('As ferramentas de exportação ainda não carregaram. Tenta outra vez.');
   if (!downloads) return toast('A exportação só funciona com o estúdio aberto no claude.ai.');
-  flushSave(); toast('A preparar as imagens… pode demorar uns segundos.');
-  const box = $('#exp'), zip = new JSZip();
+  flushSave();
+  await saveZip(cur);
+};
+async function renderPNGs(car, label = 'Slide') {
+  const box = $('#exp'), out = [];
+  await Promise.all(car.slides.map(s => fotoById(s.foto)).filter(Boolean).map(f => (urlFor(f), pending[f.id])));
+  await document.fonts.ready;
   try {
-    await Promise.all(cur.slides.map(s => fotoById(s.foto)).filter(Boolean).map(f => (urlFor(f), pending[f.id])));
-    await document.fonts.ready;
-    for (let i = 0; i < cur.slides.length; i++) {
-      box.innerHTML = slideHTML(cur.slides[i]);
+    for (let i = 0; i < car.slides.length; i++) {
+      box.innerHTML = slideHTML(car.slides[i]);
       await new Promise(r => setTimeout(r, 80));
       const cv = await html2canvas(box.firstElementChild, {scale: 1080 / 420, backgroundColor: null, logging: false, useCORS: true});
-      const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
-      zip.file(`slide-${String(i + 1).padStart(2, '0')}.png`, blob);
-      toast(`Slide ${i + 1} de ${cur.slides.length} pronto…`);
+      out.push(await new Promise(r => cv.toBlob(r, 'image/png')));
+      toast(`${label} ${i + 1} de ${car.slides.length} pronto…`);
     }
-    if (cur.legenda) zip.file('legenda.txt', cur.legenda);
-    const out = await zip.generateAsync({type: 'blob'});
-    const name = (cur.nome || 'carrossel').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').toLowerCase().replace(/^-|-$/g, '') || 'carrossel';
-    await downloads.save({filename: name + '.zip', data: out});
-    toast('Exportado: 1080×1350 px, pronto para o Instagram.');
-  } catch (e) { toast(e?.code === 'declined' ? 'Exportação cancelada.' : 'Não foi possível exportar. Tenta outra vez.'); }
-  box.innerHTML = '';
+  } finally { box.innerHTML = ''; }
+  return out;
+}
+const slug = s => (s || 'carrossel').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').toLowerCase().replace(/^-|-$/g, '') || 'carrossel';
+async function saveZip(car) {
+  if (typeof html2canvas !== 'function' || typeof JSZip !== 'function') return toast('As ferramentas de exportação ainda não carregaram. Tenta outra vez.');
+  if (!downloads) return toast('A exportação só funciona com o estúdio aberto no claude.ai.');
+  toast('A preparar as imagens… pode demorar uns segundos.');
+  try {
+    const blobs = await renderPNGs(car), zip = new JSZip();
+    blobs.forEach((b, i) => zip.file(`slide-${String(i + 1).padStart(2, '0')}.png`, b));
+    if (car.legenda) zip.file('legenda.txt', car.legenda);
+    await downloads.save({filename: slug(car.nome) + '.zip', data: await zip.generateAsync({type: 'blob'})});
+    toast('Descarregado: 1080×1350 px, pronto para o Instagram.');
+  } catch (e) { toast(e?.code === 'declined' ? 'Descarga cancelada.' : 'Não foi possível exportar. Tenta outra vez.'); }
+}
+
+/* ---------- prontos + Telegram ---------- */
+const prCache = {};
+function buildPronto(p) {
+  return prCache[p.id] ||= {nome: p.nome.replace(/^\d+ · /, ''), legenda: p.legenda, slides: p.slides.map(([l, o], i) => S(l, Object.assign({id: p.id + '-' + i}, o)))};
+}
+const tgCfg = () => { try { return JSON.parse(localStorage.getItem('estudio.tg') || '{}'); } catch (e) { return {}; } };
+function tgShow() {
+  const c = tgCfg();
+  $('#tgToken').value = c.token || ''; $('#tgChat').value = c.chat || ''; $('#tgDoc').checked = !!c.doc;
+  $('#tgState').textContent = c.token && c.chat ? '· ligado' : '· por ligar';
+}
+$('#tgSave').onclick = () => {
+  const token = $('#tgToken').value.trim(), chat = $('#tgChat').value.trim();
+  if (!/^\d+:[\w-]{20,}$/.test(token)) return toast('O token não parece certo. Copia-o inteiro do @BotFather.');
+  if (!/^-?\d+$/.test(chat)) return toast('O ID é só números. Pede-o ao @userinfobot.');
+  try { localStorage.setItem('estudio.tg', JSON.stringify({token, chat, doc: $('#tgDoc').checked})); } catch (e) {}
+  tgShow(); toast('Telegram guardado neste navegador.');
 };
+$('#tgDoc').onchange = () => { const c = tgCfg(); if (c.token) { c.doc = $('#tgDoc').checked; localStorage.setItem('estudio.tg', JSON.stringify(c)); } };
+async function tgCall(method, body) {
+  const c = tgCfg();
+  const r = await fetch(`https://api.telegram.org/bot${c.token}/${method}`, {method: 'POST', body});
+  const j = await r.json().catch(() => ({}));
+  if (!j.ok) { const e = new Error(j.description || 'erro'); e.tg = true; throw e; }
+  return j;
+}
+const tgForm = o => { const f = new FormData(); for (const [k, v] of Object.entries(o)) Array.isArray(v) ? f.append(k, v[0], v[1]) : f.append(k, v); return f; };
+function tgError(e) {
+  if (e.tg) return /chat not found/i.test(e.message) ? 'O Telegram não encontrou o teu ID. Carrega em Iniciar no teu bot e confirma o ID.'
+    : /unauthorized/i.test(e.message) ? 'O token não foi aceite. Copia-o outra vez do @BotFather.' : 'O Telegram recusou: ' + e.message;
+  return 'block';
+}
+$('#tgTest').onclick = async () => {
+  if (!tgCfg().token) return toast('Guarda primeiro o token e o ID.');
+  try { await tgCall('sendMessage', tgForm({chat_id: tgCfg().chat, text: 'Olá! O Estúdio de carrosséis está ligado ao teu Telegram.'})); toast('Mensagem enviada. Vê o teu Telegram.'); }
+  catch (e) { const m = tgError(e); toast(m === 'block' ? 'O navegador não deixou o estúdio falar com o Telegram. Usa "Descarregar" e partilha o ZIP.' : m); }
+};
+async function sendTelegram(car, st) {
+  const c = tgCfg();
+  if (!c.token || !c.chat) { $('#tgBox').open = true; $('#tgBox').scrollIntoView({behavior: 'smooth'}); return toast('Liga primeiro o teu Telegram (é só uma vez).'); }
+  if (typeof html2canvas !== 'function') return toast('As ferramentas de exportação ainda não carregaram. Tenta outra vez.');
+  let blobs;
+  try { blobs = await renderPNGs(car); } catch (e) { return toast('Não foi possível criar as imagens. Tenta outra vez.'); }
+  const n = blobs.length, base = slug(car.nome);
+  try {
+    for (let i = 0; i < n; i++) {
+      st.textContent = `A enviar o slide ${i + 1} de ${n}…`;
+      const file = [blobs[i], `${base}-${String(i + 1).padStart(2, '0')}.png`], cap = (i === 0 ? car.nome + ' · ' : '') + `slide ${i + 1}/${n}`;
+      await tgCall(c.doc ? 'sendDocument' : 'sendPhoto', tgForm({chat_id: c.chat, caption: cap, [c.doc ? 'document' : 'photo']: file}));
+    }
+    if (car.legenda) await tgCall('sendMessage', tgForm({chat_id: c.chat, text: 'Legenda:\n\n' + car.legenda}));
+    st.textContent = `Enviado: ${n} slides e a legenda.`; toast('Enviado para o teu Telegram.');
+  } catch (e) {
+    const m = tgError(e);
+    if (m !== 'block') { st.textContent = ''; return toast(m); }
+    const files = blobs.map((b, i) => new File([b], `${base}-${String(i + 1).padStart(2, '0')}.png`, {type: 'image/png'}));
+    if (navigator.canShare?.({files})) {
+      try { await navigator.share({files, text: car.legenda || ''}); st.textContent = 'Partilhado.'; return; } catch (x) { if (x?.name === 'AbortError') { st.textContent = ''; return; } }
+    }
+    st.textContent = 'Este navegador não deixou enviar direto. Usa "Descarregar" e manda o ZIP para o Telegram.';
+    toast('O envio direto foi bloqueado. Usa "Descarregar".');
+  }
+}
+function renderProntos() {
+  const L0 = window.PRONTOS || [];
+  $('#prList').innerHTML = L0.map((p, k) => {
+    const car = buildPronto(p);
+    return `<article class="pr" data-k="${k}">
+      <div><h2>${esc(p.nome)}</h2><p class="from">Modelado de: ${esc(p.tay)} · ${car.slides.length} slides</p></div>
+      <div class="strip">${car.slides.map((s, i) => `<div class="th"><div class="frame"></div><span>${i + 1} · ${esc(L[s.l].n)}</span></div>`).join('')}</div>
+      ${p.rever.length ? `<ul class="rever">${p.rever.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      <div><label>Legenda</label><p class="leg">${esc(p.legenda)}</p></div>
+      <div class="row">
+        <button class="btn pri" data-a="zip">Descarregar</button>
+        <button class="btn dark" data-a="tg">Enviar para o Telegram</button>
+        <button class="btn" data-a="leg">Copiar legenda</button>
+        <button class="btn" data-a="ed">Abrir no editor</button>
+        <span class="st" aria-live="polite"></span>
+      </div></article>`;
+  }).join('');
+  document.querySelectorAll('#prList .pr').forEach(a => {
+    const car = buildPronto(L0[+a.dataset.k]);
+    a.querySelectorAll('.frame').forEach((fr, i) => { ro.observe(fr); mount(fr, car.slides[i]); });
+  });
+}
+$('#prList').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const art = b.closest('.pr'), p = window.PRONTOS[+art.dataset.k], car = buildPronto(p), st = art.querySelector('.st');
+  if (b.dataset.a === 'leg') { try { await navigator.clipboard.writeText(p.legenda); toast('Legenda copiada.'); } catch (x) { toast('Não deu para copiar. Seleciona o texto da legenda.'); } return; }
+  if (b.dataset.a === 'ed') { flushSave(); cur = JSON.parse(JSON.stringify(car)); cur.slides.forEach(s => s.id = uid()); curId = null; sel = 0; undo = []; unsaved = true; flushSave(); renderAll(); showView('criar'); return toast('Aberto no editor como cópia tua.'); }
+  b.disabled = true;
+  try { if (b.dataset.a === 'zip') await saveZip(car); else await sendTelegram(car, st); } finally { b.disabled = false; }
+});
+tgShow();
 
 
 /* ---------- roteiro → slides (colar tudo e distribuir) ---------- */
@@ -960,10 +1108,11 @@ function showView(v) {
   if (v === 'biblioteca') renderLib();
   if (v === 'criar') renderStage();
   if (v === 'roteiro') planRot();
+  if (v === 'prontos') renderProntos();
   if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v);
 }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) showView(b.dataset.v); });
-window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (['roteiro','criar','biblioteca','guia'].includes(v)) showView(v); });
+window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (['prontos','roteiro','criar','biblioteca','guia'].includes(v)) showView(v); });
 $('#pal').innerHTML = [['#3B2418','Castanho','fundo, texto escuro'],['#5E1420','Vermelho escuro','fundo de citação'],['#FFFFFF','Branco','o fundo liso mais usado'],['#F2D6D3','Rosa claro','fundo e texto sobre castanho'],
   ['#F7E59B','Amarelo manteiga','títulos sobre foto'],['#FFF399','Amarelo legenda','legenda de cinema'],['#E77FA8','Rosa forte','1–2 palavras de destaque'],['#3A2414','Castanho texto','texto em fundo claro']]
   .map(([c, n, u]) => `<div><i style="background:${c}"></i><p><b>${n}</b><br>${c}<br>${u}</p></div>`).join('');
@@ -975,7 +1124,7 @@ $('#filtroBtn').setAttribute('aria-pressed', filtroOn); $('#filtroBtn').textCont
 loadLocal();
 renderAll();
 ro.observe($('#bigFrame'));
-const v0 = location.hash.slice(1); if (['roteiro','biblioteca','guia'].includes(v0)) showView(v0);
+const v0 = location.hash.slice(1); if (['prontos','roteiro','biblioteca','guia'].includes(v0)) showView(v0);
 $('#saveInfo').textContent = 'Exemplo aberto · guarda-se quando editares';
 window.addEventListener('beforeunload', flushSave);
 
