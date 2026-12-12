@@ -25,3 +25,9 @@ Arquivo de publicações de referência do @catiacreator: texto de cada slide, m
 | Roteiro | Formato | Base |
 |---|---|---|
 | [O algoritmo de 2027 acabou de ser exposto](roteiros/carrossel-algoritmo-2027-exposto.md) | Carrossel · 10 slides | Sequela do post de 2026, com pesquisa de nov 2026 |
+
+## Referências externas
+
+| Data | Conta | Publicação | Formato | Comentários |
+|---|---|---|---|---|
+| 2026-12-01 | @bruno.automatiza | [Como fazer o Claude criar um vídeo por dia](referencias/2026-12-01-bruno-automatiza-video-por-dia/README.md) | Reel · 47 s | 3 933 |
