@@ -6,7 +6,7 @@
 <title>Estúdio de carrosséis</title>
 <meta name="claude:search" content="Estúdio para montar carrosséis de Instagram num estilo editorial: foto de filme a toda a página alternada com fundos lisos e texto pequeno em Poppins. Escolhe-se um layout por slide, uma foto da biblioteca com filtro de filme aplicado no navegador, escreve-se o texto e vê-se a pré-visualização 4:5, com uma verificação do ritmo do carrossel. Inclui biblioteca de fotos com etiquetas, guia de estilo e exportação dos slides em PNG.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Instrument+Serif&family=Homemade+Apple&family=Inter:wght@400;500&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Instrument+Serif&family=Homemade+Apple&family=Inter:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#F4ECE6,#170E0A);--card:light-dark(#FFFFFF,#24160F);--ink:light-dark(#2E1B12,#F3E6DE);--mute:light-dark(#7A6358,#B79E92);
@@ -140,6 +140,7 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .tg{display:inline-block;background:#E3B3B5;color:#2A1A17;font-weight:600;padding:1px 4px 2px;line-height:1.1}
 .slide .ul{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 .slide .row{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.slide .esp .hl{font-weight:800}
 .slide .ital .hl{font-style:italic;font-weight:400}
 .slide .jt{text-align:justify;text-align-last:left;hyphens:auto}
 .slide .kw{font-weight:700;letter-spacing:-.5px;line-height:1}
@@ -667,7 +668,7 @@ function slideHTML(s) {
     case 'espalhado': {
       const ls = (s.a || '').split('\n').filter(Boolean);
       h = hlCss('#FFFFFF') + bgp() + ov(`rgba(10,8,6,${0.1 + e * .7})`)
-        + blk(`<div class="hv" data-f="a" style="display:flex;flex-direction:column;justify-content:space-between;height:${Math.min(420, 40 + ls.length * 52)}px;color:#FFFFFF;font-size:13px;text-shadow:0 1px 3px #0007">${ls.map(ln => `<div class="row">${ln.trim().split(/\s+/).map(x => `<span>${fmt(x)}</span>`).join('')}</div>`).join('')}</div>`, `left:36px;right:36px;top:${Math.round((525 - Math.min(420, 40 + ls.length * 52)) / 2)}px`);
+        + blk(`<div class="hv esp" data-f="a" style="display:flex;flex-direction:column;justify-content:space-between;height:${Math.min(420, 40 + ls.length * 52)}px;color:#FFFFFF;font-size:13.5px;font-weight:600;text-shadow:0 1px 4px #0008">${ls.map(ln => `<div class="row">${ln.trim().split(/\s+/).map(x => `<span>${fmt(x)}</span>`).join('')}</div>`).join('')}</div>`, `left:36px;right:36px;top:${Math.round((525 - Math.min(420, 40 + ls.length * 52)) / 2)}px`);
       break; }
     case 'justificado':
       bg = BG[s.fundo] || '#F1ECE4';
