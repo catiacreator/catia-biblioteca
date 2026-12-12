@@ -87,7 +87,10 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
 .hint{font-size:13px;color:var(--mute);font-weight:300;margin:4px 0 0}
 input[type=text],textarea,select.f{width:100%;font-size:16px;border:1px solid var(--line);background:var(--field);border-radius:12px;padding:10px 12px;min-height:44px}
 textarea{resize:vertical;min-height:64px;line-height:1.4}
+.sts{display:grid;gap:14px}.st b{font-size:15px}.st p{margin:4px 0 8px;font-size:13.5px}
 .lays{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
+.lays .lay-st{grid-column:1/-1;margin:8px 0 0;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted,#8A7F78)}
+.lays .lay-st:first-child{margin-top:0}
 .lays button{min-height:44px;border:1px solid var(--line);background:var(--field);border-radius:10px;font-size:12.5px;font-weight:600;padding:6px}
 .lays button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .sws{display:flex;gap:8px;flex-wrap:wrap}
@@ -367,6 +370,7 @@ dialog::backdrop{background:#1a0e09aa}
 
 <section class="view" id="v-guia" hidden>
   <div class="guide">
+    <div class="blk" style="grid-column:1/-1"><h2>Estilos de carrossel</h2><div class="sts" id="sts"></div></div>
     <div class="blk"><h2>A sequência que ela repete</h2>
       <div class="seq"><span>Capa com a tua cara</span><span>Liso: o conflito</span><span>Diálogo</span><span>Prova</span><span>Liso: a viragem →</span><span>Diálogo</span><span>Foto + 1 frase</span><span>Citação ou CTA</span></div>
       <ul><li>Tem 7 a 11 slides, 8 em média.</li><li>Cerca de metade dos slides leva foto a toda a página.</li><li>Quase nunca põe 2 fundos lisos seguidos.</li><li>Uma ideia por slide.</li><li>O último slide leva palavra-chave para comentar, não "link na bio".</li></ul></div>
@@ -471,6 +475,11 @@ const L = {
  sublinhado:{n:'Título sublinhado', foto:1, cor:1, a:'Título (repete em todos os slides)', b:'Texto de baixo, sublinhado', h:'Título branco grande com uma linha por baixo e frase sublinhada em baixo. O título repete-se em todos os slides.'},
  cta:    {n:'Palavra-chave', fundo:1, a:'Frase antes', b:'PALAVRA', c:'O que a pessoa recebe', h:'Último slide: "Comenta PALAVRA". Dá muitos mais comentários do que "link na bio".'}
 };
+const ESTILOS = [
+ {n:'Estilo Tay', d:'Fotos quentes a toda a página e fundos lisos castanhos, com destaques a amarelo manteiga.', ls:['capa','dialogo','frase','liso','citacao','prova','caixa','cinema','revista','cta']},
+ {n:'Estilo carta', d:'Tom de carta aberta: capa centrada, notas com escolhas, listas de bolinhas e frases serifadas em fundo claro.', ls:['centro','notas','lista','marca']},
+ {n:'Estilo etiquetas e sublinhados', d:'Fotos vintage ou engraçadas, etiquetas rosa, palavras espalhadas, texto justificado e citações em bordô.', ls:['etiqueta','espalhado','justificado','aspas','sublinhado']},
+];
 const SOLID = {liso:1, citacao:1, prova:1, cta:1, notas:1, lista:1, marca:1, justificado:1, aspas:1};
 
 /* ---------- modelos ---------- */
@@ -722,7 +731,7 @@ function renderEditor() {
   const s = cur.slides[sel], lay = L[s.l];
   $('#edTitle').textContent = `Slide ${sel + 1} · ${lay.n}`;
   $('#edHint').textContent = lay.h;
-  $('#lays').innerHTML = Object.entries(L).map(([k, v]) => `<button data-l="${k}" aria-pressed="${k === s.l}">${v.n}</button>`).join('');
+  $('#lays').innerHTML = ESTILOS.map(e => `<h3 class="lay-st">${e.n}</h3>` + e.ls.map(k => `<button data-l="${k}" aria-pressed="${k === s.l}">${L[k].n}</button>`).join('')).join('');
   $('#fotoBox').hidden = !lay.foto; $('#fundoBox').hidden = !lay.fundo; $('#corBox').hidden = !lay.cor;
   $('#cors').innerHTML = Object.keys(TXC).map(k => `<button class="sw" data-c="${k}" style="background:${TXC[k]}" aria-pressed="${k === (s.cor || 'branco')}" aria-label="${TXN[k]}" title="${TXN[k]}"></button>`).join('');
   const F = fotoById(s.foto);
@@ -1457,6 +1466,7 @@ function showView(v) {
 }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) showView(b.dataset.v); });
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (['prontos','publicados','roteiro','criar','biblioteca','guia'].includes(v)) showView(v); });
+$('#sts').innerHTML = ESTILOS.map(e => `<div class="st"><b>${e.n}</b><p>${e.d}</p><div class="seq">${e.ls.map(k => `<span>${L[k].n}</span>`).join('')}</div></div>`).join('');
 $('#pal').innerHTML = [['#3B2418','Castanho','fundo, texto escuro'],['#5E1420','Vermelho escuro','fundo de citação'],['#FFFFFF','Branco','o fundo liso mais usado'],['#F2D6D3','Rosa claro','fundo e texto sobre castanho'],
   ['#F7E59B','Amarelo manteiga','títulos sobre foto'],['#FFF399','Amarelo legenda','legenda de cinema'],['#E77FA8','Rosa forte','1–2 palavras de destaque'],['#3A2414','Castanho texto','texto em fundo claro']]
   .map(([c, n, u]) => `<div><i style="background:${c}"></i><p><b>${n}</b><br>${c}<br>${u}</p></div>`).join('');
