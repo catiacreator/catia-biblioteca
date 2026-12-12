@@ -118,6 +118,8 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .pr-list{display:flex;flex-direction:column;gap:18px}
 .pr{background:var(--card);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .pr h2{font-size:18px;margin:0}
+.pr-sec{font-size:22px;margin:12px 0 0;font-weight:700}
+.pr-sec+p{margin:2px 0 4px}
 .pr .from{font-size:13px;color:var(--mute);font-weight:300;margin:2px 0 0}
 .pr .strip .th{width:120px}
 .pr .rever{background:#F7E59B55;border-radius:12px;padding:10px 14px 10px 30px;margin:0;font-size:13.5px}
@@ -197,7 +199,7 @@ dialog::backdrop{background:#1a0e09aa}
   <div class="pr-top">
     <div class="panel">
       <h2>Carrosséis prontos</h2>
-      <p class="hint">10 carrosséis da Tay modelados para ti: o mesmo conteúdo e a mesma estrutura, escritos com outras palavras, na tua voz. Cada um tem as fotos escolhidas para o tema, a legenda e o que tens de confirmar antes de publicar.</p>
+      <p class="hint">Carrosséis modelados para ti, da Tay e da análise da Luiza: o mesmo formato e a mesma estrutura, escritos com outras palavras, na tua voz. Cada um tem as fotos escolhidas para o tema, a legenda e o que tens de confirmar antes de publicar.</p>
       <p class="hint">"Descarregar" dá-te um ZIP com os PNG 1080×1350 e a legenda. "Enviar para o Telegram" manda os slides um a um para o teu Telegram, e a legenda no fim.</p>
     </div>
     <details class="panel tg" id="tgBox">
@@ -336,11 +338,12 @@ dialog::backdrop{background:#1a0e09aa}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="prontos.js"></script>
+<script src="prontos-luiza.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>').replace(/-&gt;/g, '→').replace(/\n/g, '<br>');
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>').replace(/~~(.+?)~~/g, '<s>$1</s>').replace(/-&gt;/g, '→').replace(/\n/g, '<br>');
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 /* ---------- dados fixos ---------- */
@@ -534,7 +537,7 @@ function slideHTML(s) {
     case 'prova':
       bg = BG[s.fundo];
       h = hlCss(t.hl) + blk(B(s.a, DARK[s.fundo] ? '#FFFFFF' : t.tx, 14), 'left:44px;right:44px;top:40px')
-        + (u ? `<div class="card" style="top:${s.a ? 96 : 60}px;background-image:url('${esc(u)}');background-position:50% ${+s.fy}%"></div>` : `<div class="card" style="top:96px;border:1px dashed ${t.sub}"></div>`)
+        + (u ? `<div class="card" style="top:${s.a ? 96 : 60}px;background-image:url('${esc(u)}');background-position:50% ${+s.fy}%"></div>` : `<div class="card" style="top:96px;border:2px dashed ${t.sub};box-shadow:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:${t.sub};font-size:11px;font-weight:600;line-height:1.35">${s.p ? 'PRINT: ' + esc(s.p) : ''}</div>`)
         + blk(R(s.b, t.sub, 13), 'left:44px;right:44px;bottom:38px');
       break;
     case 'revista':
@@ -858,12 +861,15 @@ async function sendTelegram(car, st) {
 }
 function renderProntos() {
   const L0 = window.PRONTOS || [];
+  let grp = '';
   $('#prList').innerHTML = L0.map((p, k) => {
     const car = buildPronto(p);
-    return `<article class="pr" data-k="${k}">
-      <div><h2>${esc(p.nome)}</h2><p class="from">Modelado de: ${esc(p.tay)} · ${car.slides.length} slides</p></div>
+    const prints = car.slides.map((s, i) => !s.foto && s.p ? `Falta o print do slide ${i + 1}: ${s.p}` : '').filter(Boolean), rev = [...p.rever, ...prints];
+    const head = p.grupo && p.grupo !== grp ? `<h2 class="pr-sec">${esc(grp = p.grupo)}</h2>${p.grupoInfo ? `<p class="hint">${esc(p.grupoInfo)}</p>` : ''}` : '';
+    return head + `<article class="pr" data-k="${k}">
+      <div><h2>${esc(p.nome)}</h2><p class="from">${p.origem ? esc(p.origem) : 'Modelado de: ' + esc(p.tay)} · ${car.slides.length} slides</p></div>
       <div class="strip">${car.slides.map((s, i) => `<div class="th"><div class="frame"></div><span>${i + 1} · ${esc(L[s.l].n)}</span></div>`).join('')}</div>
-      ${p.rever.length ? `<ul class="rever">${p.rever.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${rev.length ? `<ul class="rever">${rev.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <div><label>Legenda</label><p class="leg">${esc(p.legenda)}</p></div>
       <div class="row">
         <button class="btn pri" data-a="zip">Descarregar</button>

@@ -160,3 +160,4 @@ window.PRONTOS = [
   ]
 }
 ];
+window.PRONTOS.forEach(p => { p.grupo = p.grupo || 'Modelados da Tay'; });
