@@ -222,6 +222,7 @@ dialog::backdrop{background:#1a0e09aa}
     <button role="tab" id="tab-roteiro" aria-selected="false" data-v="roteiro">Do roteiro</button>
     <button role="tab" id="tab-criar" aria-selected="true" data-v="criar">Criar carrossel</button>
     <button role="tab" id="tab-prontos" aria-selected="false" data-v="prontos">Prontos</button>
+    <button role="tab" id="tab-publicados" aria-selected="false" data-v="publicados">Publicados</button>
   </nav>
 </header>
 
@@ -229,9 +230,11 @@ dialog::backdrop{background:#1a0e09aa}
 <section class="view" id="v-prontos" hidden>
   <div class="pr-top">
     <div class="panel">
-      <h2>Carrosséis prontos</h2>
-      <p class="hint">Carrosséis modelados para ti, na tua voz. Os da Tay contam o conteúdo dela em forma de história, com a fórmula da Luiza e sem nenhuma frase igual. Os da Luiza seguem os formatos dos reels mais vistos dela. Cada um tem as fotos escolhidas para o tema, a legenda e o que tens de confirmar antes de publicar.</p>
-      <p class="hint">"Descarregar" dá-te um ZIP com os PNG 1080×1350 e a legenda. "Enviar para o Telegram" manda os slides um a um para o teu Telegram, e a legenda no fim.</p>
+      <h2 id="prTitle">Carrosséis prontos</h2>
+      <p class="hint pubOnly" hidden>Os carrosséis que já publicaste. Se marcaste algum por engano, carrega em «Voltar aos Prontos».</p>
+      <p class="hint prOnly">Carrosséis modelados para ti, na tua voz. Os da Tay contam o conteúdo dela em forma de história, com a fórmula da Luiza e sem nenhuma frase igual. Os da Luiza seguem os formatos dos reels mais vistos dela. Cada um tem as fotos escolhidas para o tema, a legenda e o que tens de confirmar antes de publicar.</p>
+      <p class="hint prOnly">Quando publicares um, carrega em «Marcar como publicado» e ele passa para o separador Publicados.</p>
+      <p class="hint prOnly">"Descarregar" dá-te um ZIP com os PNG 1080×1350 e a legenda. "Enviar para o Telegram" manda os slides um a um para o teu Telegram, e a legenda no fim.</p>
     </div>
     <details class="panel tg" id="tgBox">
       <summary><b>Ligar o meu Telegram</b> <span class="st" id="tgState"></span></summary>
@@ -894,6 +897,15 @@ async function saveZip(car) {
 const prCache = {};
 const myId = p => Object.keys(cars).find(id => cars[id].origem === p.id);
 let prL = [];
+let prMode = 'prontos', pubSynced = false;
+let pub = (() => { try { return JSON.parse(localStorage.getItem('estudio.pub') || '{}') || {}; } catch (e) { return {}; } })();
+async function setPub(p, on) {
+  if (on) pub[p.id] = Date.now(); else delete pub[p.id];
+  try { localStorage.setItem('estudio.pub', JSON.stringify(pub)); } catch (e) {}
+  renderProntos();
+  toast(on ? `«${p.nome}» passou para Publicados.` : `«${p.nome}» voltou aos Prontos.`);
+  try { if (db) { const d = db.doc('publicados/' + p.id); on ? await d.set({at: pub[p.id]}) : await d.delete(); } } catch (e) {}
+}
 function allPr() {
   const meus = Object.keys(cars).filter(id => (cars[id].origem || '').startsWith('meu-')).sort((a, b) => (cars[b].at || 0) - (cars[a].at || 0))
     .map(id => ({id: cars[id].origem, meu: true, nome: cars[id].nome || 'Sem nome', origem: 'Criado por ti', legenda: cars[id].legenda || '', rever: [], slides: [], grupo: 'Os meus carrosséis', grupoInfo: 'Os que guardaste em "Criar carrossel" como carrossel novo.'}));
@@ -984,7 +996,9 @@ async function sendTelegram(car, st) {
 function renderProntos() {
   const L0 = allPr();
   let grp = '';
-  $('#prList').innerHTML = L0.map((p, k) => {
+  const pubMode = prMode === 'publicados';
+  const html = L0.map((p, k) => {
+    if (!!pub[p.id] !== pubMode) return '';
     const car = prCar(p), mine = myId(p);
     const prints = car.slides.map((s, i) => !s.foto && s.p ? `Falta o print do slide ${i + 1}: ${s.p}` : '').filter(Boolean), rev = [...p.rever, ...prints];
     const head = p.grupo && p.grupo !== grp ? `<h2 class="pr-sec">${esc(grp = p.grupo)}</h2>${p.grupoInfo ? `<p class="hint">${esc(p.grupoInfo)}</p>` : ''}` : '';
@@ -995,6 +1009,7 @@ function renderProntos() {
       <div><label>Legenda</label><p class="leg">${esc(car.legenda || '')}</p></div>
       <div class="row">
         <button class="btn pri" data-a="ph">Guardar no telemóvel</button>
+        ${pubMode ? `<b class="mine">Publicado a ${new Date(pub[p.id]).toLocaleDateString('pt-PT', {day: 'numeric', month: 'short'})}</b><button class="btn" data-a="unpub">Voltar aos Prontos</button>` : '<button class="btn dark" data-a="pub">Marcar como publicado</button>'}
         <button class="btn" data-a="zip">Descarregar ZIP</button>
         <button class="btn dark" data-a="tg">Enviar para o Telegram</button>
         <button class="btn" data-a="leg">Copiar legenda</button>
@@ -1004,6 +1019,9 @@ function renderProntos() {
         <span class="st" aria-live="polite"></span>
       </div></article>`;
   }).join('');
+  $('#prTitle').textContent = pubMode ? 'Carrosséis publicados' : 'Carrosséis prontos';
+  document.querySelectorAll('.prOnly').forEach(x => x.hidden = pubMode); document.querySelectorAll('.pubOnly').forEach(x => x.hidden = !pubMode); $('#tgBox').hidden = pubMode;
+  $('#prList').innerHTML = html || `<p class="hint" style="padding:20px 4px">${pubMode ? 'Ainda não marcaste nenhum carrossel como publicado. Nos Prontos, carrega em «Marcar como publicado».' : 'Já publicaste todos. 🎉 Estão no separador Publicados.'}</p>`;
   document.querySelectorAll('#prList .pr').forEach(a => {
     const car = prCar(L0[+a.dataset.k]);
     a.querySelectorAll('.frame').forEach((fr, i) => { ro.observe(fr); mount(fr, car.slides[i]); });
@@ -1103,6 +1121,7 @@ $('#prList').addEventListener('click', async e => {
   if (b.dataset.a === 'ed') return openPronto(p, car, 0);
   if (b.dataset.a === 'pv') return pvOpen(p, 0);
   if (b.dataset.a === 'ph') return phOpen(p, car);
+  if (b.dataset.a === 'pub' || b.dataset.a === 'unpub') return setPub(p, b.dataset.a === 'pub');
   b.disabled = true;
   try { if (b.dataset.a === 'zip') await saveZip(car); else await sendTelegram(car, st); } finally { b.disabled = false; }
 });
@@ -1324,15 +1343,16 @@ try { const r = localStorage.getItem('estudio.roteiro'); if (r) $('#rotTxt').val
 /* ---------- vistas, guia, avisos ---------- */
 function showView(v) {
   for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-selected', b.dataset.v === v);
-  for (const s of document.querySelectorAll('.view')) s.hidden = s.id !== 'v-' + v;
+  if (v === 'prontos' || v === 'publicados') prMode = v;
+  for (const s of document.querySelectorAll('.view')) s.hidden = s.id !== 'v-' + (v === 'publicados' ? 'prontos' : v);
   if (v === 'biblioteca') renderLib();
   if (v === 'criar') renderStage();
   if (v === 'roteiro') planRot();
-  if (v === 'prontos') renderProntos();
+  if (v === 'prontos' || v === 'publicados') renderProntos();
   if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v);
 }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) showView(b.dataset.v); });
-window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (['prontos','roteiro','criar','biblioteca','guia'].includes(v)) showView(v); });
+window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (['prontos','publicados','roteiro','criar','biblioteca','guia'].includes(v)) showView(v); });
 $('#pal').innerHTML = [['#3B2418','Castanho','fundo, texto escuro'],['#5E1420','Vermelho escuro','fundo de citação'],['#FFFFFF','Branco','o fundo liso mais usado'],['#F2D6D3','Rosa claro','fundo e texto sobre castanho'],
   ['#F7E59B','Amarelo manteiga','títulos sobre foto'],['#FFF399','Amarelo legenda','legenda de cinema'],['#E77FA8','Rosa forte','1–2 palavras de destaque'],['#3A2414','Castanho texto','texto em fundo claro']]
   .map(([c, n, u]) => `<div><i style="background:${c}"></i><p><b>${n}</b><br>${c}<br>${u}</p></div>`).join('');
@@ -1344,7 +1364,7 @@ $('#filtroBtn').setAttribute('aria-pressed', filtroOn); $('#filtroBtn').textCont
 loadLocal();
 renderAll();
 ro.observe($('#bigFrame'));
-const v0 = location.hash.slice(1); if (['prontos','roteiro','biblioteca','guia'].includes(v0)) showView(v0);
+const v0 = location.hash.slice(1); if (['prontos','publicados','roteiro','biblioteca','guia'].includes(v0)) showView(v0);
 $('#saveInfo').textContent = 'Exemplo aberto · guarda-se quando editares';
 window.addEventListener('beforeunload', flushSave);
 
@@ -1363,6 +1383,12 @@ window.addEventListener('beforeunload', flushSave);
     renderCarSel();
     if (dbReady && unsaved) flushSave();
   }, () => { clearTimeout(tm); });
+  db.collection('publicados').onSnapshot(snap => {
+    const next = {}; snap.docs.forEach(x => { const v = x.data() || {}; next[x.id] = +v.at || Date.now(); });
+    if (!snap.metadata.fromCache) {
+      if (!pubSynced) { pubSynced = true; for (const [id, at] of Object.entries(pub)) if (!next[id]) { next[id] = at; db.doc('publicados/' + id).set({at}).catch(() => {}); } }
+      pub = next; try { localStorage.setItem('estudio.pub', JSON.stringify(pub)); } catch (e) {} if (!$('#v-prontos').hidden) renderProntos(); }
+  }, () => {});
   db.collection('biblioteca').onSnapshot(snap => {
     const ups = [], ov = {};
     snap.docs.forEach(x => { const v = x.data() || {}; const o = {tipo: TIPOS.includes(v.tipo) ? v.tipo : 'Ambiente', luz: LUZES.includes(v.luz) ? v.luz : 'Dourado', oculta: !!v.oculta};
