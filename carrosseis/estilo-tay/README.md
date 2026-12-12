@@ -14,6 +14,6 @@ Letra: castanho, amarelo manteiga `#F5E3A1`, rosa claro, branco, preto.
 ## Regenerar / exportar
 
 ```bash
-python3 gerar.py /caminho/para/foto.jpg   # cria os 3 HTML
+python3 gerar.py fato.png tweed.png selfie.png   # cria os 3 HTML
 node exportar.js export                    # PNG 1080×1350 em editorial/, so-texto/, colagem/
 ```

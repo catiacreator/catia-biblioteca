@@ -5,7 +5,7 @@ Paleta
   Fundos: castanho, vermelho escuro, rosa claro
   Letra:  castanho, amarelo manteiga, rosa claro, branco, preto
 
-Uso:  python3 gerar.py <foto.jpg|png>
+Uso:  python3 gerar.py <foto1> <foto2> <foto3>   (1 = fato, 2 = tweed, 3 = selfie)
 Saída: editorial.html, so-texto.html, colagem.html (nesta pasta)
 """
 import base64
@@ -154,7 +154,7 @@ body{{background:#EDE6E1;min-height:100vh;display:flex;justify-content:center;al
 {css_extra}
 </style></head><body>
 <div class="ig-frame">
-  <div class="ig-header"><div class="ig-av"><img class="foto" alt=""></div>
+  <div class="ig-header"><div class="ig-av"><img class="foto" data-k="2" alt=""></div>
     <div class="ig-h"><b>{HANDLE}</b><span>{NOME}</span></div></div>
   <div class="carousel-viewport"><div class="carousel-track">{slides_html}</div></div>
   <div class="ig-dots">{dots}</div>
@@ -168,8 +168,8 @@ body{{background:#EDE6E1;min-height:100vh;display:flex;justify-content:center;al
   <div class="ig-caption"><b>{HANDLE}</b> O algoritmo de 2027 já não quer saber quantos likes tens. Quer saber outra coisa: se és real.<small>HÁ 2 HORAS · {legenda.upper()}</small></div>
 </div>
 <script>
-const FOTO = "{foto_uri}";
-document.querySelectorAll('img.foto').forEach(i => i.src = FOTO);
+const FOTOS = {foto_uri};
+document.querySelectorAll('img.foto').forEach(i => i.src = FOTOS[+i.dataset.k || 0]);
 const track = document.querySelector('.carousel-track'), vp = document.querySelector('.carousel-viewport');
 const dots = [...document.querySelectorAll('.dot')]; let idx = 0, x0 = null, dx = 0;
 function go(n){{ idx = Math.max(0, Math.min({TOTAL - 1}, n)); track.style.transition='transform .35s ease';
@@ -182,8 +182,8 @@ document.addEventListener('keydown', e => {{ if(e.key==='ArrowRight') go(idx+1);
 </body></html>"""
 
 
-def foto(pos="50% 30%", extra=""):
-    return f'<img class="foto" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos};{extra}">'
+def foto(pos="50% 30%", extra="", k=0):
+    return f'<img class="foto" data-k="{k}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos};{extra}">'
 
 
 # =====================================================================
@@ -229,7 +229,7 @@ def ed_slide(i, s):
                   f'</div>')
         return body, f
     if t == "cta":
-        body = (foto("50% 22%")
+        body = (foto("50% 30%", k=2)
                 + f'<div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(74,44,32,0) 25%,rgba(74,44,32,.75) 58%,{CASTANHO} 85%)"></div>'
                 + f'<div class="in" style="justify-content:flex-end;align-items:flex-start">'
                   f'<div class="tag" style="color:{ROSA}">Antes de saíres</div>'
@@ -289,7 +289,7 @@ def ed_slide(i, s):
     extra = ""
     if i == 6:
         extra = (f'<div style="position:absolute;left:36px;right:36px;top:58px;height:150px;overflow:hidden;z-index:2;border-radius:2px">'
-                 f'{foto("50% 30%")}</div>')
+                 f'{foto("50% 22%", k=1)}</div>')
         c = c.replace('justify-content:flex-end', 'justify-content:flex-end')
     return f'<div style="position:absolute;inset:0;background:{f["bg"]}"></div>{mast}{big}{extra}{c}', f
 
@@ -385,9 +385,9 @@ CO_CSS = f"""
 """
 
 
-def pol(left, top, w, h, rot, pos, cap="", tape_rot=-4):
+def pol(left, top, w, h, rot, pos, cap="", tape_rot=-4, k=0):
     return (f'<div class="pol" style="left:{left}px;top:{top}px;width:{w}px;height:{h}px;transform:rotate({rot}deg)">'
-            f'<div class="ph">{foto(pos)}</div><div class="cap">{cap}</div>'
+            f'<div class="ph">{foto(pos, k=k)}</div><div class="cap">{cap}</div>'
             f'<div class="tape" style="top:-10px;left:{w / 2 - 37}px;transform:rotate({tape_rot}deg)"></div></div>')
 
 
@@ -401,7 +401,7 @@ def co_slide(i, s):
                f'<div class="hand" style="color:{VERMELHO};font-size:24px;transform:rotate(-4deg);margin-bottom:4px">psst… lê isto</div>'
                f'<div class="dis" style="color:{CASTANHO};font-size:44px">O algoritmo de <span class="scrib" style="color:{VERMELHO}">2027</span> acabou de ser exposto.</div></div>')
     elif t == "cta":
-        c = (pol(36, 46, 170, 215, -5, "50% 22%", "a Cátia :)")
+        c = (pol(36, 46, 170, 215, -5, "50% 12%", "a Cátia :)", k=1)
              + f'<div class="in" style="justify-content:flex-end">'
                f'<div class="hand" style="color:{MANTEIGA};font-size:46px;line-height:1">🔖 Guarda para mais tarde</div>'
                f'<div class="hand" style="color:{ROSA};font-size:24px;margin:2px 0">— e —</div>'
@@ -419,7 +419,7 @@ def co_slide(i, s):
              f'<div class="dis" style="color:{BRANCO};font-size:30px;margin-bottom:10px">O Instagram já classifica o teu conteúdo por:</div>{rows}'
              f'<div class="hand" style="color:{MANTEIGA};font-size:26px;margin-top:10px;transform:rotate(-2deg)">← este é o jogo de 2027</div></div>')
     elif t == "citacao":
-        c = (pol(230, 30, 150, 190, 6, "50% 18%", "real ✓", 5)
+        c = (pol(230, 30, 150, 190, 6, "50% 30%", "real ✓", 5, k=2)
              + f'<div class="in" style="justify-content:flex-end">'
                f'<div class="note" style="transform:rotate(-2deg);margin-bottom:16px;max-width:280px">'
                f'<div class="hand" style="font-size:26px;line-height:1.05">“A autenticidade tornou-se infinitamente reproduzível.”</div>'
@@ -446,7 +446,7 @@ def co_slide(i, s):
         rows = "".join(f'<div class="hand" style="color:{cor_x};font-size:23px;line-height:1.1;padding:2px 0"><span style="color:{f["destaque"]}">→</span> {x}</div>' for x in s["itens"])
         foto_html = ""
         if i == 1:
-            foto_html = pol(250, 26, 135, 170, 7, "50% 20%", "", 4)
+            foto_html = pol(250, 26, 135, 170, 7, "50% 18%", "", 4, k=1)
         intro = f'<div class="typ" style="color:{cor_x};margin:10px 0 6px">{s["intro"]}</div>' if s.get("intro") else ""
         fs = 19 if i == 7 else 23
         rows = rows.replace("font-size:23px", f"font-size:{fs}px")
@@ -464,7 +464,8 @@ ESTILOS = [
 
 
 def main():
-    foto_uri = foto_data_uri(Path(sys.argv[1]))
+    import json
+    foto_uri = json.dumps([foto_data_uri(Path(a)) for a in sys.argv[1:4]])
     for slug, nome, fn, css, fontes, cls in ESTILOS:
         partes = []
         for i, s in enumerate(SLIDES):
