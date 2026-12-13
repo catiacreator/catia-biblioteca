@@ -167,6 +167,7 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .clx.stt{text-align:left;line-height:1.08;letter-spacing:-.3px}
 .slide .clx.stt .hl{color:var(--ac) !important;font-style:italic}
 .slide .nt1{font-family:Poppins,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:-.3px}
+.slide .nt1 .hl{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;text-transform:none;font-size:1.4em;line-height:.85;letter-spacing:0}
 .slide .nt2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;line-height:.95}
 .slide .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffffff88;font-size:13px}
 /* roteiro */
@@ -526,12 +527,15 @@ const L = {
  pontostexto:{n:'Texto em pontos', fundo:1, a:'Título (**palavra** destacada)', b:'Texto (opcional, **negrito**)', c:'Emoji (opcional)', h:'O mesmo fundo com pontinhos para os slides de dentro: título serifado e texto pequeno.'},
  estrela:{n:'Grelha de linhas', foto:1, fundo:1, a:'Título (**palavra** destacada)', b:'Texto (opcional)', c:'Print (nome da imagem na biblioteca, opcional) ou ícone na capa: instagram, whatsapp', h:'Fundo castanho, bordô ou rosa claro com grelha de linhas e estrelas nas tuas cores. Se puseres foto, o título vai numa faixa de cor.'},
  cleice: {n:'Foto única (Cleice)', foto:1, a:'Texto na caixa branca', b:'Print (nome da imagem na biblioteca, opcional)', c:'Ícone 3D: instagram, whatsapp ou um emoji (opcional, só na capa)', h:'Uma só foto tua para o carrossel todo, como a Cleice: texto preto em caixa branca e, na capa, o logo do Instagram ou do WhatsApp em 3D.'},
+ passo:  {n:'Passo com telemóvel', foto:1, a:'Título (a **parte** destacada fica em itálico)', b:'Texto', c:'Caminho na app (opcional, ex.: Definições › Conta)', h:'Fundo bordô com pontinhos, número 01 / 07, título em maiúsculas com itálico, e o print dentro de um telemóvel à direita. Sem print, o texto fica centrado.'},
+ fecho:  {n:'Fecho com foto', foto:1, a:'Frase (a **parte** destacada fica em itálico)', b:'Botões (separados por |, ex.: GUARDA|PARTILHA)', c:'Linha pequena', h:'Foto tua com a frase em baixo e botões amarelos.'},
  cta:    {n:'Palavra-chave', fundo:1, a:'Frase antes', b:'PALAVRA', c:'O que a pessoa recebe', h:'Último slide: "Comenta PALAVRA". Dá muitos mais comentários do que "link na bio".'}
 };
 const ESTILOS = [
  {n:'Capa com foto (Tay)', g:'Modelados da Tay', d:'Foto tua quente a toda a página e título a amarelo manteiga em baixo, como em «O Claude faz os meus carrosséis no Canva». É sempre a capa dos carrosséis da Tay; lá dentro podes usar qualquer slide.', ls:['capa','dialogo','frase','liso','citacao','prova','caixa','cinema','revista','centro','notas','lista','marca','filme','cta']},
  {n:'Capa «guarda este post»', ex:'l-01-definicoes', d:'Como em «Não publiques mais nada sem mexer nestas 7 definições»: foto tua, nota à mão com pionés, título em maiúsculas e uma palavra grande em itálico. Lá dentro, os slides do estilo Tay.', ls:['nota','dialogo','liso','prova','caixa','cta']},
- {n:'Grelha de linhas', ex:'cl01-ficar-invisivel-no-whats', d:'Sem fotos: fundos sólidos castanho, bordô e rosa claro com grelha de linhas, títulos em Advercase, texto em Poppins e estrelas nas tuas cores.', ls:['estrela','cta']},
+ {n:'Passo a passo com telemóvel', ex:'cl01-ficar-invisivel-no-whats', d:'Como em «Não publiques mais nada sem mexer nestas 7 definições»: capa «guarda este post» com a tua foto, passos numerados em bordô com pontinhos e o print num telemóvel, e fecho com foto e botões.', ls:['nota','passo','fecho']},
+{n:'Grelha de linhas', ex:'cl01-ficar-invisivel-no-whats', d:'Sem fotos: fundos sólidos castanho, bordô e rosa claro com grelha de linhas, títulos em Advercase, texto em Poppins e estrelas nas tuas cores.', ls:['estrela','cta']},
 {n:'Foto única (Cleice)', ex:'cl03-bloquear-alguem-no-whats', d:'Como nos carrosséis da Cleice: uma só foto tua para o carrossel todo, texto preto em caixa branca e, na capa, o logo do Instagram ou do WhatsApp em 3D.', ls:['cleice','prova','cta']},
  {n:'Pontos claros', ex:'z1-larguei', d:'Como em «O Instagram de antigamente é o que agora te destaca»: fundo branco com pontinhos, um emoji e título serifado preto com uma palavra a vermelho.', ls:['pontos','pontostexto','cta']},
  {n:'Pontos bordô', ex:'i1-nao-precisas', d:'Como em «Repete-te: é assim que te reconhecem no Instagram»: fundo bordô com pontinhos, um emoji e título serifado creme com uma palavra a amarelo.', ls:['pontos','pontostexto','cta']},
@@ -824,12 +828,42 @@ function slideHTML(s) {
         + zineFrame(1, 1, dk);
       break; }
     case 'nota': {
-      h = hlCss('#F7E59B') + bgp() + ov(`linear-gradient(180deg,rgba(20,12,8,0) 30%,rgba(20,12,8,${0.35+e}) 100%)`)
+      h = hlCss('#F7E59B') + bgp() + ov(`linear-gradient(180deg,rgba(91,24,34,0) 35%,rgba(91,24,34,${0.45+e}) 100%)`)
         + blk(`<div style="text-align:left;margin:0 0 4px 22px;display:flex;align-items:flex-end;gap:2px"><span style="font-size:13px">📌</span><span class="hw" style="color:#FFFFFF;font-size:11px;display:inline-block;transform:rotate(-7deg);margin-bottom:6px">guarda este post</span></div>`
           + `<svg width="34" height="22" viewBox="0 0 34 22" style="display:block;margin:-4px 0 2px 40px" fill="none"><path d="M3 2 C 6 12, 14 17, 27 17" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><path d="M22 12 L 28 17 L 22 21" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
           + (s.a ? `<p class="nt1" data-f="a" style="color:#FFF1DA;font-size:${23 * fit(s.a, 50)}px">${fmt(s.a)}</p>` : '')
           + (s.b ? `<p class="nt2" data-f="b" style="color:#FFF1DA;font-size:${44 * fit(s.b, 14)}px;margin-top:2px">${esc(s.b)}</p>` : '')
           + (s.c ? `<p data-f="c" style="color:#FFFFFF;font-size:9.5px;margin-top:6px;opacity:.9">${esc(s.c)}</p>` : ''), 'left:26px;right:26px;bottom:34px;text-align:center');
+      break; }
+    case 'passo': {
+      bg = `radial-gradient(rgba(255,235,200,.13) 1px, transparent 1.5px) 0 0/12px 12px, #5B1822`;
+      const cr = '#FBEBD8', am = '#F5E3A1';
+      const tag = `<p style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:9px;color:${cr};opacity:.8;z-index:3">@catiacreator</p>`;
+      const pill = (x, z) => `<span style="display:inline-block;background:${am};color:#5B1822;font-family:Poppins,sans-serif;font-weight:700;font-size:${z}px;line-height:1.25;padding:4px 8px;border-radius:5px">${esc(x)}</span>`;
+      const num = s.num ? `<div style="margin-bottom:9px">${pill(s.num, 11)}</div>` : '';
+      const tt = z => s.a ? `<p class="pt" data-f="a" style="color:${cr};font-size:${z}px;line-height:1.02">${fmt(s.a)}</p>` : '';
+      const tx = z => s.b ? `<p class="ptx" data-f="b" style="color:${cr};font-size:${z}px;margin-top:9px;opacity:.95">${fmt(s.b)}</p>` : '';
+      const pa = s.c ? `<div data-f="c" style="margin-top:12px">${pill(s.c, 8.5)}</div>` : '';
+      hlCss(cr);
+      if (u || s.tel) {
+        const lw = Math.max(1, ...String(s.a || '').replace(/\*\*/g, '').split(/\s+/).map(w => w.length));
+        h = blk(num + tt(Math.min(24 * fit(s.a, 38), 172 / (lw * 0.72))) + tx(12 * fit(s.b, 110)) + pa, 'left:22px;width:178px;top:50%;transform:translateY(-50%);text-align:left')
+          + `<div style="position:absolute;left:214px;right:20px;top:66px;height:338px;border-radius:26px;background:#0E0B0B;border:2.5px solid #C9B37A;box-shadow:0 10px 26px rgba(0,0,0,.35);overflow:hidden;padding:20px 8px 0">`
+          + `<div style="width:46px;height:9px;border-radius:6px;background:#222;margin:0 auto 9px"></div>`
+          + (u ? `<img src="${esc(u)}" alt="" style="display:block;width:100%;height:auto;border-radius:8px">` : `<div style="height:120px;border-radius:8px;background:#1F1A1A;display:flex;align-items:center;justify-content:center;color:#6E6363;font-size:9px;text-align:center;padding:0 10px">o teu print aqui</div>`)
+          + [70, 46, 58, 38, 64, 50].map(w => `<div style="height:5px;border-radius:3px;background:#2A2525;width:${w}%;margin:11px 6px 0"></div>`).join('') + `</div>` + tag;
+      } else {
+        h = blk(`<div style="text-align:center">${num}</div>` + tt(31 * fit(s.a, 50)) + tx(15 * fit(s.b, 170)) + (s.c ? `<div data-f="c" style="margin-top:12px;text-align:center">${pill(s.c, 9)}</div>` : ''), 'left:36px;right:36px;top:50%;transform:translateY(-50%);text-align:center') + tag;
+      }
+      break; }
+    case 'fecho': {
+      const am = '#F5E3A1';
+      hlCss('#FBEBD8');
+      const bt = (s.b || '').split('|').map(x => x.trim()).filter(Boolean).map((x, i) => `<span style="display:inline-block;font-family:Poppins,sans-serif;font-weight:800;font-size:13px;padding:5px 12px;border-radius:5px;${i ? `border:1.5px solid ${am};color:${am}` : `background:${am};color:#5B1822;border:1.5px solid ${am}`}">${esc(x)}</span>`).join('<span style="display:inline-block;width:8px"></span>');
+      h = bgp() + ov(`linear-gradient(180deg,rgba(91,24,34,0) 42%,rgba(91,24,34,${0.55 + e * .6}) 100%)`)
+        + blk((s.a ? `<p class="pt" data-f="a" style="color:#FBEBD8;font-size:${20 * fit(s.a, 50)}px">${fmt(s.a)}</p>` : '')
+          + (bt ? `<div data-f="b" style="margin-top:12px">${bt}</div>` : '')
+          + (s.c ? `<p class="ptx" data-f="c" style="color:#FBEBD8;font-size:9.5px;margin-top:10px">${fmt(s.c)}</p>` : ''), 'left:26px;right:26px;bottom:30px;text-align:center');
       break; }
     case 'estrela': {
       const PAL = {castanho:['#4A2C20','#F5E3A1','#F2D6D3','#F5E3A1'], bordo:['#5E1420','#F2D6D3','#F2D6D3','#F5E3A1'], vermelho:['#5E1420','#F2D6D3','#F2D6D3','#F5E3A1'], rosa:['#F2D6D3','#4A2C20','#5E1420','#5E1420']};
