@@ -154,8 +154,8 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .zg .zl{display:block;white-space:pre}
 .slide .zg .wv{padding-bottom:5px;background-repeat:repeat-x;background-position:0 100%;background-size:16px 6px}
 .slide .zc{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:500;line-height:1.38;letter-spacing:-.1px}
-.slide .pt{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:.92;letter-spacing:-.4px;-webkit-text-stroke:1px currentColor}
-.slide .pt .hl{font-weight:400}
+.slide .pt{font-family:Poppins,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.04;letter-spacing:-.3px}
+.slide .pt .hl{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;text-transform:none;font-size:1.45em;line-height:.85;letter-spacing:0}
 .slide .ptx{font-family:Poppins,sans-serif;font-weight:400;line-height:1.45}
 .slide .ptx .hl{font-weight:600}
 .slide .hw{font-family:'Homemade Apple',cursive;font-weight:400}
@@ -813,11 +813,11 @@ function slideHTML(s) {
       const tag = `<p style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:8.5px;color:${tc};opacity:.75;font-family:'Instrument Serif',Georgia,serif;letter-spacing:.2px">@catiacreator</p>`;
       if (s.l === 'pontos') {
         h = hlCss(ac) + blk((s.c ? `<div data-f="c" style="font-size:50px;line-height:1;margin-bottom:18px">${esc(s.c)}</div>` : '')
-          + (s.a ? `<p class="pt" data-f="a" style="color:${tc};font-size:${56 * fit(s.a, 40)}px">${fmt(s.a)}</p>` : ''), 'left:34px;right:34px;top:50%;transform:translateY(-50%);text-align:center') + tag;
+          + (s.a ? `<p class="pt" data-f="a" style="color:${tc};font-size:${31 * fit(s.a, 40)}px">${fmt(s.a)}</p>` : ''), 'left:34px;right:34px;top:50%;transform:translateY(-50%);text-align:center') + tag;
       } else {
         const L2 = (s.a || '').length + (s.b || '').length;
         h = hlCss(ac) + blk((s.c ? `<div data-f="c" style="font-size:30px;line-height:1;margin-bottom:14px">${esc(s.c)}</div>` : '')
-          + (s.a ? `<p class="pt" data-f="a" style="color:${tc};font-size:${(s.b ? 35 : 42) * fit(s.a, s.b ? 60 : 70)}px">${fmt(s.a)}</p>` : '')
+          + (s.a ? `<p class="pt" data-f="a" style="color:${tc};font-size:${(s.b ? 22 : 27) * fit(s.a, s.b ? 60 : 70)}px">${fmt(s.a)}</p>` : '')
           + (s.b ? `<p class="ptx" data-f="b" style="color:${tc};font-size:${14.5 * fit(s.b, 160)}px;margin-top:18px;opacity:.92">${fmt(s.b)}</p>` : ''), `left:42px;right:${L2 > 150 ? 42 : 70}px;top:50%;transform:translateY(-50%)`) + tag;
       }
       break; }
