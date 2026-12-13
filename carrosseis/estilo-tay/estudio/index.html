@@ -524,14 +524,14 @@ const L = {
  nota:   {n:'Capa «guarda este post»', foto:1, a:'Título em maiúsculas', b:'Palavra grande em itálico (opcional)', c:'Linha pequena (opcional)', h:'Foto tua, nota à mão «guarda este post» com pionés, título em maiúsculas e uma palavra grande em itálico.'},
  pontos: {n:'Capa de pontos', fundo:1, a:'Título (a **palavra** fica a vermelho no branco, a amarelo no bordô)', c:'Emoji', h:'Fundo com pontinhos, um emoji em cima e título serifado grande. Usa fundo Branco ou Bordô.'},
  pontostexto:{n:'Texto em pontos', fundo:1, a:'Título (**palavra** destacada)', b:'Texto (opcional, **negrito**)', c:'Emoji (opcional)', h:'O mesmo fundo com pontinhos para os slides de dentro: título serifado e texto pequeno.'},
- estrela:{n:'Foto ou cor + estrelas', foto:1, fundo:1, a:'Título (**palavra** destacada)', b:'Texto (opcional)', c:'Print (nome da imagem na biblioteca, opcional) ou ícone na capa: instagram, whatsapp', h:'Com foto: a tua foto e o título numa faixa de cor sólida. Sem foto: fundo castanho, bordô ou rosa claro. Estrelas nas tuas cores.'},
+ estrela:{n:'Grelha de linhas', foto:1, fundo:1, a:'Título (**palavra** destacada)', b:'Texto (opcional)', c:'Print (nome da imagem na biblioteca, opcional) ou ícone na capa: instagram, whatsapp', h:'Fundo castanho, bordô ou rosa claro com grelha de linhas e estrelas nas tuas cores. Se puseres foto, o título vai numa faixa de cor.'},
  cleice: {n:'Foto única (Cleice)', foto:1, a:'Texto na caixa branca', b:'Print (nome da imagem na biblioteca, opcional)', c:'Ícone 3D: instagram, whatsapp ou um emoji (opcional, só na capa)', h:'Uma só foto tua para o carrossel todo, como a Cleice: texto preto em caixa branca e, na capa, o logo do Instagram ou do WhatsApp em 3D.'},
  cta:    {n:'Palavra-chave', fundo:1, a:'Frase antes', b:'PALAVRA', c:'O que a pessoa recebe', h:'Último slide: "Comenta PALAVRA". Dá muitos mais comentários do que "link na bio".'}
 };
 const ESTILOS = [
  {n:'Capa com foto (Tay)', g:'Modelados da Tay', d:'Foto tua quente a toda a página e título a amarelo manteiga em baixo, como em «O Claude faz os meus carrosséis no Canva». É sempre a capa dos carrosséis da Tay; lá dentro podes usar qualquer slide.', ls:['capa','dialogo','frase','liso','citacao','prova','caixa','cinema','revista','centro','notas','lista','marca','filme','cta']},
  {n:'Capa «guarda este post»', ex:'l-01-definicoes', d:'Como em «Não publiques mais nada sem mexer nestas 7 definições»: foto tua, nota à mão com pionés, título em maiúsculas e uma palavra grande em itálico. Lá dentro, os slides do estilo Tay.', ls:['nota','dialogo','liso','prova','caixa','cta']},
- {n:'Fotos e cores com estrelas', ex:'cl01-ficar-invisivel-no-whats', d:'Fotos tuas a alternar com fundos sólidos (castanho, bordô, rosa claro), título numa faixa de cor e estrelas de 4 pontas nas tuas cores.', ls:['estrela','cta']},
+ {n:'Grelha de linhas', ex:'cl01-ficar-invisivel-no-whats', d:'Sem fotos: fundos sólidos castanho, bordô e rosa claro com grelha de linhas, títulos em Advercase, texto em Poppins e estrelas nas tuas cores.', ls:['estrela','cta']},
 {n:'Foto única (Cleice)', ex:'cl03-bloquear-alguem-no-whats', d:'Como nos carrosséis da Cleice: uma só foto tua para o carrossel todo, texto preto em caixa branca e, na capa, o logo do Instagram ou do WhatsApp em 3D.', ls:['cleice','prova','cta']},
  {n:'Pontos claros', ex:'z1-larguei', d:'Como em «O Instagram de antigamente é o que agora te destaca»: fundo branco com pontinhos, um emoji e título serifado preto com uma palavra a vermelho.', ls:['pontos','pontostexto','cta']},
  {n:'Pontos bordô', ex:'i1-nao-precisas', d:'Como em «Repete-te: é assim que te reconhecem no Instagram»: fundo bordô com pontinhos, um emoji e título serifado creme com uma palavra a amarelo.', ls:['pontos','pontostexto','cta']},
@@ -839,7 +839,7 @@ function slideHTML(s) {
       const ik = (s.c || '').trim().toLowerCase(), ic = ICON3D[ik] || '';
       const PF = !ic && s.c ? fotoById(s.c) : null, pu = PF ? PF.src : '';
       const T = (z, c) => s.a ? `<p class="clx stt" data-f="a" style="color:${c};--ac:${cs};font-size:${z}px">${fmt(s.a)}</p>` : '';
-      const X = (z, c) => s.b ? `<p class="ptx" data-f="b" style="color:${c};font-size:${z}px;margin-top:12px;line-height:1.42">${fmt(s.b)}</p>` : '';
+      const X = (z, c) => s.b ? `<p class="ptx" data-f="b" style="font-family:Poppins,sans-serif;color:${c};font-size:${z}px;margin-top:12px;line-height:1.42">${fmt(s.b)}</p>` : '';
       if (s.foto) {
         const cov = !!ic || !!s.capa;
         h = bgp() + blk(`<div style="background:${cb};border-radius:6px;padding:16px 18px 18px;position:relative">${T((cov ? 31 : 23) * fit(s.a, cov ? 60 : 80), ct)}${X(13 * fit(s.b, 140), cx)}`
@@ -847,7 +847,13 @@ function slideHTML(s) {
           + star(26, 30, 34, '#F5E3A1', 0) + star(66, 70, 16, '#F2D6D3', 15, .95) + (ic ? '' : star(352, 46, 22, '#F5E3A1', 10, .9));
         break;
       }
-      bg = cb;
+      const gl = s.fundo === 'rosa' ? 'rgba(94,20,32,.13)' : 'rgba(245,227,161,.13)';
+      bg = `linear-gradient(${gl} 1px, transparent 1px) -1px -1px/28px 28px, linear-gradient(90deg, ${gl} 1px, transparent 1px) -1px -1px/28px 28px, ${cb}`;
+      if (s.capa) {
+        h = blk((ic ? `<div data-f="c" style="margin-bottom:18px">${ic}</div>` : '') + T(36 * fit(s.a, 55), ct) + X(15 * fit(s.b, 120), cx), 'left:38px;right:38px;top:50%;transform:translateY(-50%)')
+          + star(330, 40, 40, cs, 0) + star(372, 92, 18, cx, 20, .9) + star(34, 440, 26, cs, 10, .9) + tag(cx);
+        break;
+      }
       if (pu) {
         h = blk(T(24 * fit(s.a, 70), ct) + X(13 * fit(s.b, 120), cx)
           + `<div style="width:300px;height:236px;margin:16px auto 0;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.3);background:#fff url('${esc(pu)}') center/cover no-repeat"></div>`, 'left:40px;right:40px;top:50%;transform:translateY(-50%)');
