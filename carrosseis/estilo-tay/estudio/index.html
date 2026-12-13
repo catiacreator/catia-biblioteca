@@ -6,7 +6,7 @@
 <title>Estúdio de carrosséis</title>
 <meta name="claude:search" content="Estúdio para montar carrosséis de Instagram num estilo editorial: foto de filme a toda a página alternada com fundos lisos e texto pequeno em Poppins. Escolhe-se um layout por slide, uma foto da biblioteca com filtro de filme aplicado no navegador, escreve-se o texto e vê-se a pré-visualização 4:5, com uma verificação do ritmo do carrossel. Inclui biblioteca de fotos com etiquetas, guia de estilo e exportação dos slides em PNG.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Instrument+Serif&family=Homemade+Apple&family=Inter:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Instrument+Serif:ital@0;1&family=Homemade+Apple&family=Inter:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#F4ECE6,#170E0A);--card:light-dark(#FFFFFF,#24160F);--ink:light-dark(#2E1B12,#F3E6DE);--mute:light-dark(#7A6358,#B79E92);
@@ -154,6 +154,13 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .zg .zl{display:block;white-space:pre}
 .slide .zg .wv{padding-bottom:5px;background-repeat:repeat-x;background-position:0 100%;background-size:16px 6px}
 .slide .zc{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:500;line-height:1.38;letter-spacing:-.1px}
+.slide .pt{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:.92;letter-spacing:-.4px;-webkit-text-stroke:1px currentColor}
+.slide .pt .hl{font-weight:400}
+.slide .ptx{font-family:Poppins,sans-serif;font-weight:400;line-height:1.45}
+.slide .ptx .hl{font-weight:600}
+.slide .hw{font-family:'Homemade Apple',cursive;font-weight:400}
+.slide .nt1{font-family:Poppins,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:-.3px}
+.slide .nt2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;line-height:.95}
 .slide .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffffff88;font-size:13px}
 /* roteiro */
 .rot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
@@ -505,16 +512,19 @@ const L = {
  filme:  {n:'Filme (2–3 fotos)', foto:1, fotos:1, a:'Legenda do 1.º quadro', b:'Legenda do 2.º quadro (cria o quadro)', c:'Legenda do 3.º quadro (opcional)', h:'Duas ou três fotos empilhadas, como fotogramas de um filme, cada uma com a sua legenda em itálico amarelo. A frase continua de quadro para quadro. Só com a 1.ª legenda, fica uma foto inteira com a frase ao centro.'},
  zine:   {n:'Grão + título solto', foto:1, cor:1, a:'Título de cima (uma linha por linha; [palavras] ficam sublinhadas à mão)', b:'Título de baixo (opcional, fica por baixo das pessoas)', c:'Texto pequeno (opcional)', h:'Foto com grão de filme, título em minúsculas com as linhas desalinhadas e um sublinhado rosa à mão nas palavras entre [ ]. Em cima corre o teu @ e em baixo os teus temas. Usa fotos com céu ou espaço livre e deixa as pessoas no meio, sem texto por cima.'},
  zineliso:{n:'Grão em fundo liso', fundo:1, a:'Título (uma linha por linha; [palavras] sublinhadas)', c:'Texto pequeno (opcional)', h:'O mesmo estilo em fundo liso, para os slides só com texto.'},
+ nota:   {n:'Capa «guarda este post»', foto:1, a:'Título em maiúsculas', b:'Palavra grande em itálico (opcional)', c:'Linha pequena (opcional)', h:'Foto tua, nota à mão «guarda este post» com pionés, título em maiúsculas e uma palavra grande em itálico.'},
+ pontos: {n:'Capa de pontos', fundo:1, a:'Título (a **palavra** fica a vermelho no branco, a amarelo no bordô)', c:'Emoji', h:'Fundo com pontinhos, um emoji em cima e título serifado grande. Usa fundo Branco ou Bordô.'},
+ pontostexto:{n:'Texto em pontos', fundo:1, a:'Título (**palavra** destacada)', b:'Texto (opcional, **negrito**)', c:'Emoji (opcional)', h:'O mesmo fundo com pontinhos para os slides de dentro: título serifado e texto pequeno.'},
  cta:    {n:'Palavra-chave', fundo:1, a:'Frase antes', b:'PALAVRA', c:'O que a pessoa recebe', h:'Último slide: "Comenta PALAVRA". Dá muitos mais comentários do que "link na bio".'}
 };
 const ESTILOS = [
- {n:'Estilo Tay', g:'Modelados da Tay', d:'Fotos quentes a toda a página e fundos lisos castanhos, com destaques a amarelo manteiga.', ls:['capa','dialogo','frase','liso','citacao','prova','caixa','cinema','revista','cta']},
- {n:'Estilo carta', g:'Estilo carta', d:'Tom de carta aberta: capa centrada, notas com escolhas, listas de bolinhas e frases serifadas em fundo claro.', ls:['centro','notas','lista','marca']},
- {n:'Estilo filme', g:'Estilo filme', d:'Fotogramas de cinema: duas ou três fotos tuas empilhadas em cada slide, luz dourada e uma legenda em itálico amarelo que continua de foto para foto.', ls:['filme']},
- {n:'Estilo grão', g:'Estilo grão', d:'Ar de revista independente: foto de filme com muito grão, título grande em minúsculas com as linhas desalinhadas, sublinhado rosa feito à mão e faixas com o teu @ e os teus temas, em cima e em baixo.', ls:['zine','zineliso']},
- {n:'Estilo etiquetas e sublinhados', g:'Estilo etiquetas e sublinhados', d:'Fotos vintage ou engraçadas, etiquetas rosa, palavras espalhadas, texto justificado e citações em bordô.', ls:['etiqueta','espalhado','justificado','aspas','sublinhado']},
+ {n:'Capa com foto (Tay)', g:'Modelados da Tay', d:'Foto tua quente a toda a página e título a amarelo manteiga em baixo, como em «O Claude faz os meus carrosséis no Canva». É sempre a capa dos carrosséis da Tay; lá dentro podes usar qualquer slide.', ls:['capa','dialogo','frase','liso','citacao','prova','caixa','cinema','revista','centro','notas','lista','marca','filme','cta']},
+ {n:'Capa «guarda este post»', ex:'l-01-definicoes', d:'Como em «Não publiques mais nada sem mexer nestas 7 definições»: foto tua, nota à mão com pionés, título em maiúsculas e uma palavra grande em itálico. Lá dentro, os slides do estilo Tay.', ls:['nota','dialogo','liso','prova','caixa','cta']},
+ {n:'Pontos claros', ex:'z1-larguei', d:'Como em «O Instagram de antigamente é o que agora te destaca»: fundo branco com pontinhos, um emoji e título serifado preto com uma palavra a vermelho.', ls:['pontos','pontostexto','cta']},
+ {n:'Pontos bordô', ex:'i1-nao-precisas', d:'Como em «Repete-te: é assim que te reconhecem no Instagram»: fundo bordô com pontinhos, um emoji e título serifado creme com uma palavra a amarelo.', ls:['pontos','pontostexto','cta']},
 ];
-const SOLID = {zineliso:1, liso:1, citacao:1, prova:1, cta:1, notas:1, lista:1, marca:1, justificado:1, aspas:1};
+const exOf = e => (window.PRONTOS || []).find(p => e.ex ? p.id === e.ex : p.grupo === e.g);
+const SOLID = {pontos:1, pontostexto:1, zineliso:1, liso:1, citacao:1, prova:1, cta:1, notas:1, lista:1, marca:1, justificado:1, aspas:1};
 
 /* ---------- modelos ---------- */
 const S = (l, o) => Object.assign({id:uid(), l, foto:null, fy:35, esc:30, fundo:'castanho', a:'', b:'', c:''}, o);
@@ -787,6 +797,29 @@ function slideHTML(s) {
       h = hlCss(tc) + blk(s.a ? `<div class="zg" data-f="a" style="color:${tc};font-size:${z}px">${zineTitle(s.a, 1, z, tc)}</div>` : '', 'left:26px;right:22px;top:50%;transform:translateY(-62%)')
         + blk(s.c ? `<p class="zc" data-f="c" style="color:${tc};font-size:${12.5 * fit(s.c, 140)}px;opacity:.92">${fmt(s.c)}</p>` : '', 'left:44px;right:120px;bottom:48px')
         + zineFrame(1, 1, dk);
+      break; }
+    case 'nota': {
+      h = hlCss('#F7E59B') + bgp() + ov(`linear-gradient(180deg,rgba(20,12,8,0) 30%,rgba(20,12,8,${0.35+e}) 100%)`)
+        + blk(`<div style="text-align:left;margin:0 0 4px 22px;display:flex;align-items:flex-end;gap:2px"><span style="font-size:13px">📌</span><span class="hw" style="color:#FFFFFF;font-size:11px;display:inline-block;transform:rotate(-7deg);margin-bottom:6px">guarda este post</span></div>`
+          + `<svg width="34" height="22" viewBox="0 0 34 22" style="display:block;margin:-4px 0 2px 40px" fill="none"><path d="M3 2 C 6 12, 14 17, 27 17" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><path d="M22 12 L 28 17 L 22 21" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+          + (s.a ? `<p class="nt1" data-f="a" style="color:#FFF1DA;font-size:${23 * fit(s.a, 50)}px">${fmt(s.a)}</p>` : '')
+          + (s.b ? `<p class="nt2" data-f="b" style="color:#FFF1DA;font-size:${44 * fit(s.b, 14)}px;margin-top:2px">${esc(s.b)}</p>` : '')
+          + (s.c ? `<p data-f="c" style="color:#FFFFFF;font-size:9.5px;margin-top:6px;opacity:.9">${esc(s.c)}</p>` : ''), 'left:26px;right:26px;bottom:34px;text-align:center');
+      break; }
+    case 'pontos':
+    case 'pontostexto': {
+      const dk = !!DARK[s.fundo]; bg = `${s.fundo === 'bordo' ? '#6B1B23' : s.fundo === 'branco' ? '#FCFBF8' : BG[s.fundo]} radial-gradient(${dk ? 'rgba(255,255,255,.13)' : 'rgba(0,0,0,.16)'} 1px, transparent 1.4px) 0 0/13px 13px`;
+      const tc = dk ? '#F7EEDC' : '#151515', ac = dk ? '#F5C95C' : '#B3121B';
+      const tag = `<p style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:8.5px;color:${tc};opacity:.75;font-family:'Instrument Serif',Georgia,serif;letter-spacing:.2px">@catiacreator</p>`;
+      if (s.l === 'pontos') {
+        h = hlCss(ac) + blk((s.c ? `<div data-f="c" style="font-size:50px;line-height:1;margin-bottom:18px">${esc(s.c)}</div>` : '')
+          + (s.a ? `<p class="pt" data-f="a" style="color:${tc};font-size:${56 * fit(s.a, 40)}px">${fmt(s.a)}</p>` : ''), 'left:34px;right:34px;top:50%;transform:translateY(-50%);text-align:center') + tag;
+      } else {
+        const L2 = (s.a || '').length + (s.b || '').length;
+        h = hlCss(ac) + blk((s.c ? `<div data-f="c" style="font-size:30px;line-height:1;margin-bottom:14px">${esc(s.c)}</div>` : '')
+          + (s.a ? `<p class="pt" data-f="a" style="color:${tc};font-size:${(s.b ? 35 : 42) * fit(s.a, s.b ? 60 : 70)}px">${fmt(s.a)}</p>` : '')
+          + (s.b ? `<p class="ptx" data-f="b" style="color:${tc};font-size:${14.5 * fit(s.b, 160)}px;margin-top:18px;opacity:.92">${fmt(s.b)}</p>` : ''), `left:42px;right:${L2 > 150 ? 42 : 70}px;top:50%;transform:translateY(-50%)`) + tag;
+      }
       break; }
     case 'cta':
       bg = BG[s.fundo];
@@ -1197,7 +1230,7 @@ async function sendTelegram(car, st) {
     toast('O envio direto foi bloqueado. Usa "Descarregar".');
   }
 }
-const CRIADORAS = ['Tay', 'Luiza', 'Isabella', 'Rahuany', 'Cleice', 'Kênia', 'Bárbara'];
+const CRIADORAS = ['Cátia', 'Tay', 'Luiza', 'Isabella', 'Rahuany', 'Cleice', 'Kênia', 'Bárbara'];
 let prCri = 'Todas';
 const criOf = p => p.meu ? 'Meus' : (p.criador || (/luiza/i.test(p.grupo || '') ? 'Luiza' : /etiquetas|isabella/i.test(p.grupo || '') ? 'Isabella' : 'Tay'));
 function renderCri(L0, pubMode) {
@@ -1586,20 +1619,20 @@ window.addEventListener('hashchange', () => { const v = location.hash.slice(1); 
 function renderEstilos() {
   const PR = window.PRONTOS || [];
   $('#sts').innerHTML = ESTILOS.map((e, k) => {
-    const ex = PR.find(p => p.grupo === e.g), car = ex && prCar(ex);
+    const ex = exOf(e), car = ex && prCar(ex);
     return `<div class="st" data-k="${k}"><b>${e.n}</b><p>${e.d}</p><div class="seq">${e.ls.map(l => `<span>${L[l].n}</span>`).join('')}</div>
       ${car ? `<p class="ex">Exemplo completo: <b>${esc(ex.nome)}</b> · ${car.slides.length} slides <button class="btn" data-pv>Ver em grande</button></p>
       <div class="strip">${car.slides.map((sl, i) => `<button class="th" data-i="${i}" title="Ver em grande"><div class="frame"></div><span>${i + 1} · ${esc(L[sl.l].n)}</span></button>`).join('')}</div>` : ''}</div>`;
   }).join('');
   document.querySelectorAll('#sts .st').forEach(d => {
-    const ex = PR.find(p => p.grupo === ESTILOS[+d.dataset.k].g); if (!ex) return;
+    const ex = exOf(ESTILOS[+d.dataset.k]); if (!ex) return;
     const car = prCar(ex);
     d.querySelectorAll('.frame').forEach((fr, i) => { ro.observe(fr); mount(fr, car.slides[i]); });
   });
 }
 $('#sts').addEventListener('click', e => {
   const b = e.target.closest('.th,[data-pv]'); if (!b) return;
-  const ex = (window.PRONTOS || []).find(p => p.grupo === ESTILOS[+b.closest('.st').dataset.k].g);
+  const ex = exOf(ESTILOS[+b.closest('.st').dataset.k]);
   if (ex) pvOpen(ex, +(b.dataset.i || 0));
 });
 renderEstilos();

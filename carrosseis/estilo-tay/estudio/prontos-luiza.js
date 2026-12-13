@@ -26,7 +26,7 @@
   legenda: 'Abre as definições agora: são 2 minutos.\n\nQual destas ainda tinhas desligada?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
   rever: ['Os prints são ecrãs recriados para ilustrar onde está cada opção. Os nomes dos menus mudam com as versões da app: confirma no teu telemóvel e, se quiseres, troca por prints teus.'],
   slides: [
-    ['capa', {foto: 'sofa-riso', fy: 30, a: 'Não publiques mais nada\nantes de mudar estas 7 definições.'}],
+    ['nota', {foto: 'sofa-riso', fy: 30, a: 'Não publiques mais\nnada sem mexer\nnestas', b: '7 definições', c: 'e vê o teu alcance a mudar…'}],
     ['liso', {fundo: 'branco', a: 'São 2 minutos dentro das Definições.', b: 'E mudam a forma como o Instagram mostra o teu conteúdo. ->'}],
     ['prova', {foto: 'print-def-criador', fy: 0, fundo: 'castanho', a: '1. Conta de criador', b: 'Dá-te as estatísticas e as ferramentas que as contas pessoais não têm.', p: 'Definições › Tipo de conta e ferramentas'}],
     ['prova', {foto: 'print-def-qualidade', fy: 0, fundo: 'branco', a: '2. Carregar na qualidade mais alta', b: 'Sem isto, o Instagram comprime os teus vídeos.', p: 'Definições › Qualidade dos multimédia › Carregar na qualidade mais alta'}],

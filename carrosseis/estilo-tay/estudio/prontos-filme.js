@@ -12,6 +12,7 @@ const F = (foto, foto2, foto3, a, b, c, o) => ['filme', Object.assign({foto, fot
   legenda: 'Durante muito tempo disse que o Instagram não era para mim.\n\nQue não tinha jeito para a câmara. Que já tinha passado a idade de começar.\n\nNão era verdade. Era medo, com outro nome.\n\nQual destas frases ainda dizes a ti mesma?' + LEG,
   rever: ['Legenda: é na primeira pessoa. Confirma se é verdade para ti.'],
   slides: [
+    ['capa', {foto: 'correr-parque', fy: 35, a: 'E se «isto não é para mim»\nfor só medo?'}],
     F('campo-retrato', 'alfama-tarde', 'rua-eletrico', 'Quantas vezes já disseste', 'que o Instagram não é para ti,', 'sem nunca teres tentado a sério?', {fy: 25}),
     F('selfie', 'tripe-sala', null, 'Talvez não te falte jeito para a câmara.', 'Talvez só te falte começar antes de estares pronta.', '', {fy: 30}),
     F('comboio-noite', 'telemovel-cafe', null, 'Talvez a idade certa para começar', 'seja a que tens hoje.', '', {fy: 40}),
