@@ -164,6 +164,8 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .clx{font-family:'Advercase','Instrument Serif',Georgia,serif;font-weight:400;color:#111;line-height:1.13;letter-spacing:-.2px;text-align:center}
 .slide .clx span.bx{background:#FFFFFF;padding:1px 8px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .slide .clx .hl{color:#111 !important}
+.slide .clx.stt{text-align:left;line-height:1.08;letter-spacing:-.3px}
+.slide .clx.stt .hl{color:var(--ac) !important;font-style:italic}
 .slide .nt1{font-family:Poppins,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:-.3px}
 .slide .nt2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;line-height:.95}
 .slide .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffffff88;font-size:13px}
@@ -522,13 +524,15 @@ const L = {
  nota:   {n:'Capa «guarda este post»', foto:1, a:'Título em maiúsculas', b:'Palavra grande em itálico (opcional)', c:'Linha pequena (opcional)', h:'Foto tua, nota à mão «guarda este post» com pionés, título em maiúsculas e uma palavra grande em itálico.'},
  pontos: {n:'Capa de pontos', fundo:1, a:'Título (a **palavra** fica a vermelho no branco, a amarelo no bordô)', c:'Emoji', h:'Fundo com pontinhos, um emoji em cima e título serifado grande. Usa fundo Branco ou Bordô.'},
  pontostexto:{n:'Texto em pontos', fundo:1, a:'Título (**palavra** destacada)', b:'Texto (opcional, **negrito**)', c:'Emoji (opcional)', h:'O mesmo fundo com pontinhos para os slides de dentro: título serifado e texto pequeno.'},
+ estrela:{n:'Foto ou cor + estrelas', foto:1, fundo:1, a:'Título (**palavra** destacada)', b:'Texto (opcional)', c:'Print (nome da imagem na biblioteca, opcional) ou ícone na capa: instagram, whatsapp', h:'Com foto: a tua foto e o título numa faixa de cor sólida. Sem foto: fundo castanho, bordô ou rosa claro. Estrelas nas tuas cores.'},
  cleice: {n:'Foto única (Cleice)', foto:1, a:'Texto na caixa branca', b:'Print (nome da imagem na biblioteca, opcional)', c:'Ícone 3D: instagram, whatsapp ou um emoji (opcional, só na capa)', h:'Uma só foto tua para o carrossel todo, como a Cleice: texto preto em caixa branca e, na capa, o logo do Instagram ou do WhatsApp em 3D.'},
  cta:    {n:'Palavra-chave', fundo:1, a:'Frase antes', b:'PALAVRA', c:'O que a pessoa recebe', h:'Último slide: "Comenta PALAVRA". Dá muitos mais comentários do que "link na bio".'}
 };
 const ESTILOS = [
  {n:'Capa com foto (Tay)', g:'Modelados da Tay', d:'Foto tua quente a toda a página e título a amarelo manteiga em baixo, como em «O Claude faz os meus carrosséis no Canva». É sempre a capa dos carrosséis da Tay; lá dentro podes usar qualquer slide.', ls:['capa','dialogo','frase','liso','citacao','prova','caixa','cinema','revista','centro','notas','lista','marca','filme','cta']},
  {n:'Capa «guarda este post»', ex:'l-01-definicoes', d:'Como em «Não publiques mais nada sem mexer nestas 7 definições»: foto tua, nota à mão com pionés, título em maiúsculas e uma palavra grande em itálico. Lá dentro, os slides do estilo Tay.', ls:['nota','dialogo','liso','prova','caixa','cta']},
- {n:'Foto única (Cleice)', ex:'cl03-bloquear-alguem-no-whats', d:'Como nos carrosséis da Cleice: uma só foto tua para o carrossel todo, texto preto em caixa branca e, na capa, o logo do Instagram ou do WhatsApp em 3D.', ls:['cleice','prova','cta']},
+ {n:'Fotos e cores com estrelas', ex:'cl01-ficar-invisivel-no-whats', d:'Fotos tuas a alternar com fundos sólidos (castanho, bordô, rosa claro), título numa faixa de cor e estrelas de 4 pontas nas tuas cores.', ls:['estrela','cta']},
+{n:'Foto única (Cleice)', ex:'cl03-bloquear-alguem-no-whats', d:'Como nos carrosséis da Cleice: uma só foto tua para o carrossel todo, texto preto em caixa branca e, na capa, o logo do Instagram ou do WhatsApp em 3D.', ls:['cleice','prova','cta']},
  {n:'Pontos claros', ex:'z1-larguei', d:'Como em «O Instagram de antigamente é o que agora te destaca»: fundo branco com pontinhos, um emoji e título serifado preto com uma palavra a vermelho.', ls:['pontos','pontostexto','cta']},
  {n:'Pontos bordô', ex:'i1-nao-precisas', d:'Como em «Repete-te: é assim que te reconhecem no Instagram»: fundo bordô com pontinhos, um emoji e título serifado creme com uma palavra a amarelo.', ls:['pontos','pontostexto','cta']},
 ];
@@ -826,6 +830,31 @@ function slideHTML(s) {
           + (s.a ? `<p class="nt1" data-f="a" style="color:#FFF1DA;font-size:${23 * fit(s.a, 50)}px">${fmt(s.a)}</p>` : '')
           + (s.b ? `<p class="nt2" data-f="b" style="color:#FFF1DA;font-size:${44 * fit(s.b, 14)}px;margin-top:2px">${esc(s.b)}</p>` : '')
           + (s.c ? `<p data-f="c" style="color:#FFFFFF;font-size:9.5px;margin-top:6px;opacity:.9">${esc(s.c)}</p>` : ''), 'left:26px;right:26px;bottom:34px;text-align:center');
+      break; }
+    case 'estrela': {
+      const PAL = {castanho:['#4A2C20','#F5E3A1','#F2D6D3','#F5E3A1'], bordo:['#5E1420','#F2D6D3','#F2D6D3','#F5E3A1'], vermelho:['#5E1420','#F2D6D3','#F2D6D3','#F5E3A1'], rosa:['#F2D6D3','#4A2C20','#5E1420','#5E1420']};
+      const [cb, ct, cx, cs] = PAL[s.fundo] || PAL.castanho;
+      const star = (x, y, z, c, r = 0, o = 1) => `<svg viewBox="0 0 40 40" style="position:absolute;left:${x}px;top:${y}px;width:${z}px;height:${z}px;transform:rotate(${r}deg);opacity:${o};z-index:2" aria-hidden="true"><path d="M20 0C21.6 12.6 27.4 18.4 40 20C27.4 21.6 21.6 27.4 20 40C18.4 27.4 12.6 21.6 0 20C12.6 18.4 18.4 12.6 20 0Z" fill="${c}"/></svg>`;
+      const tag = c => `<p style="position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:8.5px;color:${c};opacity:.8;letter-spacing:.3px;z-index:3">@catiacreator</p>`;
+      const ik = (s.c || '').trim().toLowerCase(), ic = ICON3D[ik] || '';
+      const PF = !ic && s.c ? fotoById(s.c) : null, pu = PF ? PF.src : '';
+      const T = (z, c) => s.a ? `<p class="clx stt" data-f="a" style="color:${c};--ac:${cs};font-size:${z}px">${fmt(s.a)}</p>` : '';
+      const X = (z, c) => s.b ? `<p class="ptx" data-f="b" style="color:${c};font-size:${z}px;margin-top:12px;line-height:1.42">${fmt(s.b)}</p>` : '';
+      if (s.foto) {
+        const cov = !!ic || !!s.capa;
+        h = bgp() + blk(`<div style="background:${cb};border-radius:6px;padding:16px 18px 18px;position:relative">${T((cov ? 31 : 23) * fit(s.a, cov ? 60 : 80), ct)}${X(13 * fit(s.b, 140), cx)}`
+          + `</div>`, 'left:22px;right:22px;bottom:30px') + (ic ? `<div data-f="c" style="position:absolute;right:24px;top:30px;z-index:3;transform:scale(.95);transform-origin:100% 0">${ic}</div>` : '')
+          + star(26, 30, 34, '#F5E3A1', 0) + star(66, 70, 16, '#F2D6D3', 15, .95) + (ic ? '' : star(352, 46, 22, '#F5E3A1', 10, .9));
+        break;
+      }
+      bg = cb;
+      if (pu) {
+        h = blk(T(24 * fit(s.a, 70), ct) + X(13 * fit(s.b, 120), cx)
+          + `<div style="width:300px;height:236px;margin:16px auto 0;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.3);background:#fff url('${esc(pu)}') center/cover no-repeat"></div>`, 'left:40px;right:40px;top:50%;transform:translateY(-50%)');
+      } else {
+        h = blk(T(35 * fit(s.a, 60), ct) + X(16 * fit(s.b, 170), cx), 'left:40px;right:44px;top:50%;transform:translateY(-50%)');
+      }
+      h += star(330, 40, 40, cs, 0) + star(372, 92, 18, cx, 20, .9) + star(34, 430, 26, cs, 10, .9) + star(70, 470, 13, cx, 0, .8) + tag(cx);
       break; }
     case 'cleice': {
       const ic = s.c ? (ICON3D[s.c.trim().toLowerCase()] || `<div style="font-size:84px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">${esc(s.c)}</div>`) : '';
