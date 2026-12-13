@@ -144,8 +144,9 @@ slides = []
 
 # 1 — Capa (combinação de fontes: grotesca creme + itálico branco + nota à mão)
 slides.append(f"""<div class="slide">
-  <img src="fotos/selfie3.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;">
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,15,20,.15) 0%,rgba(58,15,20,.25) 38%,rgba(58,15,20,.8) 70%,rgba(58,15,20,.92) 100%);"></div>
+  <div style="position:absolute;inset:0;background:{RED_DEEP};"></div>
+  <img src="fotos/selfie3.jpg" style="position:absolute;left:0;top:-95px;width:100%;height:auto;">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,15,20,.1) 0%,rgba(58,15,20,.15) 30%,rgba(58,15,20,.75) 55%,rgba(58,15,20,.97) 72%,#3A0F14 100%);"></div>
   <div style="position:absolute;left:0;right:0;bottom:30px;z-index:2;text-align:center;padding:0 22px;">
     <div style="position:relative;text-align:left;padding-left:34px;margin-bottom:-4px;">
       <span style="font-family:{HAND};font-size:24px;color:{CREAM};display:inline-block;transform:rotate(-6deg);">📌 guarda este post</span>
