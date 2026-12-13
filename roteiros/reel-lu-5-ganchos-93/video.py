@@ -45,17 +45,41 @@ scenes.append(f"""<div class="sc">
     <div data-a="up" data-i="1.1" style="font-family:{G};font-weight:500;font-size:14px;color:{CR};">segundo a ciência</div>
   </div></div>""")
 
-# 1..5 — um gancho por cena
+# 1..5 — um gancho por cena: vermelho pontilhado e branco quadriculado, alternados
+grid = "background-color:#FFFFFF;background-image:linear-gradient(rgba(85,26,32,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(85,26,32,.09) 1px,transparent 1px);background-size:20px 20px;"
+
+
+def words(text, t0, step, color_pill_bg, color_pill_fg):
+    """Texto palavra a palavra (cada palavra entra a seguir à anterior); X e Y viram caixinhas com pop."""
+    out, t = [], t0
+    for w in text.split():
+        core = w.strip(".,")
+        if core in ("{X}", "{Y}"):
+            lab = core[1]
+            tail = w[len(w.rstrip(".,")):]
+            out.append(f'<span data-a="pop" data-i="{t:.2f}" style="display:inline-block;background:{color_pill_bg};color:{color_pill_fg};padding:0 7px;border-radius:7px;">{lab}</span>{tail}')
+        else:
+            out.append(f'<span data-a="w" data-i="{t:.2f}" style="display:inline-block;">{w}</span>')
+        t += step
+    return " ".join(out), t
+
+
 for n, (molde, ex) in enumerate(GANCHOS, 1):
-    m = molde.replace("{X}", pill("X")).replace("{Y}", pill("Y"))
-    scenes.append(f"""<div class="sc" style="{dots}">
-  <div data-a="pop" data-i="0" style="position:absolute;left:50%;top:46px;margin-left:-62px;width:124px;height:150px;border-radius:62px 62px 14px 14px;overflow:hidden;box-shadow:0 0 0 3px {BU},0 10px 30px rgba(0,0,0,.4);">
+    red = n % 2 == 1
+    bg = dots if red else grid
+    ink = CR if red else R            # cor do molde
+    exc = WH if red else "#2A1416"    # cor do exemplo
+    pbg, pfg = (BU, R) if red else (R, BU)
+    m, t_end = words(molde, .45, .07, pbg, pfg)
+    e, _ = words("«" + ex + "»", max(2.3, t_end + .35), .045, pbg, pfg)
+    scenes.append(f"""<div class="sc" data-white="{0 if red else 1}" style="{bg}">
+  <div data-a="pop" data-i="0" style="position:absolute;left:50%;top:40px;margin-left:-60px;width:120px;height:146px;border-radius:60px 60px 14px 14px;overflow:hidden;box-shadow:0 0 0 3px {BU if red else R},0 10px 30px rgba(0,0,0,.3);">
     <img src="estatua-rosto.jpg" data-a="zoom" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div style="position:absolute;left:0;right:0;top:214px;text-align:center;padding:0 24px;">
-    <div data-a="pop" data-i=".15" style="display:inline-block;background:{BU};color:{R};font-family:{G};font-weight:900;font-size:13px;padding:4px 10px;border-radius:8px;">GANCHO {n:02d}</div>
-    <div data-a="up" data-i=".3" style="margin-top:12px;font-family:{G};font-weight:900;font-size:{19 if len(molde) > 70 else 21}px;line-height:1.12;letter-spacing:-.5px;color:{CR};text-transform:uppercase;">{m}</div>
-    <div data-a="up" data-i="2.2" style="margin-top:16px;font-family:{H};font-size:20px;color:{BU};transform:rotate(-3deg);">por exemplo:</div>
-    <div data-a="up" data-i="2.5" style="margin-top:2px;font-family:{S};font-style:italic;font-size:{20 if len(ex) > 90 else 23}px;line-height:1.18;color:{WH};">«{ex}»</div>
+  <div style="position:absolute;left:0;right:0;top:204px;text-align:center;padding:0 22px;">
+    <div data-a="pop" data-i=".2" style="display:inline-block;background:{pbg};color:{pfg};font-family:{G};font-weight:900;font-size:13px;padding:4px 10px;border-radius:8px;">GANCHO {n:02d}</div>
+    <div style="margin-top:12px;font-family:{G};font-weight:900;font-size:{19 if len(molde) > 70 else 21}px;line-height:1.16;letter-spacing:-.4px;color:{ink};text-transform:uppercase;">{m}</div>
+    <div data-a="up" data-i="{max(2.0, t_end + .1):.2f}" style="margin-top:16px;font-family:{H};font-size:21px;color:{BU if red else R};transform:rotate(-3deg);">por exemplo:</div>
+    <div style="margin:6px auto 0;max-width:300px;font-family:{G};font-weight:600;font-size:{17 if len(ex) > 90 else 19}px;line-height:1.4;color:{exc};">{e}</div>
   </div></div>""")
 
 # 6 — palavras com peso
@@ -100,10 +124,13 @@ window.setT=t=>{{
   let k=st.findLastIndex(s=>t>=s);if(k<0)k=0;
   sc.forEach((s,i)=>s.style.visibility=i===k?'visible':'hidden');
   const lt=t-st[k];
+  // entrada com "punch": a cena nova chega com um zoom rápido e um flash
+  document.getElementById('hd').style.color=sc[k].dataset.white==='1'?'{R}':'{BU}';const pq=ease(lt/.35);sc[k].style.transform=`scale(${{1.12-.12*pq}})`;sc[k].style.filter=`brightness(${{1.6-.6*pq}})`;
   for(const e of sc[k].querySelectorAll('[data-a]')){{
     const p=(lt-parseFloat(e.dataset.i||0))/.45, a=e.dataset.a, base=e.dataset.base??(e.dataset.base=e.style.transform||'');
     if(a==='up'){{e.style.opacity=ease(p);e.style.transform=base+` translateY(${{(1-ease(p))*22}}px)`;}}
     else if(a==='pop'){{e.style.opacity=Math.min(1,Math.max(0,p*2));e.style.transform=base+` scale(${{.6+.4*back(p)}})`;}}
+    else if(a==='w'){{const q=(lt-parseFloat(e.dataset.i))/.22;e.style.opacity=ease(q);e.style.transform=`translateY(${{(1-ease(q))*10}}px)`;e.style.filter=`blur(${{(1-ease(q))*3}}px)`;}}
     else if(a==='zoom'){{e.style.transform=`scale(${{1.03+lt*.018}})`;e.style.transformOrigin='center 30%';}}
   }}
 }};
