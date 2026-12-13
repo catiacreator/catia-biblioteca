@@ -161,9 +161,9 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .hw{font-family:'Homemade Apple',cursive;font-weight:400}
 @font-face{font-family:'Advercase';src:url('fonts/Advercase.woff2') format('woff2'),url('fonts/Advercase.otf') format('opentype'),url('fonts/Advercase.ttf') format('truetype');font-display:block}
 .slide .pt.adv{font-family:'Advercase',Poppins,sans-serif}
-.slide .clx{font-family:'Advercase',Poppins,sans-serif;font-weight:800;text-transform:uppercase;color:#141414;line-height:1.16;letter-spacing:-.2px;text-align:center}
-.slide .clx span.bx{background:#FFFFFF;padding:2px 9px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.slide .clx .hl{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;text-transform:none;font-size:1.32em;letter-spacing:0;color:#141414 !important}
+.slide .clx{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:#111;line-height:1.13;letter-spacing:-.2px;text-align:center}
+.slide .clx span.bx{background:#FFFFFF;padding:1px 8px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.slide .clx .hl{color:#111 !important}
 .slide .nt1{font-family:Poppins,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:-.3px}
 .slide .nt2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;line-height:.95}
 .slide .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffffff88;font-size:13px}
@@ -828,11 +828,11 @@ function slideHTML(s) {
       break; }
     case 'cleice': {
       const ic = s.c ? (ICON3D[s.c.trim().toLowerCase()] || `<div style="font-size:84px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">${esc(s.c)}</div>`) : '';
-      const n = (s.a || '').length, cv = !!ic, fs = cv ? 31 * fit(s.a, 48) : Math.max(14, 23 * fit(s.a, 45));
+      const n = (s.a || '').length, cv = !!ic, fs = cv ? 30 * fit(s.a, 70) : Math.max(18, 30 * fit(s.a, 60));
       const tx = s.a ? `<p class="clx" data-f="a" style="font-size:${fs}px"><span class="bx">${fmt(s.a)}</span></p>` : '';
       h = bgp() + (cv
-        ? blk(`<div data-f="c" style="display:flex;justify-content:center;margin-bottom:12px">${ic}</div>` + tx, 'left:22px;right:22px;bottom:24px')
-        : blk(tx, `left:${n > 60 ? 22 : 36}px;right:${n > 60 ? 22 : 36}px;top:54%;transform:translateY(-50%)`));
+        ? blk(tx + `<div data-f="c" style="display:flex;justify-content:flex-end;margin:-6px 30px 0 0">${ic}</div>`, 'left:26px;right:26px;bottom:22px')
+        : blk(tx, `left:${n > 60 ? 22 : 40}px;right:${n > 60 ? 22 : 40}px;top:58%;transform:translateY(-50%)`));
       break; }
     case 'pontos':
     case 'pontostexto': {
