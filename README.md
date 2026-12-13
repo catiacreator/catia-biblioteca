@@ -25,3 +25,4 @@ Arquivo de publicações de referência do @catiacreator: texto de cada slide, m
 | Roteiro | Formato | Base |
 |---|---|---|
 | [O algoritmo de 2027 acabou de ser exposto](roteiros/carrossel-algoritmo-2027-exposto.md) | Carrossel · 10 slides | Sequela do post de 2026, com pesquisa de nov 2026 |
+| [A Geração Z é a primeira geração mais "burra" do que os pais?](roteiros/carrossel-geracao-z-mais-burra.md) | Carrossel · 10 slides | Testemunho de Jared Cooney Horvath no Senado dos EUA (15 jan 2026), com a nuance |
