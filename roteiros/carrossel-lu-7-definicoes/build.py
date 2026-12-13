@@ -48,7 +48,8 @@ def check():
 def row(label, right="", hi=False, sub=""):
     ring = f"box-shadow:0 0 0 2px {BUTTER};background:rgba(247,233,168,.10);" if hi else ""
     s = f'<div style="font-size:6.5px;color:#9a9a9f;margin-top:2px;line-height:1.25;">{sub}</div>' if sub else ""
-    return f"""<div style="display:flex;align-items:center;gap:6px;padding:7px 7px;border-radius:7px;{ring}">
+    cls = ' class="hi"' if hi else ""
+    return f"""<div{cls} style="display:flex;align-items:center;gap:6px;padding:7px 7px;border-radius:7px;{ring}">
       <div style="flex:1;font-size:8.5px;color:#f2f2f2;line-height:1.2;">{label}{s}</div>{right}</div>"""
 
 
@@ -85,7 +86,7 @@ def laptop(w=230):
           <div style="color:#fff;font-weight:700;font-size:9px;margin-bottom:6px;">Editar perfil</div>
           <div style="height:7px;width:70%;background:#1c1c1e;border-radius:3px;margin-bottom:4px;"></div>
           <div style="height:7px;width:55%;background:#1c1c1e;border-radius:3px;margin-bottom:8px;"></div>
-          <div style="display:flex;align-items:center;gap:6px;padding:6px;border-radius:6px;box-shadow:0 0 0 2px {BUTTER};background:rgba(247,233,168,.10);">
+          <div class="hi" style="display:flex;align-items:center;gap:6px;padding:6px;border-radius:6px;box-shadow:0 0 0 2px {BUTTER};background:rgba(247,233,168,.10);">
             <div style="flex:1;color:#f2f2f2;font-size:7.5px;line-height:1.25;">Mostrar sugestões de contas nos perfis<div style="font-size:5.5px;color:#9a9a9f;margin-top:2px;">Escolhe se as pessoas podem ver sugestões de contas semelhantes no teu perfil.</div></div>{toggle(True)}</div>
         </div></div>
       <div style="height:9px;background:#2a2a2a;border-radius:0 0 12px 12px;margin:0 -10px;box-shadow:0 0 0 2px {BUTTER};"></div>
