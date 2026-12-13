@@ -11,4 +11,4 @@ Modelado do Reel da Lu (DbuAYoog0oz). O vídeo dura 47 s; cada bloco corresponde
 7. (36–42 s) E por último: palavras com peso, como «ciência», prendem imenso. Tanto que chegaste até aqui. Volta ao início do vídeo e vê exatamente como o fiz.
 8. (42–47 s) Segue a @catiacreator para aprenderes, de uma vez por todas, a criar conteúdo da forma certa.
 
-Imagem: Pietà de Miguel Ângelo (domínio público; foto Wikimedia Commons, «Michelangelo's Pieta 5450 cropncleaned edit.jpg», confirmar a licença e o autor na página do ficheiro antes de publicar).
+Imagem: David de Miguel Ângelo (escultura de domínio público; foto Wikimedia Commons, «'David' by Michelangelo Fir JBU005.jpg», confirmar a licença e o autor na página do ficheiro antes de publicar). Cortado à altura do peito.

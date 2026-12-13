@@ -1,7 +1,7 @@
 """Reel 9:16 '5 ganchos que funcionam 93% das vezes' (modelado do Reel da Lu DbuAYoog0oz).
 
 Sem som: a Cátia narra por cima depois (texto em narracao.md).
-Cores da Cátia (vermelho pontilhado #551A20, manteiga, creme) e a Virgem da Pietà de Miguel Ângelo
+Cores da Cátia (vermelho pontilhado #551A20, manteiga, creme) e o David de Miguel Ângelo
 (domínio público, foto Wikimedia Commons) como imagem de marca do vídeo.
 Gera video.html (360x640, exportado a 1080x1920 por exportar-video.js).
 """
@@ -36,7 +36,7 @@ DUR = [4.2] + [6.4] * 5 + [6.0, 4.6]
 scenes = []
 # 0 — gancho
 scenes.append(f"""<div class="sc">
-  <img src="estatua.jpg" data-a="zoom" style="position:absolute;left:-10px;top:-30px;width:380px;">
+  <img src="estatua.jpg" data-a="zoom" style="position:absolute;left:-10px;top:-10px;width:380px;">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,15,20,.15) 0%,rgba(58,15,20,.25) 40%,{RD} 70%);"></div>
   <div style="position:absolute;left:0;right:0;top:372px;text-align:center;padding:0 20px;">
     <div data-a="up" data-i=".1" style="text-align:left;padding-left:20px;font-family:{H};font-size:24px;color:{CR};transform:rotate(-6deg);">📌 guarda este post</div>
@@ -70,7 +70,7 @@ scenes.append(f"""<div class="sc" style="{dots}">
 
 # 7 — CTA
 scenes.append(f"""<div class="sc">
-  <img src="estatua.jpg" data-a="zoom" style="position:absolute;left:-10px;top:-30px;width:380px;">
+  <img src="estatua.jpg" data-a="zoom" style="position:absolute;left:-10px;top:-10px;width:380px;">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,15,20,.2) 0%,rgba(58,15,20,.35) 35%,{RD} 66%);"></div>
   <div style="position:absolute;left:0;right:0;top:380px;text-align:center;padding:0 22px;">
     <div data-a="up" data-i=".1" style="font-family:{G};font-weight:900;font-size:24px;line-height:1;letter-spacing:-.8px;color:{CR};text-transform:uppercase;">Aprende a criar conteúdo</div>
