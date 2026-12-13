@@ -25,3 +25,4 @@ Arquivo de publicações de referência do @catiacreator: texto de cada slide, m
 | Roteiro | Formato | Base |
 |---|---|---|
 | [O algoritmo de 2027 acabou de ser exposto](roteiros/carrossel-algoritmo-2027-exposto.md) | Carrossel · 10 slides | Sequela do post de 2026, com pesquisa de nov 2026 |
+| [5 reels no método da Lu](roteiros/reels-semana-metodo-lu.md) | 5 Reels · 45–75 s | Bíblia da Lu (@lucureau): 9 peças, ganchismo, CTA única |
