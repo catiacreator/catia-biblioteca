@@ -7,15 +7,17 @@ D = sys.argv[1]
 OUT = sys.argv[2]
 
 # Paleta da marca
-ROSA = (242, 205, 204)        # fundo
-VERMELHO = (122, 30, 43)      # vermelho escuro
-CASTANHO = (107, 70, 50)      # castanho
-MANTEIGA = (247, 232, 176)    # amarelo manteiga
-MANTEIGA_ESC = (226, 207, 146)
+ROSA = (0xF2, 0xD6, 0xD3)        # fundo
+VERMELHO = (0x5E, 0x14, 0x20)      # vermelho escuro
+CASTANHO = (0x3B, 0x24, 0x18)
+CAST_TXT = (0x3A, 0x24, 0x14)
+ROSA_FORTE = (0xE7, 0x7F, 0xA8)      # castanho
+MANTEIGA = (0xF7, 0xE5, 0x9B)    # amarelo manteiga
+MANTEIGA_ESC = (0xE3, 0xCC, 0x7C)
 
 random.seed(7); np.random.seed(7)
 
-def font(sz): return ImageFont.truetype(f"{D}/PatrickHand.ttf", sz)
+def font(sz, w=300): return ImageFont.truetype(f"{D}/Poppins-{w}.ttf", sz)
 
 # ---------- fundo rosa com leve grão ----------
 bg = np.zeros((H, W, 3), np.float32); bg[:] = ROSA
@@ -39,7 +41,7 @@ def heart_sprite(size, color):
 
 hearts = []
 for _ in range(190):
-    col = random.choices([VERMELHO, CASTANHO, (176, 60, 72)], [0.6, 0.25, 0.15])[0]
+    col = random.choices([VERMELHO, CASTANHO, ROSA_FORTE], [0.55, 0.25, 0.2])[0]
     sz = random.randint(18, 40)
     hearts.append(dict(spr=heart_sprite(sz, col), x=random.uniform(0, W), y=random.uniform(0, H),
                        v=random.uniform(18, 45), ph=random.uniform(0, 6.28),
@@ -47,7 +49,7 @@ for _ in range(190):
                        rs=random.uniform(-15, 15), a=random.uniform(0.75, 1)))
 
 # ---------- etiqueta de tecido ----------
-LW, LH = 920, 1060
+LW, LH = 940, 1090
 def make_label():
     pad = 60
     im = Image.new("RGBA", (LW + 2*pad, LH + 2*pad), (0, 0, 0, 0))
@@ -78,7 +80,7 @@ def make_label():
             a = (p0[0] + (p1[0]-p0[0])*t0, p0[1] + (p1[1]-p0[1])*t0)
             b = (p0[0] + (p1[0]-p0[0])*t1, p0[1] + (p1[1]-p0[1])*t1)
             dc.line([a, b], fill=CASTANHO, width=6)
-            dc.line([(a[0]+1, a[1]+2), (b[0]+1, b[1]+2)], fill=(90, 55, 40), width=2)
+            dc.line([(a[0]+1, a[1]+2), (b[0]+1, b[1]+2)], fill=(40, 24, 16), width=2)
     corners = [(inset, inset), (LW-inset, inset), (LW-inset, LH-inset), (inset, LH-inset)]
     for i in range(4): stitch_line(corners[i], corners[(i+1) % 4])
     im.paste(c, (pad, pad), m)
@@ -102,18 +104,18 @@ def wrap(txt, f, maxw):
         else: lines.append(cur); cur = w
     lines.append(cur); return lines
 
-FT, FB, FE = font(80), font(54), font(60)
+FT, FB, FE = font(60, 700), font(42), font(46, 700)
 x0 = LX + LPAD + 105; maxw = LW - 210
 layers = []  # (img, x, y)
-y = LY + LPAD + 115
+y = LY + LPAD + 140
 for kind, txt in blocks:
     f = FT if kind == "title" else FE if kind == "end" else FB
-    col = VERMELHO
+    col = CAST_TXT if kind == "b" else VERMELHO
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     if kind == "title":
         tw = f.getlength(txt); tx = (W - tw) / 2
         d.text((tx, y), txt, font=f, fill=col)
-        d.line([(tx - 6, y + 98), (tx + tw + 6, y + 92)], fill=col, width=5)
+        d.line([(tx - 6, y + 92), (tx + tw + 6, y + 88)], fill=col, width=5)
         y += 150
     else:
         ind = 50
@@ -123,9 +125,9 @@ for kind, txt in blocks:
             d.line([(x0-8, ay), (x0+34, ay)], fill=col, width=5)
             d.line([(x0+20, ay-13), (x0+36, ay), (x0+20, ay+13)], fill=col, width=5, joint="curve")
         else:
-            d.text((x0, y), "•", font=f, fill=CASTANHO)
+            d.text((x0, y), "•", font=f, fill=ROSA_FORTE)
         for ln in lines:
-            d.text((x0 + ind, y), ln, font=f, fill=col); y += int(f.size * 1.12)
+            d.text((x0 + ind, y), ln, font=f, fill=col); y += int(f.size * 1.38)
         y += 34 if kind != "end" else 0
         if kind == "b" and blocks.index((kind, txt)) == 3: y += 26
     layers.append(lay)
