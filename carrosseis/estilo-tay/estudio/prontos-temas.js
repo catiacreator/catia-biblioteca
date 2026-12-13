@@ -2,12 +2,17 @@
    todos afinados ao perfil da Cátia para a grelha ficar harmoniosa:
    - só a paleta do Estúdio (castanho, vermelho, bordô, creme, rosa, amarelo-manteiga);
    - só fotos da Cátia (cabelo pelos ombros), sem fotos escondidas;
-   - o mesmo último slide em todos (CLUBE / MENTORIA);
+   - os mesmos 3 últimos slides em todos (CLUBE, seguir a Cátia Creator, MENTORIA);
    - português que serve no Brasil e em Portugal (telefone, tela, «Comenta»).
    A Geração Z já está em prontos-ecras.js e não se repete aqui. */
 (function () {
-const CTA = ['cta', {fundo: 'rosa', a: 'Quer todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tem acesso a tudo (até 26/12).\nQuer o meu acompanhamento? Comenta **MENTORIA**.'}];
-const FIM = '\n\nComenta CLUBE e tem acesso a todos os meus cursos e skills pelo preço de um. Se quiser o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.';
+/* Três fechos diferentes, sempre pela mesma ordem: CLUBE → seguir → MENTORIA. */
+const CTAS = [
+  ['cta', {fundo: 'rosa', a: 'Quer todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tem acesso a tudo (até 26/12).'}],
+  ['centro', {foto: 'tweed', fy: 30, esc: 40, a: 'Segue a Cátia Creator', b: 'Todos os dias, um tema para pensar e comentar.\n@catiacreator'}],
+  ['cta', {fundo: 'creme', a: 'Quer o meu acompanhamento para crescer no Instagram?', b: 'MENTORIA', c: 'e recebe os detalhes por mensagem.'}]
+];
+const FIM = '\n\nSegue a Cátia Creator para mais temas como este.\n\nComenta CLUBE e tem acesso a todos os meus cursos e skills pelo preço de um. Se quiser o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.';
 const CONF = 'Confirma os números na fonte antes de publicar (estão no painel «Temas para comentar»).';
 
 const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 'Temas · Tay · carta', GD = 'Temas · Tay · revista', GE = 'Temas · Bárbara · tese e moral';
@@ -29,23 +34,23 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['liso', {fundo: 'vermelho', a: 'A viragem:', b: '**A solidão fazia o contrário: pior saúde, pior memória, vida mais curta.** ->'}],
     ['dialogo', {foto: 'sofa-riso', fy: 40, a: 'Eu já cancelei jantar com amiga porque «tinha de gravar».', c: '**Sucesso sem ninguém para dividir é só cansaço.**'}],
     ['frase', {foto: 'eletrico-chuva', fy: 50, a: 'Liga hoje para alguém de quem gosta.\n**Não manda mensagem. Liga.**'}],
-    CTA
+    ...CTAS
   ]
 },
 {
   criador: 'Tay', id: 'ta2-ia-vaza', grupo: GA,
   nome: 'TA2 · O que você escreve na IA pode não ficar só entre vocês', origem: 'Temas para comentar · notícia de 10/12/2026',
   legenda: 'Metade das plataformas de IA gratuitas analisadas enviava o título das conversas para empresas de rastreio.\n\nA IA é uma ótima assistente. Mas não é o seu diário.' + FIM,
-  rever: [CONF, 'Falta o print da notícia no slide 4 (carrega-o na biblioteca como «Prova»).'],
+  rever: [CONF, 'Slide 4: pus a tua foto «secretaria cima». Há uma imagem gerada para este slide no teu Canva (portátil com conversa de IA, luz quente): https://www.canva.com/M/MAHdpH0JsrM — descarrega-a e carrega-a na biblioteca se a preferires.'],
   slides: [
     ['capa', {foto: 'computador', fy: 30, a: 'O que você escreve na IA pode não ficar só entre vocês.'}],
     ['liso', {fundo: 'castanho', a: 'Pesquisadores dos EUA analisaram 42 sites gratuitos de chat com IA.', b: 'O resultado saiu esta semana. ->'}],
     ['dialogo', {foto: 'telemovel-cama', fy: 45, a: '21 mandavam o título das conversas para empresas de rastreio.', c: '**E 9 enviavam o texto completo, palavra por palavra.**'}],
-    ['prova', {fundo: 'creme', a: 'Universidade Stony Brook, 10 de dezembro de 2026', b: 'Saúde, dinheiro, problemas de casal, dados de clientes. Tudo o que as pessoas escrevem.', p: 'Print da notícia da Stony Brook'}],
+    ['prova', {fundo: 'creme', foto: 'secretaria-cima', fy: 40, a: 'Universidade Stony Brook, 10 de dezembro de 2026', b: 'Saúde, dinheiro, problemas de casal, dados de clientes. Tudo o que as pessoas escrevem.'}],
     ['liso', {fundo: 'vermelho', a: 'O problema não é a IA.', b: '**É usar o primeiro site grátis que aparece.** ->'}],
     ['caixa', {foto: 'secretaria-noite', esc: 45, a: 'As minhas 3 regras:', b: 'só ferramentas de empresas conhecidas\nnunca nome completo, documentos ou senhas\nnunca dados de clientes', c: 'Guarda este post.'}],
     ['frase', {foto: 'maos-caderno', fy: 50, a: 'A IA é uma ótima assistente.\n**Mas não é o seu diário.**'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -61,7 +66,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['liso', {fundo: 'creme', a: 'Não é a IA que faz mal.', b: '**É entregar para ela a parte de pensar.** ->'}],
     ['dialogo', {foto: 'secretaria-cima', fy: 40, a: 'A minha regra:', c: 'a ideia é minha, o rascunho é meu.\n**A IA só entra para melhorar.**'}],
     ['frase', {foto: 'biblioteca-noite', fy: 50, a: 'A IA devia ser o seu segundo cérebro.\n**Não o primeiro.**'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -70,14 +75,14 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
   legenda: 'Metade dos artigos novos na internet já é escrita por IA. É por isso que o seu conteúdo precisa ter a sua cara.\n\nVocê percebe quando um texto foi feito por IA?' + FIM,
   rever: [CONF],
   slides: [
-    ['capa', {foto: 'retrato-noite', fy: 30, a: 'Metade da internet já não foi escrita por pessoas.'}],
+    ['capa', {foto: 'espelho', fy: 30, a: 'Metade da internet já não foi escrita por pessoas.'}],
     ['liso', {fundo: 'castanho', a: 'Um estudo analisou 65 mil artigos publicados desde 2020.', b: 'No fim de 2024, a IA passou os humanos. ->'}],
     ['dialogo', {foto: 'janela-chuva', fy: 45, a: 'E mais de metade do tráfego da internet já vem de robôs.', c: '**Tem quem chame isso de «internet morta»: robôs que escrevem para robôs.**'}],
     ['prova', {fundo: 'creme', foto: 'print-tempo-ecra', fy: 0, a: 'Quanto tempo você passa a ler coisas que ninguém escreveu?', b: 'Copia, cola, publica. Tudo soa igual.'}],
     ['liso', {fundo: 'vermelho', a: 'A viragem:', b: '**Quando tudo soa igual, quem tem cara e história ganha.** ->'}],
     ['dialogo', {foto: 'tripe-gravar', fy: 40, a: 'A sua cara. A sua voz. A sua história.', c: '**Isso a IA não copia.**'}],
     ['frase', {foto: 'canto-gravacao', fy: 50, a: 'Usa a IA para trabalhar.\n**Nunca para desaparecer.**'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -93,7 +98,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['liso', {fundo: 'vermelho', a: 'O mais pesado não são as tarefas.', b: '**É a lista que nunca sai da cabeça.** ->'}],
     ['dialogo', {foto: 'cafe-manha', fy: 40, a: 'A minha mãe fazia tudo e ainda pedia desculpa por estar cansada.', c: '**A gente cresceu achando isso normal. Não é.**'}],
     ['frase', {foto: 'sofa-domingo', fy: 50, a: 'Envia para quem divide a casa com você.\n**Sem dizer nada. Só envia.**'}],
-    CTA
+    ...CTAS
   ]
 },
 
@@ -113,7 +118,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['citacao', {fundo: 'vermelho', a: 'A solidão faz tão mal como fumar 15 cigarros por dia.', b: 'Alerta oficial do principal médico dos EUA, 2023'}],
     ['cinema', {foto: 'nata-balcao', fy: 50, esc: 10, a: 'Ver os stories de alguém não é estar com essa pessoa.'}],
     ['cinema', {foto: 'cafe-pb', fy: 50, esc: 10, a: 'Um café ao vivo por semana. Sem telefone na mesa.'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -129,7 +134,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['filme', {foto: 'biblioteca-noite', foto2: 'cafe-pb', fy: 50, fy2: 50, a: 'A gente já não vê filmes.', b: 'Ouve filmes enquanto rola o feed.'}],
     ['cinema', {foto: 'rua-hora-azul', fy: 50, esc: 10, a: 'Presente no corpo. Ausente na cabeça.'}],
     ['frase', {foto: 'quarto-manha', fy: 50, a: 'Um filme por semana com o telefone noutro lugar da casa.\n**Experimenta.**'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -146,7 +151,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['liso', {fundo: 'castanho', a: 'Na Noruega, os testes de raciocínio subiram até à geração de 1975.', b: 'Depois começaram a descer.'}],
     ['cinema', {foto: 'telemovel-cama', fy: 50, esc: 10, a: 'E a primeira a viciar na tela já adulta.'}],
     ['frase', {foto: 'flores-mercado', fy: 50, a: 'Qual é a sua «última vez» preferida?\n**Escreve nos comentários.**'}],
-    CTA
+    ...CTAS
   ]
 },
 
@@ -163,7 +168,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['dialogo', {foto: 'print-tempo-ecra', fy: 0, a: '373 pessoas passaram de 1h24 para 48 minutos por dia.', c: '**Melhor humor. Menos ansiedade. Melhor sono.**'}],
     ['lista', {fundo: 'branco', a: 'Tira as redes da primeira tela do telefone.\nDesliga as notificações de gostos.\nTelefone fora do quarto.\nCompra um despertador.', b: 'Testa durante 7 dias.'}],
     ['marca', {fundo: 'creme', a: '**O problema nunca foi a rede.** É abrir sem decidir abrir.'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -178,7 +183,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['citacao', {fundo: 'vermelho', a: 'Os números parecem mais exatos do que realmente são.', b: 'I-Min Lee, professora de Harvard, sobre o estudo'}],
     ['notas', {fundo: 'branco', a: 'Não é preciso contar minutos. A direção é que importa.', b: 'Qual é o seu ponto fraco?', c: 'Sono\nMovimento\nComida'}],
     ['marca', {fundo: 'creme', a: '**O sono é a primeira coisa que a gente corta** e a última que devia cortar.'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -192,7 +197,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['dialogo', {foto: 'biblioteca-classica', fy: 40, a: 'Não é falta de livros.', c: '**É que o livro compete com a tela. E perde.**'}],
     ['lista', {fundo: 'branco', a: 'Ler treina a atenção.\nA memória.\nO vocabulário.\nA empatia.', b: 'É o treino mais completo que existe.'}],
     ['marca', {fundo: 'creme', a: '**10 páginas por noite** são 12 livros por ano.'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -206,7 +211,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['dialogo', {foto: 'computador', fy: 40, a: 'O dado real é pior.', c: 'Em 2004, ficávamos 2 minutos e meio numa tela antes de mudar.\n**Hoje, cerca de 47 segundos.**'}],
     ['lista', {fundo: 'branco', a: 'Uma coisa de cada vez durante 25 minutos.\nTelefone noutro lugar da casa.\nUma aba aberta, não dez.', b: 'O que se treina também se destreina.'}],
     ['marca', {fundo: 'creme', a: '**A atenção não se perdeu.** A gente treinou o contrário.'}],
-    CTA
+    ...CTAS
   ]
 },
 
@@ -218,13 +223,13 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
   legenda: 'Um vírus que a maioria dos adultos tem pode estar ligado ao Alzheimer. Ligado não é causa, mas vale a pena saber.\n\nVocê sabia desta ligação?' + FIM,
   rever: [CONF, 'Deixa claro que é uma associação, não uma causa.'],
   slides: [
-    ['capa', {foto: 'retrato-noite', fy: 30, a: 'Um vírus que quase todo mundo tem foi ligado ao Alzheimer.'}],
+    ['capa', {foto: 'selfie', fy: 30, a: 'Um vírus que quase todo mundo tem foi ligado ao Alzheimer.'}],
     ['revista', {fundo: 'creme', foto: 'biblioteca-noite', fy: 50, a: '48% mais chance.', b: 'Uma análise de 11 estudos encontrou mais demência em quem tem o vírus da herpes labial.', c: 'A maioria dos adultos tem este vírus.'}],
     ['revista', {fundo: 'creme', a: 'Ligado não quer dizer causa.', b: 'Quer dizer que aparecem juntos mais vezes do que o acaso explica.', c: 'Ainda não se sabe se tratar o vírus protege o cérebro.'}],
     ['dialogo', {foto: 'maos-caderno', fy: 40, a: 'O vírus fica escondido no corpo a vida toda.', c: '**E pode acordar com stress e imunidade baixa.**'}],
     ['revista', {fundo: 'rosa', a: 'O que já protege o cérebro', b: 'Dormir bem. Mexer o corpo. Cuidar dos dentes. Ter gente por perto.', c: 'Sem pânico. Com informação.'}],
     ['frase', {foto: 'alfama-tarde', fy: 50, a: 'Envia a quem tem sempre «aquela ferida» na boca.'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -239,7 +244,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['revista', {fundo: 'creme', a: '2. A dieta da insulina', b: 'Corta o que faz a insulina disparar: açúcar, farinha branca e ultraprocessados.', c: 'Menos picos, menos fome.'}],
     ['liso', {fundo: 'vermelho', a: 'Não é «só fechar a boca».', b: '**O corpo muda, e a comida tem de mudar com ele.**'}],
     ['frase', {foto: 'flores-mercado', fy: 50, a: 'Envia a uma mulher de 40+ de quem gosta.'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -253,7 +258,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['revista', {fundo: 'creme', foto: 'genz-sala-aula', fy: 50, a: 'Brasil e Portugal: telefone fora da sala de aula.', b: 'Leis e medidas de 2025.', c: 'França e Países Baixos também apertaram as regras.'}],
     ['liso', {fundo: 'castanho', a: 'Os pais sozinhos não conseguem dizer não.', b: '**Quando é para todos, deixa de ser castigo.**'}],
     ['revista', {fundo: 'rosa', a: 'Mas proibir não ensina.', b: 'Alguém vai ter de ensinar estas crianças a usar as redes quando fizerem 16.', c: 'Concorda com a proibição? Sim ou não.'}],
-    CTA
+    ...CTAS
   ]
 },
 
@@ -270,7 +275,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['frase', {foto: 'biblioteca-classica', fy: 50, esc: 40, a: 'Durante décadas, a curva era outra: felizes em jovens, crise no meio da vida.\n**Agora começa lá em baixo.**'}],
     ['justificado', {fundo: 'creme', a: 'O que eu penso', b: 'Não é a geração que é fraca. É **estar sozinha no meio de tanta gente**, a comparar a vida o dia inteiro.'}],
     ['aspas', {fundo: 'bordo', a: 'Se tem alguém de 20 anos em casa, **pergunta como está.** E ouve a resposta até ao fim.', b: 'Cátia Creator'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -284,7 +289,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['frase', {foto: 'cafe-manha', fy: 50, esc: 40, a: 'Nas redes parece pão caseiro, vestido florido e calma.\n**Na vida real, é outra coisa.**'}],
     ['justificado', {fundo: 'creme', a: 'O que eu penso', b: 'Não é vontade de voltar aos anos 50. **É cansaço.** E o vídeo bonito esconde o que não aparece: dinheiro, independência e o que acontece se o casamento acabar.'}],
     ['aspas', {fundo: 'bordo', a: 'Quem escolhe ficar em casa merece todo o respeito. **A questão é ser escolha, não fuga.**', b: 'Cátia Creator'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -298,7 +303,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['frase', {foto: 'campo-dourado', fy: 50, esc: 40, a: 'Eu brincava na rua até escurecer.\n**E ninguém achava perigoso.**'}],
     ['justificado', {fundo: 'creme', a: 'O que eu penso', b: 'Hoje uma criança não pode ir sozinha à padaria, mas pode ficar sozinha num quarto **com a internet inteira.** Há quem discorde dos números. Mas basta olhar para um jantar de família.'}],
     ['aspas', {fundo: 'bordo', a: 'Smartphone só aos 14. Redes aos 16. Escola sem telefone. **Mais brincadeira livre.**', b: 'As 4 regras de Jonathan Haidt'}],
-    CTA
+    ...CTAS
   ]
 },
 {
@@ -312,7 +317,7 @@ const GA = 'Temas · Tay · capa com foto', GB = 'Temas · Tay · cinema', GC = 
     ['frase', {foto: 'livraria', fy: 50, esc: 40, a: 'Thoreau escreveu «brain rot» em 1854, no livro «Walden».\n**Já se queixava das ideias fáceis.**'}],
     ['justificado', {fundo: 'creme', a: 'O que eu penso', b: 'Fomos nós que escolhemos esta palavra. Todo mundo sabe, todo mundo sente, **e continua no feed.** Eu estou no mesmo barco.'}],
     ['aspas', {fundo: 'bordo', a: 'Uma coisa longa por dia: **um capítulo, um podcast inteiro, uma conversa sem telefone.**', b: 'O antídoto'}],
-    CTA
+    ...CTAS
   ]
 }
 );
