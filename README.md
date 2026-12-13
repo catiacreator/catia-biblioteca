@@ -31,3 +31,4 @@ Arquivo de publicações de referência do @catiacreator: texto de cada slide, m
 | Pesquisa | Data | Conteúdo |
 |---|---|---|
 | [Low ticket: o guia completo](pesquisas/low-ticket-guia-completo.md) | 2026-12-13 | Referências, estratégia, funis, tipos, ideias por nicho, entrega, IVA em Portugal e erros comuns |
+| [A Bíblia do Low Ticket](pesquisas/biblia-do-low-ticket.md) | 2026-12-13 | Manual completo em 20 livros: matemática, ideias, oferta, criação, esteira, página, checkout, orgânico, criativos, Meta Ads, entrega, pós-venda, métricas, lei e IVA em Portugal, plano de 30 dias e prompts |
