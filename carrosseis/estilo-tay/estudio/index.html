@@ -1686,7 +1686,7 @@ $('#filtroBtn').setAttribute('aria-pressed', filtroOn); $('#filtroBtn').textCont
 loadLocal();
 renderAll();
 ro.observe($('#bigFrame'));
-const v0 = location.hash.slice(1); if (['prontos','publicados','roteiro','biblioteca','guia'].includes(v0)) showView(v0);
+const v0 = location.hash.slice(1); showView(['prontos','publicados','roteiro','criar','biblioteca','guia'].includes(v0) ? v0 : 'prontos');
 $('#saveInfo').textContent = 'Exemplo aberto · guarda-se quando editares';
 window.addEventListener('beforeunload', flushSave);
 
