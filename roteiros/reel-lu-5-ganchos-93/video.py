@@ -158,7 +158,7 @@ S7 = f"""<div class="sc" style="background:{RD}">
   <div class="fg"><div style="position:absolute;left:0;right:0;top:396px;text-align:center;padding:0 22px;">
     <div data-a="up" data-i=".6" style="font-family:{G};font-weight:900;font-size:22px;line-height:1.05;letter-spacing:-.6px;color:{CR};text-transform:uppercase;">Aprende a criar conteúdo da forma certa</div>
     <div data-box data-a="pop" data-i="1.1" style="margin:16px auto 0;display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 10px 8px 8px;position:relative;">
-      <div style="width:34px;height:34px;border-radius:50%;background:{R};box-shadow:0 0 0 2px {BU};"></div>
+      <img src="avatar.jpg" style="width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px {BU};">
       <div style="text-align:left;font-family:{G};"><div style="font-weight:800;font-size:13px;color:#111;">catiacreator</div><div style="font-size:10px;color:#666;">criação de conteúdo</div></div>
       <div id="follow" style="margin-left:8px;font-family:{G};font-weight:800;font-size:12px;padding:7px 12px;border-radius:9px;background:#0095F6;color:#fff;">Seguir</div>
       <div id="cursor" style="position:absolute;right:-4px;top:22px;font-size:26px;opacity:0;">👆</div></div></div>
