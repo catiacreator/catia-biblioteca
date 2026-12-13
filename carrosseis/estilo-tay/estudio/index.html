@@ -161,9 +161,9 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .hw{font-family:'Homemade Apple',cursive;font-weight:400}
 @font-face{font-family:'Advercase';src:url('fonts/Advercase.woff2') format('woff2'),url('fonts/Advercase.otf') format('opentype'),url('fonts/Advercase.ttf') format('truetype');font-display:block}
 .slide .pt.adv{font-family:'Advercase',Poppins,sans-serif}
-.slide .clx{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:#141414;line-height:1.22;letter-spacing:-.1px;text-align:center}
-.slide .clx span.bx{background:#FFFFFF;padding:1px 9px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.slide .clx .hl{font-style:italic;color:#141414 !important}
+.slide .clx{font-family:'Advercase',Poppins,sans-serif;font-weight:800;text-transform:uppercase;color:#141414;line-height:1.16;letter-spacing:-.2px;text-align:center}
+.slide .clx span.bx{background:#FFFFFF;padding:2px 9px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.slide .clx .hl{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;text-transform:none;font-size:1.32em;letter-spacing:0;color:#141414 !important}
 .slide .nt1{font-family:Poppins,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:-.3px}
 .slide .nt2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;line-height:.95}
 .slide .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffffff88;font-size:13px}
@@ -533,12 +533,12 @@ const ESTILOS = [
 ];
 
 const ICON3D = {
- whatsapp: `<svg viewBox="0 0 120 124" width="118" height="122" style="filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))"><defs><radialGradient id="wg" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#7BFF95"/><stop offset=".55" stop-color="#2BD24B"/><stop offset="1" stop-color="#169C33"/></radialGradient></defs>
+ whatsapp: `<svg viewBox="0 0 120 124" width="100" height="104" style="filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))"><defs><radialGradient id="wg" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#7BFF95"/><stop offset=".55" stop-color="#2BD24B"/><stop offset="1" stop-color="#169C33"/></radialGradient></defs>
   <circle cx="60" cy="66" r="54" fill="#0F7A28"/><circle cx="60" cy="58" r="54" fill="url(#wg)"/>
   <path d="M60 22a36 36 0 0 0-31 54.5L24 94l18.2-4.8A36 36 0 1 0 60 22z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
   <path d="M47 44c1.6-2.4 4-2.2 5.2.1l3.2 6.4c.7 1.4.3 3-1 4.1l-2 1.7c1.9 4.4 5.6 8.2 10.2 10.2l1.7-2c1.1-1.3 2.7-1.7 4.1-1l6.4 3.2c2.3 1.2 2.5 3.6.1 5.2-3.2 2.2-7.6 3.1-12.4.8-8.3-4-14.8-10.5-18.8-18.8-2.3-4.8-1.4-9.2.8-12.4z" fill="#fff"/>
   <ellipse cx="44" cy="22" rx="26" ry="9" fill="#fff" opacity=".28"/></svg>`,
- instagram: `<svg viewBox="0 0 120 124" width="118" height="122" style="filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))"><defs><radialGradient id="ig" cx="25%" cy="105%" r="130%"><stop offset="0" stop-color="#FFDD6E"/><stop offset=".22" stop-color="#FF8A3D"/><stop offset=".48" stop-color="#F0306A"/><stop offset=".72" stop-color="#C02FA0"/><stop offset="1" stop-color="#5B4BE0"/></radialGradient></defs>
+ instagram: `<svg viewBox="0 0 120 124" width="100" height="104" style="filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))"><defs><radialGradient id="ig" cx="25%" cy="105%" r="130%"><stop offset="0" stop-color="#FFDD6E"/><stop offset=".22" stop-color="#FF8A3D"/><stop offset=".48" stop-color="#F0306A"/><stop offset=".72" stop-color="#C02FA0"/><stop offset="1" stop-color="#5B4BE0"/></radialGradient></defs>
   <rect x="6" y="14" width="108" height="108" rx="30" fill="#8E1F5E"/><rect x="6" y="6" width="108" height="108" rx="30" fill="url(#ig)"/>
   <rect x="30" y="30" width="60" height="60" rx="18" fill="none" stroke="#fff" stroke-width="7"/><circle cx="60" cy="60" r="14" fill="none" stroke="#fff" stroke-width="7"/><circle cx="77.5" cy="42.5" r="4.6" fill="#fff"/>
   <ellipse cx="46" cy="18" rx="30" ry="8" fill="#fff" opacity=".25"/></svg>`
@@ -828,9 +828,11 @@ function slideHTML(s) {
       break; }
     case 'cleice': {
       const ic = s.c ? (ICON3D[s.c.trim().toLowerCase()] || `<div style="font-size:84px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">${esc(s.c)}</div>`) : '';
-      const n = (s.a || '').length, fs = Math.max(17, 31 * fit(s.a, 40));
-      h = bgp() + blk((s.a ? `<p class="clx" data-f="a" style="font-size:${fs}px"><span class="bx">${fmt(s.a)}</span></p>` : '')
-        + (ic ? `<div data-f="c" style="display:flex;justify-content:center;margin-top:14px">${ic}</div>` : ''), `left:${n > 60 ? 26 : 44}px;right:${n > 60 ? 26 : 44}px;${ic ? 'bottom:36px' : 'bottom:64px'}`);
+      const n = (s.a || '').length, cv = !!ic, fs = cv ? 31 * fit(s.a, 48) : Math.max(14, 23 * fit(s.a, 45));
+      const tx = s.a ? `<p class="clx" data-f="a" style="font-size:${fs}px"><span class="bx">${fmt(s.a)}</span></p>` : '';
+      h = bgp() + (cv
+        ? blk(`<div data-f="c" style="display:flex;justify-content:center;margin-bottom:12px">${ic}</div>` + tx, 'left:22px;right:22px;bottom:24px')
+        : blk(tx, `left:${n > 60 ? 22 : 36}px;right:${n > 60 ? 22 : 36}px;top:54%;transform:translateY(-50%)`));
       break; }
     case 'pontos':
     case 'pontostexto': {
