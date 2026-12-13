@@ -159,6 +159,11 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .ptx{font-family:Poppins,sans-serif;font-weight:400;line-height:1.45}
 .slide .ptx .hl{font-weight:600}
 .slide .hw{font-family:'Homemade Apple',cursive;font-weight:400}
+@font-face{font-family:'Advercase';src:url('fonts/Advercase.woff2') format('woff2'),url('fonts/Advercase.otf') format('opentype'),url('fonts/Advercase.ttf') format('truetype');font-display:block}
+.slide .pt.adv{font-family:'Advercase',Poppins,sans-serif}
+.slide .clx{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:#141414;line-height:1.22;letter-spacing:-.1px;text-align:center}
+.slide .clx span.bx{background:#FFFFFF;padding:1px 9px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.slide .clx .hl{font-style:italic;color:#141414 !important}
 .slide .nt1{font-family:Poppins,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:-.3px}
 .slide .nt2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;line-height:.95}
 .slide .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffffff88;font-size:13px}
@@ -447,6 +452,7 @@ dialog::backdrop{background:#1a0e09aa}
 <script src="prontos-kenia.js"></script>
 <script src="prontos-grao.js"></script>
 <script src="prontos-ecras.js"></script>
+<script src="prontos-cleice.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -515,14 +521,28 @@ const L = {
  nota:   {n:'Capa «guarda este post»', foto:1, a:'Título em maiúsculas', b:'Palavra grande em itálico (opcional)', c:'Linha pequena (opcional)', h:'Foto tua, nota à mão «guarda este post» com pionés, título em maiúsculas e uma palavra grande em itálico.'},
  pontos: {n:'Capa de pontos', fundo:1, a:'Título (a **palavra** fica a vermelho no branco, a amarelo no bordô)', c:'Emoji', h:'Fundo com pontinhos, um emoji em cima e título serifado grande. Usa fundo Branco ou Bordô.'},
  pontostexto:{n:'Texto em pontos', fundo:1, a:'Título (**palavra** destacada)', b:'Texto (opcional, **negrito**)', c:'Emoji (opcional)', h:'O mesmo fundo com pontinhos para os slides de dentro: título serifado e texto pequeno.'},
+ cleice: {n:'Foto única (Cleice)', foto:1, a:'Texto na caixa branca (**palavra** em itálico)', c:'Ícone 3D: instagram, whatsapp ou um emoji (opcional, só na capa)', h:'Uma só foto tua para o carrossel todo, como a Cleice: texto preto em caixa branca e, na capa, o logo do Instagram ou do WhatsApp em 3D.'},
  cta:    {n:'Palavra-chave', fundo:1, a:'Frase antes', b:'PALAVRA', c:'O que a pessoa recebe', h:'Último slide: "Comenta PALAVRA". Dá muitos mais comentários do que "link na bio".'}
 };
 const ESTILOS = [
  {n:'Capa com foto (Tay)', g:'Modelados da Tay', d:'Foto tua quente a toda a página e título a amarelo manteiga em baixo, como em «O Claude faz os meus carrosséis no Canva». É sempre a capa dos carrosséis da Tay; lá dentro podes usar qualquer slide.', ls:['capa','dialogo','frase','liso','citacao','prova','caixa','cinema','revista','centro','notas','lista','marca','filme','cta']},
  {n:'Capa «guarda este post»', ex:'l-01-definicoes', d:'Como em «Não publiques mais nada sem mexer nestas 7 definições»: foto tua, nota à mão com pionés, título em maiúsculas e uma palavra grande em itálico. Lá dentro, os slides do estilo Tay.', ls:['nota','dialogo','liso','prova','caixa','cta']},
+ {n:'Foto única (Cleice)', ex:'cl03-bloquear-alguem-no-whats', d:'Como nos carrosséis da Cleice: uma só foto tua para o carrossel todo, texto preto em caixa branca e, na capa, o logo do Instagram ou do WhatsApp em 3D.', ls:['cleice','prova','cta']},
  {n:'Pontos claros', ex:'z1-larguei', d:'Como em «O Instagram de antigamente é o que agora te destaca»: fundo branco com pontinhos, um emoji e título serifado preto com uma palavra a vermelho.', ls:['pontos','pontostexto','cta']},
  {n:'Pontos bordô', ex:'i1-nao-precisas', d:'Como em «Repete-te: é assim que te reconhecem no Instagram»: fundo bordô com pontinhos, um emoji e título serifado creme com uma palavra a amarelo.', ls:['pontos','pontostexto','cta']},
 ];
+
+const ICON3D = {
+ whatsapp: `<svg viewBox="0 0 120 124" width="118" height="122" style="filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))"><defs><radialGradient id="wg" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#7BFF95"/><stop offset=".55" stop-color="#2BD24B"/><stop offset="1" stop-color="#169C33"/></radialGradient></defs>
+  <circle cx="60" cy="66" r="54" fill="#0F7A28"/><circle cx="60" cy="58" r="54" fill="url(#wg)"/>
+  <path d="M60 22a36 36 0 0 0-31 54.5L24 94l18.2-4.8A36 36 0 1 0 60 22z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M47 44c1.6-2.4 4-2.2 5.2.1l3.2 6.4c.7 1.4.3 3-1 4.1l-2 1.7c1.9 4.4 5.6 8.2 10.2 10.2l1.7-2c1.1-1.3 2.7-1.7 4.1-1l6.4 3.2c2.3 1.2 2.5 3.6.1 5.2-3.2 2.2-7.6 3.1-12.4.8-8.3-4-14.8-10.5-18.8-18.8-2.3-4.8-1.4-9.2.8-12.4z" fill="#fff"/>
+  <ellipse cx="44" cy="22" rx="26" ry="9" fill="#fff" opacity=".28"/></svg>`,
+ instagram: `<svg viewBox="0 0 120 124" width="118" height="122" style="filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))"><defs><radialGradient id="ig" cx="25%" cy="105%" r="130%"><stop offset="0" stop-color="#FFDD6E"/><stop offset=".22" stop-color="#FF8A3D"/><stop offset=".48" stop-color="#F0306A"/><stop offset=".72" stop-color="#C02FA0"/><stop offset="1" stop-color="#5B4BE0"/></radialGradient></defs>
+  <rect x="6" y="14" width="108" height="108" rx="30" fill="#8E1F5E"/><rect x="6" y="6" width="108" height="108" rx="30" fill="url(#ig)"/>
+  <rect x="30" y="30" width="60" height="60" rx="18" fill="none" stroke="#fff" stroke-width="7"/><circle cx="60" cy="60" r="14" fill="none" stroke="#fff" stroke-width="7"/><circle cx="77.5" cy="42.5" r="4.6" fill="#fff"/>
+  <ellipse cx="46" cy="18" rx="30" ry="8" fill="#fff" opacity=".25"/></svg>`
+};
 const exOf = e => (window.PRONTOS || []).find(p => e.ex ? p.id === e.ex : p.grupo === e.g);
 const SOLID = {pontos:1, pontostexto:1, zineliso:1, liso:1, citacao:1, prova:1, cta:1, notas:1, lista:1, marca:1, justificado:1, aspas:1};
 
@@ -806,6 +826,12 @@ function slideHTML(s) {
           + (s.b ? `<p class="nt2" data-f="b" style="color:#FFF1DA;font-size:${44 * fit(s.b, 14)}px;margin-top:2px">${esc(s.b)}</p>` : '')
           + (s.c ? `<p data-f="c" style="color:#FFFFFF;font-size:9.5px;margin-top:6px;opacity:.9">${esc(s.c)}</p>` : ''), 'left:26px;right:26px;bottom:34px;text-align:center');
       break; }
+    case 'cleice': {
+      const ic = s.c ? (ICON3D[s.c.trim().toLowerCase()] || `<div style="font-size:84px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">${esc(s.c)}</div>`) : '';
+      const n = (s.a || '').length, fs = Math.max(17, 31 * fit(s.a, 40));
+      h = bgp() + blk((s.a ? `<p class="clx" data-f="a" style="font-size:${fs}px"><span class="bx">${fmt(s.a)}</span></p>` : '')
+        + (ic ? `<div data-f="c" style="display:flex;justify-content:center;margin-top:14px">${ic}</div>` : ''), `left:${n > 60 ? 26 : 44}px;right:${n > 60 ? 26 : 44}px;${ic ? 'bottom:36px' : 'bottom:64px'}`);
+      break; }
     case 'pontos':
     case 'pontostexto': {
       const dk = !!DARK[s.fundo]; bg = `${s.fundo === 'bordo' ? '#6B1B23' : s.fundo === 'branco' ? '#FCFBF8' : BG[s.fundo]} radial-gradient(${dk ? 'rgba(255,255,255,.13)' : 'rgba(0,0,0,.16)'} 1px, transparent 1.4px) 0 0/13px 13px`;
@@ -813,11 +839,11 @@ function slideHTML(s) {
       const tag = `<p style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:8.5px;color:${tc};opacity:.75;font-family:'Instrument Serif',Georgia,serif;letter-spacing:.2px">@catiacreator</p>`;
       if (s.l === 'pontos') {
         h = hlCss(ac) + blk((s.c ? `<div data-f="c" style="font-size:50px;line-height:1;margin-bottom:18px">${esc(s.c)}</div>` : '')
-          + (s.a ? `<p class="pt" data-f="a" style="color:${tc};font-size:${31 * fit(s.a, 40)}px">${fmt(s.a)}</p>` : ''), 'left:34px;right:34px;top:50%;transform:translateY(-50%);text-align:center') + tag;
+          + (s.a ? `<p class="pt${s.fundo === 'bordo' ? ' adv' : ''}" data-f="a" style="color:${tc};font-size:${31 * fit(s.a, 40)}px">${fmt(s.a)}</p>` : ''), 'left:34px;right:34px;top:50%;transform:translateY(-50%);text-align:center') + tag;
       } else {
         const L2 = (s.a || '').length + (s.b || '').length;
         h = hlCss(ac) + blk((s.c ? `<div data-f="c" style="font-size:30px;line-height:1;margin-bottom:14px">${esc(s.c)}</div>` : '')
-          + (s.a ? `<p class="pt" data-f="a" style="color:${tc};font-size:${(s.b ? 22 : 27) * fit(s.a, s.b ? 60 : 70)}px">${fmt(s.a)}</p>` : '')
+          + (s.a ? `<p class="pt${s.fundo === 'bordo' ? ' adv' : ''}" data-f="a" style="color:${tc};font-size:${(s.b ? 22 : 27) * fit(s.a, s.b ? 60 : 70)}px">${fmt(s.a)}</p>` : '')
           + (s.b ? `<p class="ptx" data-f="b" style="color:${tc};font-size:${14.5 * fit(s.b, 160)}px;margin-top:18px;opacity:.92">${fmt(s.b)}</p>` : ''), `left:42px;right:${L2 > 150 ? 42 : 70}px;top:50%;transform:translateY(-50%)`) + tag;
       }
       break; }
