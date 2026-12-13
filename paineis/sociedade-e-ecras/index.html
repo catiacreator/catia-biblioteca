@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temas para comentar</title>
+<meta name="claude:search" content="Painel de conteúdo com 20 temas para comentar: estudos recentes, pesquisas de universidades e assuntos em alta sobre telas, saúde, relações, maternidade e IA. Cada tema tem um carrossel slide a slide e um roteiro de reel, com legenda, fontes e botões para copiar e marcar como feito. Parece um caderno de produção em papel branco com letra manuscrita azul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#101622);--card:light-dark(#ffffff,#18202f);--ink:light-dark(#1b2a4a,#e6ebf5);--soft:light-dark(#5b6782,#9aa6bf);--line:light-dark(#e4e1d9,#2a3346);--acc:light-dark(#d8432b,#ff7a5c);--photo:light-dark(#1b2a4a,#0b0f18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.hand{font-family:Caveat,"Segoe Print",cursive;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(32px,4vw,44px)}
+p{margin:0 0 10px}
+header .lead{max-width:64ch;font-size:17px;margin-top:12px}
+.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
+.style{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.style .hand{font-size:30px;color:var(--acc)}
+.style ul{margin:8px 0 0;padding-left:18px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+nav .scroll{display:flex;gap:8px;padding:10px max(5vw,16px);align-items:center}
+nav a,button{font:500 14px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center}
+nav a.done{opacity:.55;text-decoration:line-through}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.prog{margin-top:16px;font-size:15px;color:var(--soft)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px;max-width:420px}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+section.tema{border-top:1px solid var(--line)}
+.n{font-family:Caveat,cursive;font-size:28px;color:var(--acc)}
+.pill{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin-left:8px;color:var(--soft);vertical-align:middle}
+.pill.hot{border-color:var(--acc);color:var(--acc)}
+.why{color:var(--soft);max-width:72ch;margin-top:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px;margin-top:20px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.colhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.colhead .hand{font-size:28px}
+.tag{font-size:13px;color:var(--soft)}
+label.chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:44px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.slides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.slide{flex:0 0 min(78%,230px);scroll-snap-align:start;aspect-ratio:3/4;border-radius:10px;background:var(--photo);color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.55))}
+.slide>*{position:relative}
+.slide .num{position:absolute;top:10px;left:12px;font-size:13px;opacity:.8}
+.slide .foto{position:absolute;top:10px;right:12px;font-size:12px;background:rgba(255,255,255,.16);padding:2px 8px;border-radius:99px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slide .a{font-family:Caveat,cursive;font-size:25px;line-height:1.1;font-weight:700}
+.slide .b{font-size:13px;margin-top:6px;opacity:.9}
+.slide.last{background:#fff;color:#1b2a4a;border:1px solid var(--line)}
+.slide.last::before{display:none}
+.slidenav{display:flex;gap:8px;margin-top:8px}
+.script{display:grid;gap:10px}
+.beat{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;border-top:1px dashed var(--line);padding-top:10px}
+.beat:first-child{border-top:0;padding-top:0}
+.beat .t{font-size:13px;color:var(--acc);font-weight:600}
+.beat .k{font-size:13px;color:var(--soft);display:block}
+.cap{margin-top:14px;background:var(--bg);border-radius:10px;padding:12px;font-size:15px;white-space:pre-line}
+.src{margin-top:12px;font-size:13px;color:var(--soft)}
+.src b{color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hidden{display:none}
+.flab{font-size:14px;color:var(--soft);margin-top:20px}
+footer{color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>Temas para comentar</h1>
+<p class="lead">20 temas: estudos recentes, pesquisas de universidades e assuntos em alta. Cada um tem um <b>carrossel no estilo da Tay</b> e um <b>reel no estilo da Bárbara</b>, prontos para comentares com a tua opinião. Marca o que já fizeste e o painel guarda neste navegador.</p>
+<div class="styles">
+<div class="style"><div class="hand">Carrossel · estilo Tay</div>
+<ul>
+<li>Uma foto a toda a página por slide, com a frase por cima (molde do <code>tay.py</code>: <code>foto</code>, <code>a</code> e <code>b</code>).</li>
+<li>Uma ideia por slide, frases curtas e um subtítulo opcional.</li>
+<li>Na capa, só o título. No último slide, «Guarda para mais tarde · Segue Cátia Creator».</li>
+<li>As fotos indicadas são da tua biblioteca. Onde diz «nova», ainda falta a foto.</li>
+</ul></div>
+<div class="style"><div class="hand">Reel · estilo Bárbara</div>
+<ul>
+<li>Comenta comportamentos, não notícias. O estudo é só o ponto de partida.</li>
+<li>O dado vem primeiro, curto e com cuidado (10 a 20 s). Depois, dois terços de opinião firme na primeira pessoa.</li>
+<li>Uma ressalva justa, e põe-te dentro da cena.</li>
+<li>Acaba com uma pergunta sobre a vida de quem vê. Uns 60 s, a falar para a câmara.</li>
+</ul></div>
+<div class="style"><div class="hand">Português para os dois lados</div>
+<ul>
+<li>Só palavras que funcionam no Brasil e em Portugal: <b>telefone</b>, <b>tela</b>, <b>crianças</b>, <b>pesquisa</b>, <b>dado</b>.</li>
+<li>Fica de fora: telemóvel, celular, ecrã, miúdos, rapariga, inquérito, facto/fato.</li>
+<li>Sem «estás a ver» nem «está vendo»: presente simples («vê», «pega»).</li>
+<li>No fim, «Comenta:» em vez de «conta-me» ou «me conta».</li>
+</ul></div>
+</div>
+<p class="flab">Tema</p>
+<div class="filters" role="group" aria-label="Filtrar por tema">
+<button id="c-all" aria-pressed="true" data-c="all">Todos</button>
+<button id="c-alta" aria-pressed="false" data-c="alta">Em alta e estudos novos</button>
+<button id="c-telas" aria-pressed="false" data-c="telas">Telas e cérebro</button>
+</div>
+<p class="flab">Estado</p>
+<div class="filters" role="group" aria-label="Filtrar por estado">
+<button id="f-all" aria-pressed="true" data-f="all">Todos</button>
+<button id="f-todo" aria-pressed="false" data-f="todo">Por fazer</button>
+<button id="f-done" aria-pressed="false" data-f="done">Feitos</button>
+</div>
+<div class="prog"><span id="progtxt">0 de 40 peças feitas</span><div class="bar"><i id="progbar"></i></div></div>
+</div>
+</header>
+<nav aria-label="Temas"><div class="scroll" id="nav"></div></nav>
+<main id="temas"></main>
+<footer class="band"><div class="wrap">
+<p>Os números foram tirados de reportagens e estudos encontrados na pesquisa de 13 de dezembro de 2026. Antes de publicar, confirma cada número na fonte original, sobretudo os marcados «confirmar».</p>
+<p>O estilo da Bárbara vem da análise dos 38 reels dela (conversa BT). O da Tay vem do molde de carrossel do <code>tay.py</code> (conversa T).</p>
+</div></footer>
+
+<script>
+{
+const T=[
+/* ---------- EM ALTA E ESTUDOS NOVOS ---------- */
+{id:"jovens-bem-estar",cat:"alta",quando:"dez. 2026",nome:"Jovens infelizes",titulo:"Os 20 anos já não são a melhor fase da vida",porque:"Estudo de dezembro com 92 países. Vira do avesso a ideia de que «juventude é felicidade» e fala com pais e jovens ao mesmo tempo.",
+car:[
+["genz-banco","Os jovens de 18 a 25 anos têm o pior bem-estar psicológico de todas as idades.","Pior que o das pessoas de meia-idade."],
+["nova: mapa-múndi","Mais de 53 mil pessoas, em 92 países.","Pesquisa publicada em dezembro de 2026."],
+["biblioteca-classica","Durante décadas, a curva era outra:","felizes em jovens, crise aos 40 e 50, felizes outra vez na velhice."],
+["genz-quarto","Agora a curva começa lá em baixo.","Os 20 anos viraram a fase mais difícil."],
+["telemovel-cama","Pressão para dar certo. Comparação o dia inteiro.","E pouca gente de verdade por perto."],
+["alfama-tarde","Não é frescura.","É uma geração a pedir ajuda com os números."],
+["retrato-noite","Se tem alguém de 20 anos em casa:","pergunta como está. E ouve a resposta até ao fim."]],
+carLeg:"Durante décadas, a juventude era a fase mais feliz da vida. Uma pesquisa com 92 países diz que isso mudou.\n\nComo foram os teus 20 anos?",
+reel:[
+["0–4 s","Gancho","«Aproveita, que essa é a melhor fase da vida.» Todo mundo já ouviu isso aos 20 anos. Pois a ciência diz que deixou de ser verdade."],
+["4–18 s","Dado","Uma pesquisa publicada agora em dezembro, com mais de 53 mil pessoas em 92 países, mostra que quem tem entre 18 e 25 anos tem o pior bem-estar psicológico de todas as idades. Pior que quem está na crise dos 40."],
+["18–46 s","Opinião","E eu não acho que isso seja frescura. Eu lembro dos meus 20 anos: tinha pouco dinheiro, mas tinha amigos na rua e ninguém para me comparar o dia inteiro. Hoje, um jovem acorda e a primeira coisa que vê é a vida perfeita de outra pessoa. Para mim, o problema não é a geração ser fraca. É estar sozinha no meio de tanta gente."],
+["46–52 s","Ressalva","Claro que cada país é um caso, e uma pesquisa não explica tudo."],
+["52–60 s","Pergunta","Mas comenta: os teus 20 anos foram a melhor fase ou a mais difícil?"]],
+reelLeg:"não é frescura. é um pedido de ajuda.",
+fontes:"Estudo internacional publicado na revista Social Indicators Research (dez. 2026), com mais de 53 mil participantes em 92 países, citado pela Gazeta do Povo a 13/12/2026. Confirmar no artigo original."},
+
+{id:"ia-vaza",cat:"alta",quando:"10 dez. 2026",nome:"IA que vaza conversas",titulo:"O que você escreve na IA pode não ficar só entre vocês",porque:"Notícia desta semana e do teu nicho. Mostra autoridade em IA e gera muitos «salvei».",
+car:[
+["telemovel-cama","Metade dos sites de IA testados enviava o título das conversas para empresas de rastreio.","Pesquisa de 10 de dezembro."],
+["nova: tela de chat","Pesquisadores dos EUA analisaram 42 plataformas gratuitas de chat com IA.","21 mandavam os títulos para fora."],
+["print-tempo-ecra","E 9 enviavam o texto completo do que as pessoas escreviam.","Palavra por palavra."],
+["retrato-noite","Pensa no que já escreveu numa IA:","saúde, dinheiro, problemas de casal, trabalho."],
+["chiado","Regra 1: só use ferramentas de empresas conhecidas.","Desconfie de sites de IA grátis sem nome."],
+["nata-balcao","Regra 2: nunca escreva dados pessoais.","Nome completo, documentos, senhas, dados de clientes."],
+["alfama-tarde","A IA é uma ótima assistente.","Mas não é o teu diário."]],
+carLeg:"Metade das plataformas de IA analisadas enviava o título das conversas para empresas de rastreio. Algumas mandavam o texto completo.\n\nGuarda as 2 regras e envia a quem usa IA para tudo.",
+reel:[
+["0–4 s","Gancho","«Eu conto tudo para o ChatGPT.» Foi o que uma amiga falou, brincando. Hoje eu mandei esta notícia para ela."],
+["4–18 s","Dado","Pesquisadores da Universidade Stony Brook, nos Estados Unidos, analisaram 42 sites gratuitos de chat com IA. Metade enviava o título das conversas para empresas de rastreio. E 9 enviavam o texto completo que a pessoa escrevia."],
+["18–46 s","Opinião","Eu trabalho com IA todos os dias e defendo muito o uso. Mas para mim tem uma regra que ninguém ensina: a IA não é diário, nem psicóloga, nem cofre. As pessoas colam contrato de cliente, exame médico, briga do casal. E não sabem para onde isso vai. O problema não é a IA. É usar o primeiro site grátis que aparece no Google."],
+["46–52 s","Ressalva","Isso foi em sites pequenos e gratuitos, não quer dizer que todas as ferramentas façam o mesmo."],
+["52–60 s","Pergunta","Mas comenta com sinceridade: o que você já contou para uma IA que não contaria para um estranho?"]],
+reelLeg:"a IA não é o teu diário.",
+fontes:"Stony Brook University, notícia de 10/12/2026: 21 de 42 plataformas de chat com IA enviavam títulos de conversas a terceiros, 9 enviavam o texto dos pedidos."},
+
+{id:"herpes-alzheimer",cat:"alta",quando:"nov. 2026",nome:"Herpes e Alzheimer",titulo:"Um vírus que quase todo mundo tem ligado ao Alzheimer",porque:"Saúde com curiosidade forte. A maioria das pessoas tem este vírus e não sabe da ligação.",
+car:[
+["retrato-noite","O vírus da herpes labial pode estar ligado ao Alzheimer.","E a maioria dos adultos tem esse vírus."],
+["nova: lábio / ilustração","Uma análise de 11 estudos, liderada pela Universidade do Sul da Califórnia,","encontrou 48% mais chance de demência em quem tem o vírus."],
+["biblioteca-classica","Calma: «ligado» não quer dizer «causa».","Quer dizer que aparecem juntos com mais frequência."],
+["alfama-tarde","O vírus fica escondido no corpo a vida toda.","E pode acordar em momentos de stress e imunidade baixa."],
+["chiado","Os cientistas querem saber se tratar o vírus protege o cérebro.","Ainda não há resposta."],
+["nata-balcao","O que já se sabe que protege o cérebro:","dormir bem, mexer o corpo, cuidar dos dentes e ter gente por perto."],
+["alfama-tarde","Envia a quem tem sempre «aquela ferida» na boca.","Sem pânico. Com informação."]],
+carLeg:"Um vírus que a maioria dos adultos tem pode estar ligado ao Alzheimer. Ligado não é causa, mas vale a pena saber.\n\nEnvia a quem precisa de ler isto.",
+reel:[
+["0–4 s","Gancho","«É só uma feridinha na boca.» Eu também pensava assim, até ler este estudo."],
+["4–20 s","Dado","Uma análise de 11 estudos, liderada pela Universidade do Sul da Califórnia, mostrou que quem tem o vírus da herpes labial teve 48% mais chance de desenvolver Alzheimer ou demência. E a maioria dos adultos tem esse vírus."],
+["20–46 s","Opinião","Agora, atenção, porque eu não quero que ninguém entre em pânico. Ligação não é causa. Mas o que mais impressiona é como a gente trata o corpo como peças separadas: a boca é uma coisa, o cérebro é outra. E não é. Eu penso na minha avó e em tudo o que a gente não sabia. Hoje a gente sabe mais, e é um desperdício não usar."],
+["46–60 s","Pergunta","Dormir, mexer o corpo, cuidar da boca e ter gente por perto continua a ser o melhor remédio. Comenta: você sabia dessa ligação?"]],
+reelLeg:"ligação não é causa. mas é aviso.",
+fontes:"Meta-análise liderada pela University of Southern California (nov. 2026), noticiada pela Newsweek: 48% mais probabilidade de Alzheimer ou demência em pessoas com HSV-1. Não é prova de causa. Confirmar no artigo original."},
+
+{id:"burnout-maes",cat:"alta",quando:"2026",nome:"Mães esgotadas",titulo:"93% das mães dizem estar esgotadas",porque:"Fala com uma grande parte do teu público e gera identificação, comentários e envios.",
+car:[
+["nova: mãe na mesa","93% das mães dizem já ter sentido burnout.","Quase todas."],
+["telemovel-cama","58% sentem isso muitas vezes ou quase sempre.","Não é um dia mau. É a rotina."],
+["nova: portátil e brinquedos","47% reduziram, pausaram ou largaram a carreira depois dos filhos.","Quase metade."],
+["biblioteca-classica","E não é só o trabalho que cansa.","Um estudo com 2.334 mães mostra que o esgotamento também nasce em casa."],
+["alfama-tarde","Lembrar a vacina, a festa, a lista do mercado, o presente da professora.","Ninguém vê esse trabalho. Mas ele pesa."],
+["nata-balcao","Não é falta de organização.","É excesso de tarefas para uma pessoa só."],
+["retrato-noite","Envia para quem divide a casa contigo.","Sem dizer nada. Só envia."]],
+carLeg:"93% das mães dizem já ter sentido burnout. Não é falta de organização, é carga demais para uma pessoa só.\n\nEnvia a quem divide a casa contigo.",
+reel:[
+["0–4 s","Gancho","«Mas você não trabalha, você fica em casa.» Se alguém já te disse isso, este vídeo é para você."],
+["4–18 s","Dado","Uma pesquisa de 2026 com 4 mil mães nos Estados Unidos e no Reino Unido mostrou que 93% já sentiram burnout. E quase metade reduziu, pausou ou largou a carreira depois dos filhos."],
+["18–46 s","Opinião","Para mim, o mais pesado não são as tarefas. É a lista que nunca sai da cabeça. A vacina, o presente do aniversário do amigo, o que falta no armário. Eu penso na minha mãe, que fazia tudo e ainda pedia desculpa por estar cansada. A gente cresceu achando isso normal. Não é."],
+["46–52 s","Ressalva","E sim, tem muito pai que divide tudo. Mas os números mostram que ainda são a exceção."],
+["52–60 s","Pergunta","Comenta: na tua casa, quem lembra das coisas?"]],
+reelLeg:"o cansaço que ninguém vê.",
+fontes:"Motherhood Index 2026 (Peanut e Nuna, 4.000 mães nos EUA e Reino Unido): 93% com burnout, 58% muitas vezes ou quase sempre, 47% mudaram a carreira. Journal of Occupational & Environmental Medicine (ago. 2026), 2.334 mães. É uma pesquisa de empresas, por isso diz «uma pesquisa» e não «um estudo científico»."},
+
+{id:"tradwife",cat:"alta",quando:"dez. 2026",nome:"Tradwife",titulo:"Metade das mães acha atraente a vida de «tradwife»",porque:"Tema polémico de valores, como a Bárbara gosta. Divide opiniões e enche os comentários.",
+car:[
+["nova: cozinha com pão caseiro","Metade das mães acha atraente a vida de «tradwife».","A esposa tradicional que fica em casa."],
+["telemovel-cama","48% das mães que trabalham fora.","E 52% das que ficam em casa."],
+["nata-balcao","Nas redes, parece pão caseiro, vestido florido e calma.","Na vida real, é outra coisa."],
+["biblioteca-classica","Uma colunista da Forbes resumiu bem:","a crise das mães não se resolve com pão de fermentação natural."],
+["alfama-tarde","Talvez não seja vontade de voltar atrás.","Talvez seja cansaço de fazer tudo ao mesmo tempo."],
+["chiado","O sonho não é a cozinha.","É ter tempo."],
+["retrato-noite","E você: trabalhar fora ou ficar em casa?","Responde sem julgamento."]],
+carLeg:"Metade das mães acha atraente a vida de tradwife. Eu acho que o que elas querem mesmo é tempo.\n\nTrabalhar fora ou ficar em casa? Comenta sem julgamento.",
+reel:[
+["0–4 s","Gancho","«Eu largava tudo para fazer pão e cuidar dos meus filhos.» Já ouviu alguém dizer isso? Talvez você mesma."],
+["4–16 s","Dado","Um relatório de 2026 sobre maternidade diz que 48% das mães que trabalham fora e 52% das que ficam em casa acham atraente a vida de tradwife, a esposa tradicional."],
+["16–46 s","Opinião","E eu entendo. Mas para mim isso não é vontade de voltar aos anos 50. É cansaço. Ninguém sonha com a cozinha, sonha com calma. O que preocupa é o vídeo bonito com vestido florido esconder a parte que não aparece: dinheiro, independência e o que acontece se o casamento acabar. Eu penso nas mulheres da minha família que não tinham escolha."],
+["46–52 s","Ressalva","Quem escolhe ficar em casa merece todo o respeito. A questão é ser escolha, não fuga."],
+["52–60 s","Pergunta","Comenta: se o dinheiro não fosse problema, você trabalhava fora ou ficava em casa?"]],
+reelLeg:"ninguém sonha com a cozinha. sonha com calma.",
+fontes:"Motherly, State of Motherhood 2026, citado pela Forbes (8/12/2026): 48% das mães que trabalham fora e 52% das que ficam em casa acham atraente o estilo tradwife."},
+
+{id:"harvard-felicidade",cat:"alta",quando:"85 anos de estudo",nome:"Harvard: felicidade",titulo:"Harvard acompanhou pessoas durante 85 anos para descobrir o que traz felicidade",porque:"É o estudo de Harvard mais famoso, e volta sempre a ser notícia. Tem muita autoridade e um bom gancho de identificação.",
+car:[
+["biblioteca-classica","Harvard seguiu centenas de pessoas durante 85 anos.","Para saber o que traz felicidade de verdade."],
+["nova: foto antiga","Começou em 1938.","Alguns participantes acompanhados da juventude até aos 90 anos."],
+["chiado","Não foi o dinheiro.","Não foi a fama. Não foi o sucesso."],
+["alfama-tarde","Foi a qualidade das relações.","Quem estava satisfeito com as relações aos 50 estava mais saudável aos 80."],
+["retrato-noite","Previa melhor a saúde que o colesterol.","Sim, que o colesterol."],
+["nata-balcao","E a solidão fazia o contrário:","pior saúde, pior memória, vida mais curta."],
+["eletrico-chuva","Liga hoje para alguém de quem gosta.","Não manda mensagem. Liga."]],
+carLeg:"Harvard estudou pessoas durante 85 anos para descobrir o que traz felicidade. A resposta não foi dinheiro nem sucesso.\n\nPara quem você vai ligar hoje?",
+reel:[
+["0–4 s","Gancho","Harvard passou 85 anos a estudar o que faz uma pessoa feliz. E a resposta é tão simples que irrita."],
+["4–18 s","Dado","O estudo começou em 1938 e acompanhou pessoas a vida inteira. Quem estava satisfeito com as relações aos 50 anos estava mais saudável aos 80. E isso previa a saúde melhor que o colesterol."],
+["18–46 s","Opinião","E eu acho que a gente sabe disso. Mas vive ao contrário. Trabalha mais para ter mais, e vê menos as pessoas. Eu já cancelei jantar com amiga porque «tinha de gravar». Hoje vejo que estava trocando o que importa pelo que parece importante. Sucesso sem ninguém para dividir é só cansaço."],
+["46–52 s","Ressalva","O estudo começou só com homens americanos, por isso não é um retrato do mundo inteiro."],
+["52–60 s","Pergunta","Mas comenta: quem é a pessoa que você mais devia ligar esta semana e não liga?"]],
+reelLeg:"sucesso sem ninguém para dividir é só cansaço.",
+fontes:"Harvard Study of Adult Development (desde 1938), dirigido por Robert Waldinger. Livro «The Good Life» (Waldinger e Schulz, 2023). O estudo começou com homens, e mais tarde passou a incluir mulheres e filhos."},
+
+{id:"harvard-redes",cat:"alta",quando:"2026",nome:"Harvard: menos redes",titulo:"Menos 36 minutos de redes por dia e a cabeça muda",porque:"Liga Harvard às telas e dá uma ação prática que dá para fazer hoje. Ótimo para guardar.",
+car:[
+["print-tempo-ecra","Cortar 36 minutos de redes sociais por dia já faz diferença.","Segundo pesquisadores de Harvard."],
+["nova: relógio","373 pessoas reduziram o uso de cerca de 1h24","para cerca de 48 minutos por dia."],
+["retrato-noite","Resultado:","melhor humor, menos ansiedade, melhor sono."],
+["telemovel-cama","Não precisou de apagar as redes.","Só de usar menos."],
+["nata-balcao","Truque 1: tira as redes da primeira tela do telefone.","Se for difícil de achar, abre menos."],
+["chiado","Truque 2: telefone fora do quarto.","Compra um despertador. Sério."],
+["alfama-tarde","Testa durante 7 dias.","E comenta aqui como foi."]],
+carLeg:"Não precisa de apagar as redes. Segundo uma pesquisa de Harvard, usar menos já muda o humor e o sono.\n\nTopa o desafio de 7 dias?",
+reel:[
+["0–4 s","Gancho","«Vou apagar o Instagram.» Quantas vezes você já disse isso? Calma, não precisa."],
+["4–18 s","Dado","Segundo uma pesquisa de Harvard com 373 pessoas, quem reduziu as redes de cerca de uma hora e vinte por dia para uns 48 minutos teve melhor humor, menos ansiedade e melhor sono."],
+["18–46 s","Opinião","E eu adoro este dado porque tira a culpa. A gente acha que é tudo ou nada: ou vive no telefone ou some da internet. Eu trabalho com redes, não posso sumir. Mas posso não abrir o Instagram na cama. Para mim, o problema nunca foi a rede. É abrir sem decidir abrir."],
+["46–52 s","Ressalva","É um estudo pequeno e não sei se vale igual para toda a gente, mas é fácil de testar."],
+["52–60 s","Pergunta","Comenta: quanto tempo de tela o teu telefone mostrou esta semana? Sem vergonha."]],
+reelLeg:"não é apagar. é abrir menos.",
+fontes:"Pesquisa de Harvard com 373 participantes, citada pela revista Inc. (maio de 2026). Não consegui ver o artigo original, por isso confirma os números antes de publicar."},
+
+{id:"menopausa-dieta",cat:"alta",quando:"ago. 2026",nome:"Menopausa e dieta",titulo:"Na menopausa, nem toda a dieta saudável funciona",porque:"Estudo de Harvard com 38 mil mulheres. Fala com mulheres 40+, um público que guarda e envia.",
+car:[
+["nova: prato colorido","Na menopausa, nem toda a dieta saudável ajuda a controlar o peso.","Diz Harvard."],
+["biblioteca-classica","Os pesquisadores compararam 11 dietas","na alimentação de 38.283 mulheres."],
+["nata-balcao","Duas se saíram melhor:","a «dieta da saúde planetária» e uma que ajuda a controlar a insulina."],
+["alfama-tarde","A primeira é sobretudo de plantas:","legumes, frutas, grãos integrais, leguminosas e pouca carne vermelha."],
+["chiado","A segunda corta o que faz a insulina disparar:","açúcar, farinha branca, ultraprocessados."],
+["retrato-noite","Não é sobre comer menos.","É sobre comer diferente quando o corpo muda."],
+["eletrico-chuva","Envia a uma mulher de 40+ de quem gosta.","E fala com o teu médico antes de mudar a alimentação."]],
+carLeg:"Harvard comparou 11 dietas em 38 mil mulheres. Na menopausa, só duas se destacaram para o peso.\n\nEnvia a uma mulher de 40+ de quem gosta.",
+reel:[
+["0–4 s","Gancho","«Eu como igual e engordo na mesma.» Se você tem mais de 40 e já disse isso, não é imaginação."],
+["4–18 s","Dado","Um estudo de Harvard comparou 11 dietas na alimentação de mais de 38 mil mulheres. Na menopausa, só duas ajudaram mais no peso: uma baseada em plantas e outra que controla a insulina."],
+["18–46 s","Opinião","E eu fico indignada com quanto tempo as mulheres ouviram «é só fechar a boca». Não é. O corpo muda e a comida tem de mudar com ele. Eu vejo amigas que fazem a mesma dieta dos 25 anos e ainda se sentem culpadas. Para mim, o que falta não é força de vontade. É informação."],
+["46–52 s","Ressalva","Cada corpo é um corpo, e isto não substitui o médico."],
+["52–60 s","Pergunta","Mas comenta: alguém já te disse que era «só fechar a boca»?"]],
+reelLeg:"não é força de vontade. é informação.",
+fontes:"Harvard Gazette (ago. 2026), com dados de 38.283 mulheres do Nurses' Health Study II: a Planetary Health Diet e uma dieta para a insulina foram as melhores para o peso na menopausa."},
+
+{id:"formula-longevidade",cat:"alta",quando:"abr. 2026",nome:"A fórmula do sono",titulo:"7 horas de sono, 42 minutos de movimento",porque:"Números concretos que se guardam. A ressalva do próprio Harvard dá credibilidade.",
+car:[
+["telemovel-cama","Um estudo com dados de milhares de britânicos calculou a mistura ideal para viver mais:","7,2 horas de sono, 42 minutos de movimento por dia e boa alimentação."],
+["nova: caminhada","42 minutos não é treino pesado.","É caminhar, subir escadas, dançar na cozinha."],
+["retrato-noite","E 7 horas de sono não é luxo.","É manutenção."],
+["biblioteca-classica","Mas uma professora de Harvard avisou:","os números parecem mais exatos do que realmente são."],
+["alfama-tarde","Ou seja: não é preciso contar minutos.","A direção é que importa."],
+["nata-balcao","Dorme mais. Mexe mais. Come comida de verdade.","Parece óbvio. Quase ninguém faz."],
+["chiado","Qual dos três é o teu ponto fraco?","Sono, movimento ou comida?"]],
+carLeg:"7 horas de sono, 42 minutos de movimento e comida de verdade. Parece óbvio. Quase ninguém faz.\n\nQual é o teu ponto fraco?",
+reel:[
+["0–4 s","Gancho","«Eu durmo cinco horas e estou ótima.» Não está. E a ciência tem números."],
+["4–18 s","Dado","Um estudo com dados de milhares de pessoas no Reino Unido calculou a mistura para viver mais: pelo menos 7 horas de sono, 42 minutos de movimento por dia e boa alimentação."],
+["18–46 s","Opinião","E eu confesso: eu era a pessoa que dormia pouco com orgulho. Achava que era produtividade. Hoje acho que dormir pouco virou medalha de quem não sabe parar. Para mim, o sono é a primeira coisa que a gente corta e a última que devia cortar."],
+["46–52 s","Ressalva","Uma professora de Harvard avisou que estes números parecem mais exatos do que são. A direção é que conta."],
+["52–60 s","Pergunta","Comenta: quantas horas você dormiu esta noite?"]],
+reelLeg:"dormir pouco não é medalha.",
+fontes:"Modelo com dados do UK Biobank, noticiado pelo Daily Herald (abr. 2026). O comentário crítico é de I-Min Lee, da Harvard T.H. Chan School of Public Health."},
+
+/* ---------- TELAS E CÉREBRO ---------- */
+{id:"geracao-z",cat:"telas",quando:"jan. 2026",nome:"Geração Z",titulo:"A primeira geração que pensa pior que os pais",porque:"É o post que já tens em produção na conversa T. Aqui fica o reel no estilo da Bárbara para acompanhar.",
+car:[
+["telemovel-cama","Pela primeira vez na história, os filhos têm piores resultados que os pais.","E não é por falta de escola."],
+["biblioteca-classica","Durante mais de 100 anos, cada geração foi melhor que a anterior.","Os cientistas chamam isso de efeito Flynn."],
+["genz-secretaria","Em janeiro de 2026, um neurocientista foi ao Senado americano dizer:","«Esse padrão acaba com a Geração Z.»"],
+["genz-quarto","Atenção. Memória. Leitura. Matemática.","A queda começa por volta de 2010."],
+["genz-sala-aula","2010 é quando as telas entram na sala de aula.","Mais tablet na escola, notas mais baixas."],
+["genz-banco","Não quer dizer que sejam mais burros.","Os testes medem o que se treina. E estamos a treinar outra coisa."],
+["retrato-noite","O que está em causa é a capacidade de ficar com uma ideia","tempo suficiente para pensar nela."]],
+carLeg:"Pela primeira vez em mais de um século, uma geração tem piores resultados que a dos pais em atenção, memória e leitura.\n\nA culpa não é de quem nasceu com um telefone na mão. Mas vale a pena perceber o que as telas nos tiram sem a gente notar.\n\nVocê consegue ler 10 páginas seguidas sem pegar no telefone?",
+reel:[
+["0–4 s","Gancho","«A geração dos nossos filhos vai ser a primeira a pensar pior que a nossa.» Foi isso que um neurocientista disse no Senado americano."],
+["4–18 s","Dado","Segundo ele, a Geração Z tem resultados mais baixos que os pais em atenção, memória e leitura. Mesmo com mais anos de escola. E a queda começa por volta de 2010."],
+["18–45 s","Opinião","Para mim, isso não é um problema de inteligência. É de treino. Eu lembro de passar uma tarde inteira com um livro. Hoje, eu mesma pego no telefone no meio de uma frase. Se eu, que cresci sem tela, já sinto isso, imagina uma criança que nunca conheceu outra coisa."],
+["45–52 s","Ressalva","Os testes não medem tudo. Mas medem o que a gente precisa para pensar com calma."],
+["52–60 s","Pergunta","Comenta: você consegue ver um filme inteiro sem pegar no telefone?"]],
+reelLeg:"não é falta de inteligência. é falta de treino.",
+fontes:"Testemunho de Jared Cooney Horvath no Senado dos EUA (15 jan. 2026), em Fortune e Yahoo News. Estudo norueguês sobre o efeito Flynn reverso."},
+
+{id:"chatgpt",cat:"telas",quando:"2025",nome:"Cérebro no ChatGPT",titulo:"O que acontece com o cérebro de quem escreve com o ChatGPT",porque:"É o tema que mais liga ao teu nicho de IA. Mostra que sabes usar a ferramenta sem te deixares usar por ela.",
+car:[
+["telemovel-cama","O MIT mediu o cérebro de quem escreve com o ChatGPT.","O resultado devia preocupar a gente."],
+["biblioteca-classica","Dividiram as pessoas em 3 grupos:","só com a cabeça, com o Google e com o ChatGPT."],
+["nova: elétrodos / estudo","Mediram a atividade cerebral enquanto escreviam.","Quem usou o ChatGPT teve a ligação mais fraca."],
+["retrato-noite","Minutos depois, a maioria não conseguia citar uma frase do próprio texto.","Escreveu. Mas não pensou."],
+["chiado","Não é a IA que faz mal.","É entregar para ela a parte de pensar."],
+["nata-balcao","Pensa primeiro. Escreve o rascunho.","Só depois pede à IA para melhorar."],
+["alfama-tarde","A IA devia ser o teu segundo cérebro.","Não o primeiro."]],
+carLeg:"Usar IA não deixa ninguém menos inteligente. Usar no lugar de pensar, talvez.\n\nEu uso o ChatGPT todos os dias. Mas a ideia é sempre minha primeiro.\n\nVocê escreve primeiro ou pede logo à IA?",
+reel:[
+["0–4 s","Gancho","«Eu já não consigo escrever um e-mail sem o ChatGPT.» Foi o que uma aluna falou, brincando. Eu não achei graça."],
+["4–20 s","Dado","Um estudo do MIT, de 2025, mediu a atividade cerebral de pessoas enquanto escreviam textos. Quem escreveu com o ChatGPT mostrou menos ligação cerebral. E minutos depois, a maioria não lembrava do que tinha escrito. É um estudo pequeno e preliminar, mas o sinal está lá."],
+["20–48 s","Opinião","Para mim, o problema não é a IA. Eu trabalho com IA, eu ensino IA. O problema é quando ela passa a pensar pela gente. Escrever é pensar. Se você tira o esforço, tira o pensamento. E depois estranha não lembrar de nada."],
+["48–60 s","Pergunta","A minha regra é simples: a ideia é minha, a IA só ajuda a melhorar. Comenta: você ainda escreve alguma coisa sem IA?"]],
+reelLeg:"a ideia é tua. a IA só ajuda.",
+fontes:"Kosmyna et al., «Your Brain on ChatGPT», MIT Media Lab, junho de 2025. É um preprint com 54 participantes, ainda sem revisão por pares. Confirmar a percentagem antes de a citar."},
+
+{id:"peixinho",cat:"telas",quando:"mito",nome:"Mito do peixinho",titulo:"A nossa atenção não é a de um peixinho dourado",porque:"Desmontar um mito que toda a gente repete dá envios e autoridade.",
+car:[
+["retrato-noite","«Temos menos atenção que um peixinho dourado.»","Você já ouviu isso. É mentira."],
+["nova: peixinho","Os famosos «8 segundos» vêm de um relatório da Microsoft de 2015,","que citava um site sem estudo nenhum por trás."],
+["biblioteca-classica","Mas tem um dado real, e é pior.","Vem de 20 anos a medir pessoas no computador."],
+["print-tempo-ecra","Em 2004, a gente ficava cerca de 2 minutos e meio numa tela antes de mudar.","Hoje, cerca de 47 segundos."],
+["telemovel-cama","Não é que a gente não consiga prestar atenção.","É que a gente se interrompe o tempo todo."],
+["chiado","A atenção não se perdeu.","Treina-se. E a gente treina o contrário."],
+["alfama-tarde","Experimenta hoje: 25 minutos numa coisa só.","Telefone noutro lugar da casa."]],
+carLeg:"O mito dos 8 segundos não tem estudo nenhum por trás. Mas a realidade não é muito melhor.\n\nQuantos minutos você consegue ficar numa tarefa sem mudar de tela?",
+reel:[
+["0–4 s","Gancho","«Temos menos atenção que um peixinho dourado.» Todo mundo repete isso. E é mentira."],
+["4–20 s","Dado","Os oito segundos vêm de um relatório de marketing de 2015 que citava um site sem estudo nenhum. Mas uma pesquisadora, a Gloria Mark, mede isso há 20 anos. Em 2004, a gente ficava uns dois minutos e meio numa tela. Hoje, uns 47 segundos."],
+["20–48 s","Opinião","E eu acho isso muito pior que o mito. O mito dizia que a gente nasceu assim. A pesquisa diz que fomos nós que treinamos o cérebro para isso. Cada notificação, cada aba nova. Eu abro o Instagram sem saber porquê. E o pior é que a gente acha normal."],
+["48–60 s","Pergunta","A boa notícia é que o que se treina também se destreina. Comenta com sinceridade: quantas vezes você já pegou no telefone desde que este vídeo começou?"]],
+reelLeg:"não nascemos assim. treinamos para isso.",
+fontes:"O relatório da Microsoft Canadá (2015) foi desmentido pela BBC e outros. Os números vêm de Gloria Mark, «Attention Span» (2023): cerca de 2,5 min em 2004 e cerca de 47 s nos estudos recentes."},
+
+{id:"brain-rot",cat:"telas",quando:"2024",nome:"Brain rot",titulo:"A palavra do ano que descreve todo mundo",porque:"É um tema leve com um fundo sério. Funciona bem como capa curiosa.",
+car:[
+["telemovel-cama","Em 2024, a palavra do ano da Oxford foi «brain rot».","Cérebro podre."],
+["nova: dicionário","Quer dizer o desgaste da mente por consumir conteúdo sem valor.","Sobretudo online."],
+["print-tempo-ecra","O uso da expressão subiu 230% num ano.","Todo mundo sentiu o mesmo ao mesmo tempo."],
+["biblioteca-classica","O curioso: a expressão tem 170 anos.","Thoreau usou em 1854, no livro «Walden»."],
+["alfama-tarde","Ele reclamava que as pessoas preferiam ideias simples às complexas.","Em 1854."],
+["retrato-noite","O problema não é novo.","Só nunca foi tão fácil."],
+["nata-balcao","Antídoto: uma coisa longa por dia.","Um capítulo. Um podcast inteiro. Uma conversa sem telefone."]],
+carLeg:"Brain rot. A palavra do ano de 2024 tem 170 anos, e nunca fez tanto sentido.\n\nQual é a tua «coisa longa» do dia?",
+reel:[
+["0–4 s","Gancho","A Oxford escolheu como palavra do ano «brain rot». Cérebro podre. E eu acho que ninguém riu."],
+["4–18 s","Dado","Quer dizer o desgaste mental de quem passa horas em conteúdo sem valor. O uso da expressão subiu mais de 200% num ano. E foi o público que escolheu a palavra."],
+["18–48 s","Opinião","O que impressiona é que fomos nós que escolhemos esta palavra. Todo mundo sabe. Todo mundo sente. E continua no feed. Eu confesso: tem noites em que vejo vídeos durante uma hora e no fim não lembro de nenhum. E penso na minha mãe, que lia o jornal de uma ponta à outra."],
+["48–60 s","Pergunta","Não é sermão, eu estou no mesmo barco. Comenta: qual foi o último vídeo de que você lembra mesmo?"]],
+reelLeg:"fomos nós que escolhemos a palavra.",
+fontes:"Oxford University Press, Palavra do Ano 2024: «brain rot», com subida de 230% no uso entre 2023 e 2024. O primeiro registo está em «Walden», de Thoreau (1854)."},
+
+{id:"leitura",cat:"telas",quando:"2025",nome:"Ninguém lê",titulo:"Ninguém lê por prazer",porque:"Fala com mães, educadores e leitores, um público que guarda e envia.",
+car:[
+["biblioteca-classica","Só 1 em cada 3 crianças diz que gosta de ler.","É o valor mais baixo em 20 anos."],
+["genz-quarto","Numa pesquisa do Reino Unido com dezenas de milhares de jovens,","só cerca de 1 em 5 lê alguma coisa por gosto todos os dias."],
+["telemovel-cama","Não é falta de livros.","É que o livro compete com a tela. E perde."],
+["nata-balcao","Ler é o treino mais completo que existe:","atenção, memória, vocabulário, empatia."],
+["alfama-tarde","As crianças não leem porque não veem os adultos a ler.","Começa em casa."],
+["retrato-noite","10 páginas por noite.","São 12 livros por ano."],
+["chiado","Qual foi o último livro que você terminou?","Responde com sinceridade."]],
+carLeg:"As crianças nunca gostaram tão pouco de ler. E os adultos também não estão melhor.\n\nQual foi o último livro que você terminou?",
+reel:[
+["0–4 s","Gancho","«Ler é uma chatice.» Foi o que a filha de uma amiga falou, com 11 anos. E ela não é exceção."],
+["4–18 s","Dado","Uma pesquisa do Reino Unido, de 2025, diz que só um terço das crianças e jovens gosta de ler. É o valor mais baixo em 20 anos. E menos de 1 em cada 5 lê por prazer todos os dias."],
+["18–48 s","Opinião","E eu não culpo as crianças. Elas fazem o que veem. Se a mãe está no telefone no jantar, o livro não tem chance. Eu mesma, este ano, tive de reaprender a ler mais de 20 minutos seguidos. Sério. Ler não é passatempo. É o treino que ensina a ficar com uma ideia."],
+["48–60 s","Pergunta","Comenta: na tua casa, quem lê mais? Você ou as crianças?"]],
+reelLeg:"elas fazem o que veem a gente fazer.",
+fontes:"National Literacy Trust (Reino Unido), pesquisa anual de 2025: cerca de 32,7% dos 8 aos 18 anos gostam de ler, o valor mais baixo desde 2005. Cerca de 18,7% leem por gosto diariamente. Confirmar os números."},
+
+{id:"proibicoes",cat:"telas",quando:"2025",nome:"Países que proíbem",titulo:"Os países que proíbem as redes para crianças",porque:"É notícia atual, toca Portugal e o Brasil diretamente e gera debate nos comentários.",
+car:[
+["genz-banco","A Austrália proibiu as redes sociais para menores de 16 anos.","Desde dezembro de 2025."],
+["nova: mapa","Quem paga a multa são as plataformas.","Não os pais nem as crianças."],
+["genz-sala-aula","No Brasil, uma lei de 2025 tirou o telefone das salas de aula.","Em Portugal, saiu das escolas até ao 6.º ano."],
+["print-tempo-ecra","França e Países Baixos também apertaram as regras.","Isto já não é moda."],
+["telemovel-cama","Os governos fazem o que os pais não conseguiram sozinhos:","dizer não, todos ao mesmo tempo."],
+["retrato-noite","Proibir resolve tudo? Não.","Mas obriga a fazer a pergunta."],
+["chiado","Você concorda com a proibição até aos 16?","Responde sim ou não."]],
+carLeg:"A Austrália proibiu as redes até aos 16. O Brasil e Portugal tiraram o telefone das escolas. O que eles sabem que a gente ignora?\n\nVocê concorda? Sim ou não?",
+reel:[
+["0–4 s","Gancho","«As crianças vão odiar.» Foi o que pensei quando li que a Austrália proibiu as redes sociais para menores de 16 anos."],
+["4–18 s","Dado","A lei entrou em vigor em dezembro de 2025 e a multa é para as plataformas, não para as famílias. E no Brasil e em Portugal, o telefone já saiu das salas de aula."],
+["18–48 s","Opinião","Para mim, isso diz muito. Não precisa de lei para algo que funciona bem. Os pais sozinhos não conseguem dizer não, porque o filho é o único da turma sem telefone. Quando é para todos, deixa de ser castigo. Agora, a ressalva: proibir não ensina. Alguém vai ter de ensinar essas crianças a usar isto quando fizerem 16."],
+["48–60 s","Pergunta","Comenta: você concorda com a proibição até aos 16, ou acha exagero?"]],
+reelLeg:"quando é para todos, deixa de ser castigo.",
+fontes:"Lei australiana Online Safety Amendment (Social Media Minimum Age), em vigor desde 10 dez. 2025. Lei brasileira n.º 15.100/2025 (telefone nas escolas). Medida do Governo português para o 1.º e 2.º ciclo em 2025/26. Confirmar os detalhes."},
+
+{id:"ansiosa",cat:"telas",quando:"2024",nome:"Geração ansiosa",titulo:"A infância mudou entre 2010 e 2015",porque:"É a continuação natural do post da Geração Z, com um autor que muitos pais conhecem.",
+car:[
+["genz-quarto","Entre 2010 e 2015, a infância mudou.","Sem ninguém perceber."],
+["telemovel-cama","Foi quando o smartphone com câmara frontal e redes sociais chegou aos adolescentes.","E ficou."],
+["nova: gráfico","A ansiedade e a depressão nos adolescentes começaram a subir logo depois.","Sobretudo nas meninas."],
+["biblioteca-classica","Jonathan Haidt chama a isso «a grande reconfiguração».","No livro «A Geração Ansiosa»."],
+["genz-banco","A gente trocou a infância de brincadeira","por uma infância no telefone."],
+["alfama-tarde","As 4 regras dele:","smartphone só aos 14, redes aos 16, escola sem telefone, mais brincadeira livre."],
+["retrato-noite","Qual destas regras é a mais difícil na tua casa?","Responde nos comentários."]],
+carLeg:"Protegemos as crianças demais no mundo real e de menos no mundo digital.\n\nQual das 4 regras é a mais difícil na tua casa?",
+reel:[
+["0–4 s","Gancho","«A gente protege demais as crianças na rua e deixa elas sozinhas no telefone.» Esta frase não sai da minha cabeça."],
+["4–18 s","Dado","É a ideia central do livro «A Geração Ansiosa», do psicólogo Jonathan Haidt. Ele mostra que a ansiedade nos adolescentes disparou a partir de 2012, quando o smartphone e as redes entraram na infância."],
+["18–48 s","Opinião","E eu acho que ele tem razão. Eu brincava na rua até escurecer, e ninguém achava perigoso. Hoje uma criança não pode ir sozinha à padaria, mas pode ficar sozinha num quarto com a internet inteira. Tem quem discorde dos números dele, e é justo dizer isso. Mas basta olhar para um jantar de família."],
+["48–60 s","Pergunta","Comenta: com que idade você teve o primeiro telefone? E as crianças da tua casa?"]],
+reelLeg:"a rua era perigosa. o quarto não?",
+fontes:"Jonathan Haidt, «The Anxious Generation» (2024). Alguns investigadores contestam a força da relação causal, por isso a ressalva fica no roteiro."},
+
+{id:"solidao",cat:"telas",quando:"2023–2025",nome:"Epidemia da solidão",titulo:"Nunca estivemos tão ligados e tão sozinhos",porque:"Tem um forte gatilho de identificação e muitos envios a quem precisa.",
+car:[
+["retrato-noite","A solidão faz tão mal como fumar 15 cigarros por dia.","Não é metáfora. É um alerta oficial."],
+["nova: cadeira vazia","Foi o que disse o principal médico dos EUA em 2023.","E chamou isso de epidemia."],
+["telemovel-cama","Em 2025, a OMS disse que 1 em cada 6 pessoas no mundo se sente só.","Uma em seis."],
+["chiado","Temos centenas de seguidores.","E ninguém para quem ligar às 2 da manhã."],
+["eletrico-chuva","As redes deram contato à gente.","Não nos deram companhia."],
+["nata-balcao","Antídoto: um café ao vivo por semana.","Sem telefone na mesa."],
+["alfama-tarde","Envia isto a alguém de quem tem saudade.","É um bom começo."]],
+carLeg:"Nunca tivemos tantas formas de falar uns com os outros. E nunca nos sentimos tão sozinhos.\n\nEnvia isto a alguém de quem tem saudade.",
+reel:[
+["0–4 s","Gancho","«Tenho 3 mil amigos no Facebook e ninguém para jantar.» Li isso num comentário e não consegui esquecer."],
+["4–18 s","Dado","Em 2023, o principal médico dos Estados Unidos comparou o efeito da solidão na saúde a fumar 15 cigarros por dia. E em 2025, a Organização Mundial da Saúde disse que uma em cada seis pessoas no mundo se sente sozinha."],
+["18–48 s","Opinião","E eu acho que as redes enganaram a gente um pouco. Ver os stories de alguém não é estar com essa pessoa. Dar um coração não é ligar. Eu mesma já passei semanas sem ver amigas de quem gosto muito, porque «já sei da vida delas pelo Instagram». Isso não é amizade. É acompanhar."],
+["48–60 s","Pergunta","Por isso, um pedido: envia este vídeo a alguém de quem você tem saudade. E comenta: há quanto tempo não toma um café com uma amiga?"]],
+reelLeg:"ver os stories não é estar com alguém.",
+fontes:"US Surgeon General, «Our Epidemic of Loneliness and Isolation» (2023). Relatório da Comissão da OMS sobre Ligação Social (junho de 2025): 1 em cada 6 pessoas afetadas pela solidão."},
+
+{id:"internet-morta",cat:"telas",quando:"2025",nome:"Internet morta",titulo:"Metade da internet já não foi escrita por pessoas",porque:"Junta IA e sociedade, é o teu território e posiciona-te como quem percebe do assunto.",
+car:[
+["print-story-views","Metade dos artigos novos na internet já é escrita por IA.","Não daqui a 10 anos. Agora."],
+["nova: tela de código","Um estudo analisou 65 mil artigos publicados desde 2020.","No fim de 2024, a IA passou os humanos."],
+["telemovel-cama","E mais de metade do tráfego da internet já não vem de pessoas.","Vem de robôs."],
+["biblioteca-classica","Tem quem chame a isso a teoria da «internet morta».","Robôs que escrevem para robôs."],
+["chiado","Num mundo de conteúdo feito por máquinas,","o que vale mais é o que só você pode contar."],
+["retrato-noite","A tua cara. A tua voz. A tua história.","Isso a IA não copia."],
+["alfama-tarde","Usa a IA para trabalhar.","Nunca para desaparecer."]],
+carLeg:"Metade da internet já é escrita por máquinas. É por isso que o teu conteúdo precisa ter a tua cara.\n\nVocê consegue perceber quando um texto foi feito por IA?",
+reel:[
+["0–4 s","Gancho","«Este texto foi escrito por uma pessoa?» Hoje, a resposta mais provável é: não."],
+["4–18 s","Dado","Um estudo de 2025 analisou milhares de artigos publicados na internet e concluiu que, desde o fim de 2024, há mais artigos novos escritos por IA do que por pessoas. E outro relatório diz que mais de metade do tráfego da internet já vem de robôs."],
+["18–48 s","Opinião","E eu, que trabalho com IA todos os dias, acho isso assustador. Não por causa da IA, mas porque muita gente usa a IA para desaparecer. Copia, cola, publica. Para mim, a IA devia dar tempo para você ser mais você, não menos. Quando tudo soa igual, quem tem cara e história ganha."],
+["48–60 s","Pergunta","Comenta: você já leu alguma coisa e pensou «isso foi feito por IA»?"]],
+reelLeg:"a IA não copia a tua história.",
+fontes:"Graphite (out. 2025): análise de cerca de 65 mil artigos do Common Crawl. Imperva Bad Bot Report 2025: cerca de 51% do tráfego da web em 2024 foi automatizado. Confirmar os números."},
+
+{id:"millennials",cat:"telas",quando:"opinião",nome:"Última geração",titulo:"Os millennials foram a última geração a…",porque:"É nostalgia com dados. Fala com o teu público millennial e puxa comentários de várias gerações.",
+car:[
+["alfama-tarde","Se você nasceu entre 1980 e 1995,","foi da última geração a crescer sem tela no bolso."],
+["biblioteca-classica","A última a superar os pais nos testes de raciocínio.","Segundo vários estudos, o pico foi por aí."],
+["eletrico-chuva","A última a saber de cor o telefone dos amigos.","E o da avó."],
+["nata-balcao","A última a sentir tédio de verdade.","E a inventar alguma coisa com isso."],
+["chiado","A última a marcar um encontro e aparecer.","Sem mensagem de «estou chegando»."],
+["telemovel-cama","E a primeira a viciar na tela já adulta.","A gente tem as duas versões."],
+["retrato-noite","Qual é a tua «última vez» preferida?","Escreve nos comentários."]],
+carLeg:"Fomos a última geração a crescer sem tela no bolso. E a primeira a viciar nela já adulta.\n\nQual é a tua «última vez» preferida?",
+reel:[
+["0–4 s","Gancho","«Os millennials foram a geração mais inteligente.» Essa frase anda por aí, e preciso corrigir uma coisa."],
+["4–18 s","Dado","Tem estudos, como um na Noruega, que mostram que os resultados de QI subiram até à geração nascida por volta de 1975 e depois começaram a cair. O pico não é exatamente nosso, é mais da Geração X. Mas estamos perto."],
+["18–48 s","Opinião","Para mim, a diferença não é sermos mais espertos. É que crescemos com tédio. Esperávamos na fila sem nada para fazer. Sabíamos números de cor. Ficávamos com os nossos pensamentos. E eu acho que isso treinava alguma coisa que hoje não se treina. Mas sejamos honestos: a gente também vive agarrada à tela."],
+["48–60 s","Pergunta","Comenta: do que você tem mais saudade de antes do telefone?"]],
+reelLeg:"crescemos com tédio. e isso treinava alguma coisa.",
+fontes:"Bratsberg e Rogeberg (2018), PNAS: QI de recrutas noruegueses a subir até à coorte de cerca de 1975 e a descer depois. Este tema é sobretudo opinião, por isso deixa isso claro."},
+
+{id:"segundo-ecra",cat:"telas",quando:"2024",nome:"Segunda tela",titulo:"Já ninguém vê um filme sem o telefone na mão",porque:"É um tema muito pessoal que provoca o «sou eu» nos comentários.",
+car:[
+["telemovel-cama","Você vê uma série e pega no telefone.","Todo mundo faz isso."],
+["nova: sofá com TV","É tão comum que as plataformas já escrevem a contar com isso.","Diálogos que explicam o que acontece."],
+["print-tempo-ecra","Roteiristas contaram que pedem personagens a dizer em voz alta o que fazem.","Para quem está de olho no telefone."],
+["retrato-noite","A gente já não vê filmes.","Ouve filmes enquanto rola o feed."],
+["biblioteca-classica","A segunda tela parece descanso.","Mas o cérebro nunca desliga."],
+["nata-balcao","Experimenta: um filme por semana com o telefone noutro lugar da casa.","Você vai notar a diferença."],
+["alfama-tarde","Qual foi o último filme que você viu do começo ao fim?","Sem pegar no telefone."]],
+carLeg:"As séries já são escritas para quem está de olho no telefone. Pensa nisso.\n\nQual foi o último filme que você viu sem pegar no telefone?",
+reel:[
+["0–4 s","Gancho","«Vou só ver uma coisa.» Diz que você não fala isso no meio de todo filme."],
+["4–18 s","Dado","Uma revista americana ouviu roteiristas que dizem que algumas plataformas pedem diálogos que expliquem o que acontece na cena. A ideia é que quem está no telefone não perca a história."],
+["18–48 s","Opinião","Fiquei mesmo incomodada com isso. Não é o filme que se adapta à arte, é o filme que se adapta à nossa distração. Eu vi uma série inteira e não sabia o nome das personagens. Estava lá, mas não estava. Para mim, este é o retrato de como a gente vive: presente no corpo, ausente na cabeça."],
+["48–60 s","Pergunta","Comenta com sinceridade: quando foi a última vez que você viu um filme do começo ao fim sem o telefone?"]],
+reelLeg:"presente no corpo, ausente na cabeça.",
+fontes:"Will Tavlin, «Casual Viewing», revista n+1 (2024), com relatos de roteiristas. É um relato jornalístico, não um estudo, por isso fala nele como «roteiristas contaram»."}
+];
+
+const KEY="cc-sociedade-ecras-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const carText=t=>t.car.map((s,i)=>`Slide ${i+1} (foto: ${s[0]})\n${s[1]}${s[2]?"\n"+s[2]:""}`).join("\n\n")+`\n\nSlide ${t.car.length+1}\nGuarda para mais tarde\nSegue Cátia Creator\n\nLEGENDA\n${t.carLeg}`;
+const reelText=t=>t.reel.map(b=>`[${b[0]} · ${b[1]}]\n${b[2]}`).join("\n\n")+`\n\nLEGENDA\n${t.reelLeg}`;
+
+document.getElementById("temas").innerHTML=T.map((t,i)=>`
+<section class="tema band" id="${t.id}">
+<div class="wrap">
+<div><span class="n">Tema ${i+1}</span><span class="pill ${t.cat==="alta"?"hot":""}">${t.cat==="alta"?"Em alta":"Telas e cérebro"} · ${esc(t.quando)}</span><h2>${esc(t.titulo)}</h2></div>
+<p class="why">${esc(t.porque)}</p>
+<div class="cols">
+<div class="col">
+<div class="colhead"><div><div class="hand">Carrossel · Tay</div><span class="tag">${t.car.length+1} slides · foto a toda a página</span></div>
+<label class="chk"><input type="checkbox" id="chk-${t.id}-car" data-k="${t.id}-car"> Feito</label></div>
+<div class="slides" id="sl-${t.id}" tabindex="0" aria-label="Slides do carrossel">
+${t.car.map((s,j)=>`<div class="slide"><span class="num">${j+1}</span><span class="foto">${esc(s[0])}</span><div class="a">${esc(s[1])}</div>${s[2]?`<div class="b">${esc(s[2])}</div>`:""}</div>`).join("")}
+<div class="slide last"><span class="num">${t.car.length+1}</span><div class="a">Guarda para mais tarde</div><div class="b">Segue Cátia Creator</div></div>
+</div>
+<div class="slidenav"><button data-sl="sl-${t.id}" data-d="-1" aria-label="Slide anterior">←</button><button data-sl="sl-${t.id}" data-d="1" aria-label="Slide seguinte">→</button></div>
+<div class="cap">${esc(t.carLeg)}</div>
+<div class="acts"><button data-copy="car" data-t="${i}">Copiar carrossel e legenda</button></div>
+</div>
+<div class="col">
+<div class="colhead"><div><div class="hand">Reel · Bárbara</div><span class="tag">cerca de 60 s · a falar para a câmara</span></div>
+<label class="chk"><input type="checkbox" id="chk-${t.id}-reel" data-k="${t.id}-reel"> Gravado</label></div>
+<div class="script">${t.reel.map(b=>`<div class="beat"><div><span class="t">${esc(b[0])}</span><span class="k">${esc(b[1])}</span></div><div>${esc(b[2])}</div></div>`).join("")}</div>
+<div class="cap">${esc(t.reelLeg)}</div>
+<div class="acts"><button data-copy="reel" data-t="${i}">Copiar roteiro e legenda</button></div>
+</div>
+</div>
+<p class="src"><b>Fontes:</b> ${esc(t.fontes)}</p>
+</div>
+</section>`).join("");
+
+const nav=document.getElementById("nav");
+let fe="all",fc="all";
+function render(){
+  let done=0;
+  document.querySelectorAll("input[data-k]").forEach(c=>{c.checked=!!st[c.dataset.k];if(c.checked)done++});
+  const total=T.length*2;
+  document.getElementById("progtxt").textContent=`${done} de ${total} peças feitas`;
+  document.getElementById("progbar").style.width=(done/total*100)+"%";
+  const vis=T.map(t=>{const full=st[t.id+"-car"]&&st[t.id+"-reel"];return (fc==="all"||t.cat===fc)&&(fe==="all"||(fe==="done"?full:!full))});
+  nav.innerHTML=T.map((t,i)=>vis[i]?`<a href="#${t.id}" class="${st[t.id+"-car"]&&st[t.id+"-reel"]?"done":""}">${i+1}. ${esc(t.nome)}</a>`:"").join("");
+  T.forEach((t,i)=>document.getElementById(t.id).classList.toggle("hidden",!vis[i]));
+}
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){st[k]=e.target.checked;save();render()}});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.f||b.dataset.c){
+    if(b.dataset.f)fe=b.dataset.f;else fc=b.dataset.c;
+    b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();return}
+  if(b.dataset.sl){const el=document.getElementById(b.dataset.sl);const w=el.firstElementChild.getBoundingClientRect().width+12;el.scrollBy({left:w*Number(b.dataset.d),behavior:"smooth"});return}
+  if(b.dataset.copy){const t=T[Number(b.dataset.t)];const txt=b.dataset.copy==="car"?carText(t):reelText(t);const old=b.textContent;
+    try{await navigator.clipboard.writeText(txt);b.textContent="Copiado"}catch(err){b.textContent="Não deu para copiar"}
+    setTimeout(()=>b.textContent=old,1600)}
+});
+document.addEventListener("keydown",e=>{const s=e.target.closest&&e.target.closest(".slides");if(!s)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const w=s.firstElementChild.getBoundingClientRect().width+12;s.scrollBy({left:e.key==="ArrowRight"?w:-w})}});
+render();
+}
+</script>
+</body>
+</html>
