@@ -1323,15 +1323,20 @@ async function phOpen(p, car) {
   $('#phName').textContent = p.nome; $('#phSt').textContent = ''; $('#phGrid').innerHTML = '';
   $('#ph').showModal();
   let urls;
-  if (!mine && !p.meu) urls = car.slides.map((_, i) => `prontos-img/${p.id}/${String(i + 1).padStart(2, '0')}.jpg`);
-  else {
+  let pre = !mine && !p.meu;
+  if (pre) {
+    urls = car.slides.map((_, i) => `prontos-img/${p.id}/${String(i + 1).padStart(2, '0')}.jpg`);
+    // sem imagens já feitas para este carrossel: desenha-se na hora, como a tua versão
+    try { const r = await fetch(urls[0], {method: 'HEAD'}); if (!r.ok) pre = false; } catch (e) { pre = false; }
+  }
+  if (!pre) {
     if (typeof html2canvas !== 'function') { $('#phSt').textContent = 'Não consegui desenhar a tua versão aqui. Usa "Repor o original" ou o computador.'; return; }
     $('#phSt').textContent = 'A preparar a tua versão…';
     try { urls = (await renderPNGs(car)).map(b => URL.createObjectURL(b)); } catch (e) { $('#phSt').textContent = 'Não foi possível preparar as imagens.'; return; }
     $('#phSt').textContent = '';
   }
   const base = slug(car.nome);
-  phS = {car, urls, names: urls.map((_, i) => `${base}-${String(i + 1).padStart(2, '0')}.${mine || p.meu ? 'png' : 'jpg'}`)};
+  phS = {car, urls, names: urls.map((_, i) => `${base}-${String(i + 1).padStart(2, '0')}.${pre ? 'jpg' : 'png'}`)};
   phS.files = null; const tok = phS, all = $('#phAll');
   all.disabled = true; all.textContent = 'A preparar…';
   Promise.all(urls.map(async (u, i) => { const bl = await (await fetch(u)).blob(); return new File([bl], phS.names[i], {type: bl.type || 'image/jpeg'}); }))
