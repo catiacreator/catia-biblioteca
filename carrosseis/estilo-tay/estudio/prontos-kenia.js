@@ -32,7 +32,7 @@ const G = 'Método da Kênia (Ken.IA)';
     ['capa', {foto: 'eletrico-chuva', fy: 40, a: 'Os gostos não te dizem\nse confiam em ti.'}],
     ['liso', {fundo: 'branco', a: '**Há duas métricas que dizem.**', b: 'E quase ninguém olha para elas. ->'}],
     ['dialogo', {foto: 'tweed', fy: 20, a: '1. Os guardados.', b: 'Quem guarda acha que vai precisar de ti outra vez.', c: '**É o sinal mais claro de autoridade.**'}],
-    ['dialogo', {foto: 'esplanada-riso', fy: 40, a: '2. As partilhas.', b: 'Quem partilha pensa «isto sou mesmo eu» ou «isto é para ela».', c: '**É assim que chegas a quem não te segue.**'}],
+    ['dialogo', {foto: 'telemovel-cama', fy: 50, a: '2. As partilhas.', b: 'Quem partilha pensa «isto sou mesmo eu» ou «isto é para ela».', c: '**É assim que chegas a quem não te segue.**'}],
     ['liso', {fundo: 'rosa', a: '**Ninguém guarda uma opinião.**', c: 'Guarda-se o que se vai consultar. ->'}],
     ['caixa', {foto: 'flores-mercado', esc: 50, a: 'O que se guarda:', b: 'Checklists\nPassos numerados\nListas de ferramentas\nAntes e depois explicados', c: 'Uma ideia por slide. ->'}],
     ['dialogo', {foto: 'quarto-manha', fy: 40, a: 'Onde ver:', b: 'abre um post › Ver estatísticas › Interações.', c: '**Compara os guardados entre posts, não os gostos.**'}],
