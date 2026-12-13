@@ -98,11 +98,11 @@ window.PRONTOS = [
 {
   id: 'p06-colapso', nome: '06 · Desbloqueei o telemóvel 96 vezes', tay: 'Estamos vivendo um colapso bizarro',
   legenda: 'Vivo do Instagram e mesmo assim precisei deste número para acordar.\n\nVai ao tempo de ecrã agora. Quantas vezes desbloqueaste ontem?' + LEG,
-  rever: ['Slide 1 e 3: troca o 96 pelo teu número real (está em Definições > Tempo de ecrã).'],
+  rever: ['Slides 1, 3 e 9: troca o 96 pelo teu número real (está em Definições > Tempo de ecrã). O print do slide 3 é recriado: troca-o pelo teu.'],
   slides: [
     ['capa', {foto: 'telemovel-cama', fy: 60, a: 'Ontem desbloqueei o telemóvel 96 vezes.\nE eu trabalho com isto.'}],
     ['liso', {fundo: 'branco', a: '**Não foi trabalho. Nem foram urgências.**', b: 'Foi hábito, quase sempre sem dar por isso. ->'}],
-    ['dialogo', {foto: 'campo-dourado', fy: 40, a: 'O que aconteceu:', b: 'abri o tempo de ecrã por curiosidade e vi o número.', c: '**Fiquei a pensar no que deixei de ver em cada uma das 96.**'}],
+    ['prova', {foto: 'print-tempo-ecra', fy: 0, fundo: 'rosa', a: 'Abri o tempo de ecrã por curiosidade e vi o número.', b: 'Fiquei a pensar no que deixei de ver em cada uma das 96.', p: 'o teu tempo de ecrã de ontem'}],
     ['liso', {fundo: 'castanho', a: '**Criar conteúdo não é o mesmo que viver colada ao ecrã.**', c: 'Os melhores posts que escrevi nasceram longe dele. ->'}],
     ['dialogo', {foto: 'quarto-manha', fy: 40, a: '1. Uma refeição por dia sem telemóvel.', b: 'Na mesa, só o prato e quem está contigo.', c: '**Repara no que ouves.**'}],
     ['dialogo', {foto: 'maos-caderno', fy: 50, a: '2. Ideias no papel, não nas notas da app.', b: 'Um caderno não te manda notificações.', c: '**E as ideias ficam mais tuas.**'}],

@@ -5,7 +5,7 @@
   id: 'l-a-stories', grupo: 'Da análise da Luiza (@lucureau)', grupoInfo: 'Formatos dos reels mais vistos da @lucureau, adaptados à tua voz. Os espaços "PRINT" são para colares os teus prints reais.',
   nome: 'A · O erro que deixa os teus stories com 30 visualizações', origem: 'Carrossel A da análise da Luiza · já feito no tay.py',
   legenda: 'São 2 minutos: metade à noite, metade de manhã.\n\nTesta amanhã e conta-me nos comentários quantas visualizações tiveste.\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
-  rever: ['O truque dos 0,1 s vem da @lucureau: testa-o antes de publicar.', 'Os prints dos slides 5 e 6 são ecrãs recriados. No slide 8, põe o print real das tuas visualizações.', 'Slide 7: se quiseres, troca a foto por um print de um story teu com sondagem.'],
+  rever: ['O truque dos 0,1 s vem da @lucureau: testa-o antes de publicar.', 'Os prints dos slides 5, 6 e 8 são ecrãs recriados. O 8 222 do slide 8 é um exemplo: troca-o pelo teu número e pelo print real das tuas visualizações.', 'Slide 7: se quiseres, troca a foto por um print de um story teu com sondagem.'],
   slides: [
     ['capa', {foto: 'retrato-noite', fy: 25, a: 'O erro que deixa os teus stories\ncom 30 visualizações.'}],
     ['liso', {fundo: 'castanho', a: '**Não é o horário. Nem o conteúdo.**', b: 'É a forma como começas o dia nos stories. ->'}],
@@ -14,7 +14,7 @@
     ['prova', {foto: 'print-story-eliminar', fy: 0, fundo: 'branco', a: '1. À noite, tira do ar todos os stories do dia.', b: 'Amanhã começas do zero.', p: 'menu ⋯ de um story aberto, com a opção «Eliminar»'}],
     ['prova', {foto: 'print-edits-duracao', fy: 0, fundo: 'castanho', a: '2. De manhã, tira uma fotografia e abre-a no Edits.\n3. Encurta-a para 0,1 segundos e exporta.', p: 'linha do tempo do Edits com a duração em 0,1 s'}],
     ['dialogo', {foto: 'cafe-manha', fy: 45, a: '4. Publica essa foto nos stories. Só isso.', c: 'Logo a seguir, o teu story de bom dia: **uma checklist, uma reação ou uma sondagem.**'}],
-    ['prova', {fundo: 'vermelho', a: 'Os teus stories passam de **dezenas para milhares.**', b: '~~30 visualizações~~ → **8 222 visualizações**', p: 'as visualizações reais de um story teu'}],
+    ['prova', {foto: 'print-story-views', fy: 0, fundo: 'vermelho', a: 'Os teus stories passam de **dezenas para milhares.**', b: '~~30 visualizações~~ → **8 222 visualizações**', p: 'as visualizações reais de um story teu'}],
     ['dialogo', {foto: 'computador', fy: 30, a: 'Faz isto amanhã de manhã.', c: 'E à noite vem contar-me nos comentários **se resultou.**'}],
     ['liso', {fundo: 'rosa', a: 'Guarda para mais tarde.', b: 'E segue para mais truques que fazem o Instagram trabalhar por ti.', c: '@catiacreator'}],
     ['cta', {fundo: 'castanho', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
@@ -42,7 +42,7 @@
   id: 'l-02-perfil', grupo: 'Da análise da Luiza (@lucureau)',
   nome: '2 · Analisei o teu perfil: o que muda tudo em 30 segundos', origem: 'Modelado do formato de um reel da @lucureau (2,7 M) · foto, nome, bio, destaques, link',
   legenda: 'Abre o teu perfil agora e vê qual destes 5 está a falhar.\n\nQual é o teu?\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.',
-  rever: ['Os prints dos slides 4 e 6 são recriados, com o teu nome e destaques de exemplo. No slide 8 põe o teu perfil real, antes e depois.'],
+  rever: ['Os prints dos slides 4, 6 e 8 são recriados, com o teu nome, bio e destaques de exemplo. Confirma a bio do «depois» e, se puderes, troca pelo teu perfil real, antes e depois.'],
   slides: [
     ['capa', {foto: 'passadeira-multidao', fy: 25, a: 'Analisei o teu perfil.\nIsto muda tudo em 30 segundos.'}],
     ['liso', {fundo: 'branco', a: 'Quem chega ao teu perfil decide em segundos se te segue.', b: 'E decide por 5 coisas. ->'}],
@@ -51,7 +51,7 @@
     ['caixa', {foto: 'maos-escrever', esc: 50, a: '3. A bio, em 3 linhas:', b: 'O que fazes e para quem\nUma prova: um número ou um resultado\nO que a pessoa deve fazer a seguir'}],
     ['prova', {foto: 'print-perfil-destaques', fy: 0, fundo: 'rosa', a: '4. Os destaques', b: '3 a 5 chegam: Começa aqui, Resultados, Sobre mim.', p: 'a fila de destaques do teu perfil'}],
     ['dialogo', {foto: 'cafe', fy: 40, a: '5. O link', c: 'Um só destino, com o que queres que façam. **Uma lista de 10 links não leva a lado nenhum.**'}],
-    ['prova', {fundo: 'vermelho', a: 'Antes e depois', b: 'O mesmo perfil, com as 5 mudanças.', p: 'o teu perfil anotado, antes e depois'}],
+    ['prova', {foto: 'print-perfil-antes-depois', fy: 0, fundo: 'vermelho', a: 'Antes e depois', b: 'O mesmo perfil, com as 5 mudanças.', p: 'o teu perfil anotado, antes e depois'}],
     ['cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}]
   ]
 },
