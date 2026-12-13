@@ -1552,7 +1552,9 @@ function regroup(chunks, n) {
   let c = chunks.map(x => ({...x}));
   while (c.length > n) { // junta o par vizinho mais curto (sem tocar na capa)
     let best = 1, bl = 1e9;
-    for (let i = 1; i < c.length - 1; i++) { const l = c[i].txt.length + c[i+1].txt.length; if (l < bl) { bl = l; best = i; } }
+    // evita juntar blocos com lista, citação ou "comenta", para não perderem texto
+    const esp = t => /^\s*["“«].{12,}["”»]/m.test(t) || /coment[ae]\s/i.test(t) || t.split('\n').filter(x => LIST_RE.test(x)).length >= 3;
+    for (let i = 1; i < c.length - 1; i++) { const l = c[i].txt.length + c[i+1].txt.length + (esp(c[i].txt) || esp(c[i+1].txt) ? 1e6 : 0); if (l < bl) { bl = l; best = i; } }
     c.splice(best, 2, {txt: c[best].txt + '\n\n' + c[best+1].txt});
   }
   while (c.length < n) { // parte o bloco mais longo em dois
@@ -1581,7 +1583,7 @@ function toSlide(txt, i, n, ctx) {
   }
   if (kw && i >= n - 2) {
     const pos = txt.search(/coment[ae]/i);
-    const before = txt.slice(0, pos).trim().split('\n').pop() || '', after = txt.slice(pos + kw[0].length).trim().replace(/^[,.!:-]\s*/, '');
+    const before = txt.slice(0, pos).trim(), after = txt.slice(pos + kw[0].length).trim().replace(/^[,.!:-]\s*/, '');
     return S('cta', {fundo: 'rosa', a: before, b: kw[1].toUpperCase(), c: after});
   }
   if (quote) {
@@ -1592,12 +1594,21 @@ function toSlide(txt, i, n, ctx) {
   if (list.length >= 3) {
     const pre = []; const post = []; let seen = false;
     for (const x of lines) { if (LIST_RE.test(x)) seen = true; else (seen ? post : pre).push(x); }
-    return S('caixa', {esc: 45, a: pre.join(' '), b: list.map(x => x.replace(LIST_RE, '').replace(/^["“]|["”]$/g, '')).join('\n'), c: post.join(' ').slice(0, 80) + (i < n - 1 ? ' ->' : '')});
+    return S('caixa', {esc: 45, a: pre.join(' '), b: list.map(x => x.replace(LIST_RE, '').replace(/^["“]|["”]$/g, '')).join('\n'), c: post.join(' ') + (i < n - 1 ? ' ->' : '')});
   }
   if (/\d+[.,]?\d*\s?(%|€|k\b|mil\b|seguidores|clientes|visualiza|partilhas|vendas)|\bprint\b|\bresultado/i.test(txt) && txt.length < 260) {
     const [a, b] = firstSentence(txt.replace(/\n/g, ' ')); return S('prova', {fundo: 'castanho', a, b});
   }
   return null; // decide no ritmo
+}
+function perdidas(txt, s) {
+  if (!s) return [];
+  const norm = x => x.replace(LIST_RE, '').replace(/[*"“”«»]/g, '').replace(/\s*->\s*$/, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const out = norm([s.a, s.b, s.c].join(' ').replace(/\n/g, ' '));
+  let lines = txt.split('\n').map(norm).filter(Boolean);
+  if (s.l === 'cta') lines = lines.filter(x => !/coment[ae]\s/.test(x));
+  if (s.l === 'citacao') { const intro = lines.filter(x => !out.includes(x)); if (intro.length === 1 && s.b && intro[0].includes(norm(s.b))) return []; }
+  return lines.filter(x => !out.includes(x));
 }
 function planear(txt, opts) {
   const {chunks, legenda, titulo} = splitRoteiro(txt);
@@ -1607,6 +1618,13 @@ function planear(txt, opts) {
   const notes = [];
   if (!opts.n && chunks.length > 11) notes.push(`O roteiro tinha ${chunks.length} blocos; juntei os mais curtos para ficar em ${cs.length} slides.`);
   let slides = cs.map((c, i) => toSlide(c.txt, i, cs.length, c));
+  // nenhuma frase do roteiro pode desaparecer: se o layout escolhido deixa texto de fora, passa para um layout que leva tudo
+  slides.forEach((s, i) => {
+    const fora = perdidas(cs[i].txt, s);
+    if (!s || !fora.length) return;
+    if (i === 0) notes.push(`Slide 1: o resto do texto da capa não coube: «${fora.join(' ').slice(0, 80)}». Põe-no no slide 2 se quiseres.`);
+    else { slides[i] = null; notes.push(`Slide ${i + 1} juntou vários blocos do roteiro; ficou com foto e texto para não perder frases. Muda o layout no editor se quiseres.`); }
+  });
   // ritmo: o resto alterna foto / liso, sem 2 lisos seguidos e com o slide 2 em liso
   const lisos = ['branco', 'castanho', 'rosa'];
   let li = 0;
