@@ -12,3 +12,7 @@ Modelado do Reel da Lu (DbuAYoog0oz). O vídeo dura 47 s; cada bloco corresponde
 8. (42–47 s) Segue a @catiacreator para aprenderes, de uma vez por todas, a criar conteúdo da forma certa.
 
 Imagem: David de Miguel Ângelo (escultura de domínio público; foto Wikimedia Commons, «'David' by Michelangelo Fir JBU005.jpg», confirmar a licença e o autor na página do ficheiro antes de publicar). Cortado à altura do peito.
+
+## Zonas seguras do Reels
+
+Nenhum texto, botão ou bloco entra nas zonas onde o Instagram põe a interface (em 1080×1920: 220 px em cima, 420 px em baixo, 60 px à esquerda e 120 px à direita), em nenhum momento do vídeo, animações incluídas. Só os fundos e a estátua ocupam o ecrã todo. Para verificar: `node medir.js` (mede de 0,1 em 0,1 s).
