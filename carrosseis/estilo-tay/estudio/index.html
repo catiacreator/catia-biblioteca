@@ -413,7 +413,18 @@ dialog::backdrop{background:#1a0e09aa}
 </dialog>
 <dialog id="ph" aria-label="Guardar no telemóvel">
   <div class="pv-top"><b id="phName"></b><button class="btn" id="phClose">Fechar</button></div>
-  <p class="ph-tip"><b>No iPhone:</b> mantém o dedo em cada foto e escolhe <b>«Guardar nas Fotos»</b>, pela ordem 1, 2, 3… Para irem todos de uma vez para a galeria, usa o Telegram (o bot manda-tos e o Telegram guarda-os sozinho nas Fotos).</p>
+  <p class="ph-tip"><b>No iPhone:</b> carrega em <b>«Guardar os slides nas Fotos»</b>. Vem um só ficheiro com todos os slides; toca em <b>Partilhar</b> e escolhe o atalho <b>«Carrossel para Fotos»</b>. Ficam todos na galeria, pela ordem 1, 2, 3…</p>
+  <details class="ph-tip" id="phHelp"><summary><b>Criar o atalho «Carrossel para Fotos»</b> (só uma vez, 2 minutos)</summary>
+   <ol style="margin:8px 0 0;padding-left:18px;line-height:1.55">
+    <li>Abre a app <b>Atalhos</b> e toca em <b>+</b>. Dá-lhe o nome <b>Carrossel para Fotos</b>.</li>
+    <li>Toca no <b>ⓘ</b> (ou no nome, em cima) e liga <b>Mostrar na folha de partilha</b>. Em «Tipos», deixa só <b>Ficheiros</b>.</li>
+    <li>Junta a ação <b>Extrair arquivo</b> (entrada: <i>Entrada de atalho</i>).</li>
+    <li>Junta <b>Filtrar ficheiros</b>: «Ordenar por» <b>Nome</b>, «Ordem» <b>A a Z</b>.</li>
+    <li>Junta <b>Repetir com cada</b> (com o resultado do passo 4) e, dentro dele, <b>Guardar no álbum de fotografias</b> (<i>Item repetido</i>, álbum <b>Recentes</b>).</li>
+    <li>Guarda. Da primeira vez, o iPhone pergunta se o atalho pode guardar nas Fotos: toca em <b>Permitir sempre</b>.</li>
+   </ol>
+   <p style="margin:8px 0 0">Depois, para cada carrossel: <b>Guardar os slides nas Fotos</b> › <b>Partilhar</b> › <b>Carrossel para Fotos</b>. Se o ficheiro for para a app Ficheiros, abre-o lá, toca em Partilhar e escolhe o atalho.</p>
+  </details>
   <div class="row"><button class="btn pri" id="phAll">Guardar todos</button><button class="btn" id="phLeg">Copiar legenda</button><span class="st" id="phSt" aria-live="polite"></span></div>
   <div id="phGrid"></div>
 </dialog>
@@ -1255,7 +1266,7 @@ async function phOpen(p, car) {
   phS.files = null; const tok = phS, all = $('#phAll');
   all.disabled = true; all.textContent = 'A preparar…';
   Promise.all(urls.map(async (u, i) => { const bl = await (await fetch(u)).blob(); return new File([bl], phS.names[i], {type: bl.type || 'image/jpeg'}); }))
-    .then(f => { if (phS !== tok) return; phS.files = f; all.disabled = false; all.textContent = `Guardar os ${n} slides nas Fotos`; })
+    .then(f => { if (phS !== tok) return; phS.files = f; all.disabled = false; all.textContent = `Guardar os ${n} slides nas Fotos (1 toque)`; })
     .catch(() => { if (phS !== tok) return; all.disabled = false; all.textContent = 'Guardar todos'; });
   $('#phGrid').innerHTML = urls.map((u, i) => `<figure><img src="${esc(u)}" alt="Slide ${i + 1} de ${n}"><button class="btn" data-i="${i}">Guardar ${i + 1}</button></figure>`).join('');
 }
@@ -1280,7 +1291,14 @@ $('#phAll').onclick = async () => {
       try { await navigator.share({files}); st.textContent = 'Feito. Se escolheste «Guardar imagens», estão nas Fotos pela ordem 1, 2, 3…'; return; }
       catch (x) { if (x?.name === 'AbortError') return; }
     }
-    st.textContent = 'Aqui dentro do claude.ai o iPhone não deixa pôr as fotos na galeria de uma vez. Mantém o dedo em cada foto e escolhe «Guardar nas Fotos», ou usa o Telegram: com «Guardar nas Fotos» ligado, os slides chegam sozinhos à galeria.';
+    // sem partilha (dentro do claude.ai): um só ficheiro com os slides por ordem, para o Atalho «Carrossel para Fotos»
+    if (typeof JSZip !== 'function' || !downloads) { st.textContent = 'Ainda a carregar. Tenta outra vez daqui a uns segundos.'; return; }
+    st.textContent = 'A juntar os slides…';
+    const zip = new JSZip(), nome = slug(phS.car.nome);
+    files.forEach((f, i) => zip.file(f.name, f));
+    await downloads.save({filename: nome + '.zip', data: await zip.generateAsync({type: 'blob'})});
+    st.innerHTML = `Pronto: <b>${files.length} slides num só ficheiro</b>. Toca em <b>Partilhar</b> e escolhe o atalho <b>«Carrossel para Fotos»</b>: entram todos na galeria, pela ordem. <a href="#" id="phHow">Como criar o atalho (só uma vez)</a>`;
+    $('#phHow').onclick = e => { e.preventDefault(); $('#phHelp').open = true; $('#phHelp').scrollIntoView({behavior: 'smooth'}); };
   } catch (x) { st.textContent = 'Não deu para guardar todos de uma vez. Guarda um a um.'; }
 };
 $('#phLeg').onclick = async () => { try { await navigator.clipboard.writeText(phS?.car.legenda || ''); toast('Legenda copiada.'); } catch (x) { toast('Não deu para copiar.'); } };
