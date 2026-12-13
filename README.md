@@ -25,3 +25,9 @@ Arquivo de publicações de referência do @catiacreator: texto de cada slide, m
 | Roteiro | Formato | Base |
 |---|---|---|
 | [O algoritmo de 2027 acabou de ser exposto](roteiros/carrossel-algoritmo-2027-exposto.md) | Carrossel · 10 slides | Sequela do post de 2026, com pesquisa de nov 2026 |
+
+## Pesquisas
+
+| Pesquisa | Data | Conteúdo |
+|---|---|---|
+| [Low ticket: o guia completo](pesquisas/low-ticket-guia-completo.md) | 2026-12-13 | Referências, estratégia, funis, tipos, ideias por nicho, entrega, IVA em Portugal e erros comuns |
