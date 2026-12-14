@@ -1,0 +1,183 @@
+{
+ "_leia": "Carrosséis modelados das criadoras de referência. Cada entrada tem só o texto; o gen/novos.py monta os slides nos dois formatos aprovados (passo = capa com foto, passos com telemóvel, 2 fechos com foto; serifa = só texto em serifada centrada, 2 CTA). Para acrescentar um, junta uma entrada e corre: python3 gen/novos.py. O campo fonte guarda o código do post original para não repetir temas.",
+ "vistos": {
+  "cleicenevess": ["Dg577RgstN0", "Dg5lFSZEeLq", "Dg5Mcv0R8up", "Dg41HsNEUco", "Dg3OEVDxU1J", "Dg3AX8DERI5"],
+  "keniabittencourtt": ["Dg6D0DYxjQZ", "Dg57JlhkuL9", "Dg5m5PAS2jf", "Dg5fgRIktk-", "Dg5GlMFABMu", "Dg41EBAgAiD"],
+  "lucureau": ["Dg3nTN4AU7j", "Dg1QcA2ATev", "Dg01zwKAS3J", "DgyowaIgXsL", "DgySOvCmfg-", "Dgv6KGDABKI"]
+ },
+ "carrosseis": [
+  {
+   "criador": "Kênia", "id": "k4-titulo-segue", "fmt": "passo", "fonte": "Dg5fgRIktk-", "data": "2026-12-13",
+   "nome": "K4 · Ninguém segue por causa do tema. Segue por causa do título",
+   "capa": {"a": "Ninguém te segue por causa do tema. Seguem-te por causa do **título**", "emo": "🎯"},
+   "passos": [
+    {"a": "O tema é o **mesmo**", "b": "O que muda é a frase que abre o vídeo. Vê a diferença em 5 exemplos do meu nicho."},
+    {"a": "❌ «Dicas de **Instagram**»", "b": "✅ «O botão que desligaste sem saber e que te esconde de quem não te segue.»"},
+    {"a": "❌ «Como usar o **ChatGPT**»", "b": "✅ «Pedi ao ChatGPT o meu próximo reel e ele acertou no que o meu público queria ouvir.»"},
+    {"a": "❌ «A importância da **constância**»", "b": "✅ «Publiquei 30 dias seguidos. Ao dia 12 quase desisti, e foi aí que tudo mudou.»"},
+    {"a": "❌ «Como fazer **stories**»", "b": "✅ «Os stories que vês às 7 da manhã são os que mais vendem. Mostro-te porquê.»"},
+    {"a": "❌ «Erros nos **reels**»", "b": "✅ «Tens 3 segundos. Se a primeira frase for esta, já perdeste a pessoa.»"},
+    {"a": "A regra **é esta**", "b": "Ninguém procura um tema. Procura uma resposta a uma dúvida que já tem. Escreve o título como essa dúvida."}
+   ],
+   "legenda": "Ninguém abre o Instagram a pensar «hoje quero aprender sobre constância».\n\nMas se aparecer «publiquei 30 dias seguidos e ao dia 12 quase desisti», para e lê.\n\nO conhecimento pode ser o mesmo. O título é que decide se alguém fica.\n\nGuarda estes exemplos e diz-me nos comentários qual é o teu nicho: trago títulos para ele.",
+   "rever": ["Ideia do carrossel da Kênia «6 conteúdos que me fariam seguir um médico». Os exemplos são do teu nicho e escritos por ti.", "O exemplo dos 30 dias: confirma que é uma história tua ou troca por uma verdadeira."]
+  },
+  {
+   "criador": "Kênia", "id": "k5-situacao-nao-aula", "fmt": "serifa", "fonte": "Dg5GlMFABMu", "data": "2026-12-13",
+   "nome": "K5 · A tua cliente não quer uma aula. Quer ver-se no post",
+   "capa": {"a": "A tua cliente não quer uma **aula**. Quer ver-se no post.", "emo": "🪞"},
+   "passos": [
+    {"c": "o erro", "a": "Falas do **tema**", "b": "«O que é o déficit calórico.» «Tipos de corte de cabelo.» «Como funciona a sessão fotográfica.»\n\nEstá certo. E ninguém para."},
+    {"c": "a troca", "a": "Fala da **situação**", "b": "Troca o tema pelo momento que ela vive quando precisa de ti."},
+    {"c": "nutricionista", "a": "«Comes bem a semana toda e ao **domingo** estragas tudo?»", "b": "Em vez de: «O que é a fome emocional.»"},
+    {"c": "cabeleireira", "a": "«Saíste do salão a **adorar** e em casa não consegues repetir?»", "b": "Em vez de: «Como fazer um brushing.»"},
+    {"c": "fotógrafa", "a": "«Odeias todas as fotos em que **apareces?**»", "b": "Em vez de: «Como posar numa sessão.»"},
+    {"c": "faz já", "a": "Escreve a frase que ela diz **em voz alta**", "b": "Quando a tua cliente se queixa, que palavras usa? Essa frase é o teu próximo título."}
+   ],
+   "legenda": "A tua cliente não quer uma aula sobre o teu tema. Quer ver-se no post.\n\nQuando escreves sobre o momento que ela vive, ela para porque se reconhece. Quando escreves sobre o tema, passa à frente.\n\nComenta o teu nicho e eu escrevo-te uma frase destas.",
+   "rever": ["Ideia do carrossel da Kênia «5 conteúdos que, se eu visse no perfil de uma dentista, seguia na hora» (o slide «troca o tema pela situação»). Os exemplos de nichos são teus."]
+  },
+  {
+   "criador": "Kênia", "id": "k6-story-chegada", "fmt": "passo", "fonte": "Dg57JlhkuL9", "data": "2026-12-13",
+   "nome": "K6 · O story de amanhã de manhã que te aproxima de quem te segue",
+   "capa": {"a": "Amanhã de manhã publica **este** story", "emo": "☀️"},
+   "passos": [
+    {"a": "Tira uma foto a **chegar**", "b": "Ao escritório, ao estúdio, à mesa onde trabalhas. Tu ou o sítio, tanto faz."},
+    {"a": "Escreve **uma frase**", "b": "Algo como: «Há uns anos isto era só um sonho. Hoje é segunda-feira normal.»"},
+    {"a": "Põe música **instrumental**", "b": "Uma que esteja a dar no Instagram. Sem letra, para a frase ficar com o protagonismo."},
+    {"a": "Junta a figurinha de **reação**", "b": "A das mãos juntas ou a do coração. Cada toque é uma resposta ao teu story."},
+    {"a": "Porque **funciona**", "b": "Mostra a pessoa por trás do trabalho. E as reações dizem ao Instagram que esse story interessa."}
+   ],
+   "legenda": "Amanhã de manhã, quando chegares ao trabalho, publica isto.\n\nUma foto, uma frase sobre o caminho até aqui, música instrumental e a figurinha de reação.\n\nÉ simples e é dos stories que mais aproximam quem te segue de ti.\n\nGuarda para te lembrares amanhã.",
+   "rever": ["Ideia do carrossel da Kênia «Amanhã tira uma foto chegando no seu trabalho». A frase de exemplo é tua: muda-a para a tua história."]
+  },
+  {
+   "criador": "Kênia", "id": "k7-palavras-chave", "fmt": "serifa", "fonte": "Dg5m5PAS2jf", "data": "2026-12-13",
+   "nome": "K7 · Deixa as hashtags. Usa palavras-chave",
+   "capa": {"a": "Ainda perdes tempo a escolher **hashtags?**", "emo": "🔎"},
+   "passos": [
+    {"c": "o que mudou", "a": "Hoje o Instagram lê o que **dizes**", "b": "As hashtags pesam menos. O que conta são as palavras que mostram do que fala o teu vídeo."},
+    {"c": "1", "a": "Diz a palavra-chave **em voz alta**", "b": "Logo nos primeiros segundos. O Instagram transcreve o que falas."},
+    {"c": "2", "a": "Escreve-a **no ecrã**", "b": "No texto que aparece por cima do vídeo."},
+    {"c": "3", "a": "Põe-na na **legenda**", "b": "Na primeira linha, de forma natural."},
+    {"c": "4", "a": "E no **título** do reel", "b": "O campo que aparece antes de publicar."},
+    {"c": "exemplo", "a": "Se ensinas **IA**", "b": "Usa as palavras que o teu público pesquisa: «ChatGPT», «prompt», «criar conteúdo com IA», «reels com IA». Só as que têm a ver com o vídeo."}
+   ],
+   "legenda": "As hashtags já não decidem quem vê o teu reel.\n\nO Instagram lê o que dizes, o que escreves no ecrã, a legenda e o título. Põe nesses 4 sítios as palavras que o teu público pesquisa.\n\nGuarda e testa no próximo reel.",
+   "rever": ["Ideia do reel da Kênia sobre SEO no Instagram. Confirma se o campo de título do reel aparece na tua app."]
+  },
+  {
+   "criador": "Kênia", "id": "k8-fotos-antigas", "fmt": "passo", "fonte": "DbgYRsWkWMz", "data": "2026-12-14",
+   "nome": "K8 · Tens fotos antigas que nunca publicaste porque estão sem qualidade?",
+   "capa": {"a": "Tens fotos antigas que nunca publicaste porque estão **sem qualidade?**", "emo": "📸"},
+   "passos": [
+    {"a": "Escolhe a **foto**", "b": "Aquela de que gostas mas que está desfocada, escura ou pequena."},
+    {"a": "Abre o **ChatGPT**", "b": "Carrega a foto no clipe e escreve o pedido do slide seguinte."},
+    {"a": "Pede **assim**", "b": "«Melhora a qualidade desta foto. Mantém a minha cara, a roupa e o fundo exatamente iguais. Só mais nítida e com boa luz.»"},
+    {"a": "Compara com a **original**", "b": "Se a cara mudou, pede: «A cara tem de ficar igual à da foto original.»"},
+    {"a": "Publica com a **história**", "b": "«Esta foto tem 6 anos e nunca a mostrei.» As fotos antigas dão das legendas mais pessoais."}
+   ],
+   "legenda": "Aquela foto de que gostas mas que nunca publicaste porque está desfocada pode voltar a servir.\n\nPedes ao ChatGPT para a melhorar sem mudar a tua cara e publicas com a história por trás.\n\nO pedido completo está no slide 4. Guarda para usares hoje.",
+   "rever": ["Ideia do carrossel da Kênia sobre fotos antigas sem qualidade. Testa o pedido no ChatGPT com uma foto tua antes de publicar.", "Slide 4: se quiseres, põe um antes e depois teu (carrega o print na biblioteca e escolhe-o como foto do slide)."]
+  },
+  {
+   "criador": "Kênia", "id": "k9-foto-perfil", "fmt": "serifa", "fonte": "DY7h_B3EVrw", "data": "2026-12-14",
+   "nome": "K9 · Não tens uma foto profissional para o perfil?",
+   "capa": {"a": "Não tens uma foto **profissional** para o perfil? Faz isto.", "emo": "📷"},
+   "passos": [
+    {"c": "porquê", "a": "A foto é o teu **primeiro aperto de mão**", "b": "É o que as pessoas veem antes de lerem a bio. Desfocada ou escura, parece perfil abandonado."},
+    {"c": "1", "a": "Escolhe uma foto com a **cara à luz**", "b": "De frente, sem óculos de sol, a cara inteira."},
+    {"c": "2", "a": "Pede ao **ChatGPT**", "b": "«Transforma esta foto num retrato profissional, fundo liso cor de vinho, luz suave. Mantém a minha cara igual.»"},
+    {"c": "3", "a": "Recorta **no círculo**", "b": "A cara ao centro, com espaço por cima da cabeça."},
+    {"c": "a regra", "a": "Tem de parecer **contigo**", "b": "Se alguém te encontrar na rua, tem de te reconhecer. Se não parece, pede outra versão."}
+   ],
+   "legenda": "Não precisas de pagar uma sessão para teres uma foto de perfil que inspire confiança.\n\nUma foto tua com boa luz, o pedido certo no ChatGPT e um corte com a cara ao centro.\n\nSó uma regra: tem de continuar a parecer contigo.",
+   "rever": ["Ideia do carrossel da Kênia sobre a foto de perfil profissional. Testa o pedido e confirma que a cara fica igual."]
+  },
+  {
+   "criador": "Kênia", "id": "k10-medo-julgada", "fmt": "serifa", "fonte": "DaVApw5EXMO", "data": "2026-12-14",
+   "nome": "K10 · Se não publicas por medo de seres julgada, lê até ao fim",
+   "capa": {"a": "Se não publicas por medo de seres **julgada**, lê até ao fim.", "emo": "👀"},
+   "passos": [
+    {"c": "a verdade", "a": "Quem te julga **não te paga**", "b": "E quem te paga não está a julgar. Está à espera que apareças."},
+    {"c": "repara", "a": "As pessoas pensam em ti **3 segundos**", "b": "Depois passam ao vídeo seguinte e às vidas delas. Tu pensas nesse vídeo durante uma semana."},
+    {"c": "o que custa", "a": "Ficar parada também **tem preço**", "b": "Cada dia sem publicar é um dia em que a pessoa que precisava de ti encontra outra."},
+    {"c": "faz assim", "a": "Publica para **uma pessoa**", "b": "Pensa numa cliente real e fala só com ela. O medo do «toda a gente» fica mais pequeno."},
+    {"c": "lembra-te", "a": "O primeiro é **o pior**", "b": "E o mais importante. Os outros vêm mais fáceis."}
+   ],
+   "legenda": "Eu também tive medo do que iam pensar.\n\nAté perceber que quem julga não paga, e quem paga está à espera que eu apareça.\n\nSe precisas de ler isto hoje, guarda. E manda a quem está a adiar o primeiro vídeo.",
+   "rever": ["Ideia do carrossel da Kênia «Se não publica por medo de ser julgado». A primeira frase da legenda é na primeira pessoa: confirma que te revês nela."]
+  },
+  {
+   "criador": "Luiza", "id": "l5-instagram-ouve", "fmt": "passo", "fonte": "DgySOvCmfg-", "data": "2026-12-10",
+   "nome": "L5 · O Instagram ouve o que dizes?",
+   "capa": {"a": "O Instagram **ouve** o que dizes?", "emo": "🎙️"},
+   "passos": [
+    {"a": "Já te **aconteceu?**", "b": "Falas de um produto e minutos depois aparece-te o anúncio. Não estás a imaginar."},
+    {"a": "O Instagram diz que **não**", "b": "O responsável pela app já respondeu a isto em vídeo: o microfone não está a ouvir as tuas conversas."},
+    {"a": "Motivo 1: já o **tinhas visto**", "b": "O anúncio passou por ti antes. Ficou na cabeça e por isso falaste dele."},
+    {"a": "Motivo 2: passaste a **reparar**", "b": "Depois de falares de uma coisa, vês-a em todo o lado. Não aparece mais. Tu é que notas mais."},
+    {"a": "Motivo 3: conhece os teus **amigos**", "b": "Se alguém próximo pesquisou, tu podes receber o mesmo anúncio."},
+    {"a": "E se ouvisse, **saberias**", "b": "A bateria ia-se num instante e a bolinha do microfone ficava acesa no topo do ecrã."}
+   ],
+   "legenda": "Falaste de um produto e logo a seguir apareceu-te o anúncio. Parece magia, mas há 3 explicações mais simples do que o microfone.\n\nE tu, acreditas ou continuas desconfiada? Conta-me nos comentários.",
+   "rever": ["Ideia do carrossel da Luiza «O Instagram escuta o que você fala?». O responsável do Instagram é o Adam Mosseri: se quiseres o nome no slide 2, acrescenta-o."]
+  },
+  {
+   "criador": "Luiza", "id": "l6-metricas-ordem", "fmt": "serifa", "fonte": "Dg1QcA2ATev", "data": "2026-12-12",
+   "nome": "L6 · As métricas por ordem de importância",
+   "capa": {"a": "Os números que importam num post, **por ordem**", "emo": "📊"},
+   "passos": [
+    {"c": "1", "a": "Quantos passaram **à frente**", "b": "Se muita gente salta o reel logo ao início, muda o gancho: a primeira frase ou a primeira imagem."},
+    {"c": "2", "a": "**Partilhas**", "b": "É o que leva o post a quem não te segue. Antes de publicar, pensa: a quem é que alguém mandava isto?"},
+    {"c": "3", "a": "**Gostos**", "b": "Se forem poucos em relação às visualizações, o problema é o tema ou a forma como falaste dele."},
+    {"c": "4", "a": "**Comentários**", "b": "São o termómetro. Lê onde há mais dúvidas ou discussão: é o teu próximo vídeo."},
+    {"c": "5", "a": "**Guardados**", "b": "Pega no teu post mais guardado e aprofunda uma das dicas no conteúdo seguinte."},
+    {"c": "onde ver", "a": "Está tudo nas **estatísticas**", "b": "Toca em «Ver estatísticas» por baixo do post. Compara sempre com os teus posts anteriores, não com os de outra pessoa."}
+   ],
+   "legenda": "Antes de dizeres que um post correu mal, vê estes 5 números por esta ordem.\n\nCada um diz-te uma coisa diferente: o gancho, o alcance, o tema, as dúvidas e o que vale a pena aprofundar.\n\nGuarda para abrires depois do teu próximo post.",
+   "rever": ["Ideia do post da Luiza «as métricas mais importantes, por ordem». Ela dá percentagens de referência (por exemplo, menos de 40% de reels saltados): deixei-as de fora para usares os teus números como comparação."]
+  },
+  {
+   "criador": "Luiza", "id": "l7-gravar-tres-formas", "fmt": "passo", "fonte": "lucureau-top-gravar", "data": "2026-12-14",
+   "nome": "L7 · Grava para parecer amiga, videochamada ou autoridade",
+   "capa": {"a": "A forma como seguras o telemóvel muda o que **sentem** por ti", "emo": "🎥"},
+   "passos": [
+    {"a": "Para parecer **amiga**", "b": "Telemóvel na mão, braço esticado, a andar ou no sofá. Parece que lhe estás a mandar um vídeo."},
+    {"a": "Para parecer **videochamada**", "b": "Telemóvel apoiado à altura dos olhos, perto, a cara a ocupar quase o ecrã todo."},
+    {"a": "Para parecer **autoridade**", "b": "Tripé um pouco mais longe, a cintura para cima, fundo arrumado e luz de frente."},
+    {"a": "Escolhe pelo **objetivo**", "b": "Proximidade: amiga. Ensinar passo a passo: chamada. Vender ou dar opinião forte: autoridade."},
+    {"a": "Testa **as três**", "b": "Grava o mesmo texto das 3 formas e vê qual soa mais a ti."}
+   ],
+   "legenda": "Não é só o que dizes. É a distância a que estás da câmara.\n\nPerto e na mão parece uma amiga. À altura dos olhos parece uma chamada. No tripé, com fundo arrumado, parece autoridade.\n\nQual destas usas mais?",
+   "rever": ["Ideia do reel mais visto da Luiza (como gravar para parecer amigo, call ou autoridade). Se puderes, põe nos slides 2 a 4 uma foto tua em cada enquadramento."]
+  },
+  {
+   "criador": "Luiza", "id": "l8-gancho-apelativo", "fmt": "serifa", "fonte": "Dgv6KGDABKI", "data": "2026-12-10",
+   "nome": "L8 · O gancho que dá vistas e te tira autoridade",
+   "capa": {"a": "O gancho que te dá **vistas** e te tira autoridade", "emo": "🪝"},
+   "passos": [
+    {"c": "conheces", "a": "«Ninguém te conta **isto**»", "b": "«Pára tudo.» «Isto vai mudar a tua vida.» Funcionam. Por uns segundos."},
+    {"c": "o problema", "a": "Prometes demais e entregas **de menos**", "b": "A pessoa fica, vê que não era nada de especial e da próxima vez já não acredita em ti."},
+    {"c": "a troca", "a": "Promete só o que **entregas**", "b": "Um gancho bom é específico: «O botão que esconde os teus reels de quem não te segue.»"},
+    {"c": "o teste", "a": "Lê o gancho e o **fim** do vídeo", "b": "Se o fim cumpre o que o gancho prometeu, está bom. Se não, reescreve o gancho."}
+   ],
+   "legenda": "Há ganchos que te dão vistas hoje e te tiram credibilidade amanhã.\n\nO segredo não é gritar mais alto. É prometer só o que o vídeo cumpre.\n\nQual é o gancho apelativo que já não suportas ver? Conta-me.",
+   "rever": ["Ideia do reel da Luiza sobre ganchos apelativos."]
+  },
+  {
+   "criador": "Luiza", "id": "l9-recriar-estrutura", "fmt": "passo", "fonte": "lucureau-top-recriar", "data": "2026-12-14",
+   "nome": "L9 · Recria a estrutura, não o vídeo",
+   "capa": {"a": "Um vídeo com milhões de vistas não se **copia**. Desmonta-se.", "emo": "🧩"},
+   "passos": [
+    {"a": "Escolhe um vídeo que **resultou**", "b": "Do teu nicho ou de outro. Guarda-o."},
+    {"a": "Escreve a **estrutura**", "b": "Frase a frase: o que diz no gancho, o que promete, como prova, como acaba."},
+    {"a": "Tira o **conteúdo**", "b": "Fica só o esqueleto: «problema, número, 3 passos, pergunta.»"},
+    {"a": "Enche com o **teu tema**", "b": "Mesma ordem, palavras tuas, exemplos teus."},
+    {"a": "Pede ajuda ao **ChatGPT**", "b": "«Esta é a estrutura de um vídeo. Escreve um roteiro com ela sobre [o teu tema], com as minhas palavras.»"}
+   ],
+   "legenda": "Copiar um vídeo dá problemas. Recriar a estrutura dá resultados.\n\nO gancho, a promessa, a prova e o fecho funcionam em qualquer tema. O que muda são as tuas palavras e os teus exemplos.\n\nGuarda e faz o teste com um vídeo que te tenha parado esta semana.",
+   "rever": ["Ideia do reel da Luiza sobre o original e a versão recriada (1,1 M)."]
+  }
+ ]
+}
