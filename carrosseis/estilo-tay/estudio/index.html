@@ -281,7 +281,7 @@ dialog::backdrop{background:#1a0e09aa}
       <p class="hint prOnly">Carrosséis modelados para ti, na tua voz. Os da Tay contam o conteúdo dela em forma de história, com a fórmula da Luiza e sem nenhuma frase igual. Os da Luiza seguem os formatos dos reels mais vistos dela. Cada um tem as fotos escolhidas para o tema, a legenda e o que tens de confirmar antes de publicar.</p>
       <p class="hint prOnly">Para mudar a foto de um slide, toca nele e carrega em «Trocar foto»: escolhes outra da biblioteca e fica guardada como a tua versão.</p>
       <p class="hint prOnly">Quando publicares um, carrega em «Marcar como publicado» e ele passa para o separador Publicados.</p>
-      <p class="hint prOnly">"Descarregar" dá-te um ZIP com os PNG 1080×1350 e a legenda. "Enviar para o Telegram" manda os slides um a um para o teu Telegram, e a legenda no fim.</p>
+      <p class="hint prOnly">"Descarregar" dá-te um ZIP com os PNG 1080×1350 e a legenda. "Enviar para o Telegram" manda os slides num álbum, pela ordem, e a legenda no fim. No Telegram guardas o álbum inteiro nas Fotos.</p>
     </div>
     <details class="panel tg" id="tgBox">
       <summary><b>Ligar o meu Telegram</b> <span class="st" id="tgState"></span></summary>
@@ -444,7 +444,7 @@ dialog::backdrop{background:#1a0e09aa}
    </ol>
    <p style="margin:8px 0 0">Depois, para cada carrossel: <b>Guardar os slides nas Fotos</b> › <b>Partilhar</b> › <b>Carrossel para Fotos</b>. Se o ficheiro for para a app Ficheiros, abre-o lá, toca em Partilhar e escolhe o atalho.</p>
   </details>
-  <div class="row"><button class="btn pri" id="phAll">Guardar todos</button><button class="btn" id="phLeg">Copiar legenda</button><span class="st" id="phSt" aria-live="polite"></span></div>
+  <div class="row"><button class="btn pri" id="phAll">Guardar todos</button><button class="btn dark" id="phTg">Enviar para o Telegram</button><button class="btn" id="phLeg">Copiar legenda</button><span class="st" id="phSt" aria-live="polite"></span></div>
   <div id="phGrid"></div>
 </dialog>
 <input type="file" id="fileIn" accept="image/jpeg,image/png,image/webp" multiple hidden>
@@ -1344,10 +1344,19 @@ async function sendTelegram(car, st) {
   try { blobs = await renderPNGs(car); } catch (e) { return toast('Não foi possível criar as imagens. Tenta outra vez.'); }
   const n = blobs.length, base = slug(car.nome);
   try {
-    for (let i = 0; i < n; i++) {
-      st.textContent = `A enviar o slide ${i + 1} de ${n}…`;
-      const file = [blobs[i], `${base}-${String(i + 1).padStart(2, '0')}.png`], cap = (i === 0 ? car.nome + ' · ' : '') + `slide ${i + 1}/${n}`;
-      await tgCall(c.doc ? 'sendDocument' : 'sendPhoto', tgForm({chat_id: c.chat, caption: cap, [c.doc ? 'document' : 'photo']: file}));
+    // em álbum (até 10 por álbum), pela ordem: no Telegram guardas o álbum inteiro nas Fotos de uma vez
+    const kind = c.doc ? 'document' : 'photo';
+    for (let g = 0; g < n; g += 10) {
+      const part = blobs.slice(g, g + 10);
+      st.textContent = n > 10 ? `A enviar os slides ${g + 1}–${g + part.length} de ${n}…` : `A enviar os ${n} slides…`;
+      if (part.length === 1) {
+        await tgCall(c.doc ? 'sendDocument' : 'sendPhoto', tgForm({chat_id: c.chat, caption: `${car.nome} · slide ${g + 1}/${n}`, [kind]: [part[0], `${base}-${String(g + 1).padStart(2, '0')}.png`]}));
+        continue;
+      }
+      const f = new FormData(); f.append('chat_id', c.chat);
+      f.append('media', JSON.stringify(part.map((_, i) => Object.assign({type: kind, media: `attach://s${i}`}, g + i === 0 ? {caption: `${car.nome} · ${n} slides`} : {}))));
+      part.forEach((b, i) => f.append(`s${i}`, b, `${base}-${String(g + i + 1).padStart(2, '0')}.png`));
+      await tgCall('sendMediaGroup', f);
     }
     if (car.legenda) await tgCall('sendMessage', tgForm({chat_id: c.chat, text: 'Legenda:\n\n' + car.legenda}));
     st.textContent = `Enviado: ${n} slides e a legenda.`; toast('Enviado para o teu Telegram.');
@@ -1473,6 +1482,7 @@ $('#phAll').onclick = async () => {
     $('#phHow').onclick = e => { e.preventDefault(); $('#phHelp').open = true; $('#phHelp').scrollIntoView({behavior: 'smooth'}); };
   } catch (x) { st.textContent = 'Não deu para guardar todos de uma vez. Guarda um a um.'; }
 };
+$('#phTg').onclick = async () => { if (!phS) return; const b = $('#phTg'); b.disabled = true; try { const c = tgCfg(); if (!c.token || !c.chat) $('#ph').close(); await sendTelegram(phS.car, $('#phSt')); } finally { b.disabled = false; } };
 $('#phLeg').onclick = async () => { try { await navigator.clipboard.writeText(phS?.car.legenda || ''); toast('Legenda copiada.'); } catch (x) { toast('Não deu para copiar.'); } };
 $('#phClose').onclick = () => $('#ph').close();
 let pvS = null;
