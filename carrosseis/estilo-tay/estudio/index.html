@@ -168,10 +168,10 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .clx.stt .hl{color:var(--ac) !important;font-style:italic}
 .slide .nt1{font-family:Poppins,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:-.3px}
 .slide .nt1 .hl{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;text-transform:none;font-size:1.4em;line-height:.85;letter-spacing:0}
-.slide .srf{font-family:'Instrument Serif',Georgia,serif;color:#FFF6EE;line-height:.96;letter-spacing:-1.1px;word-spacing:-1px;-webkit-text-stroke:.9px #FFF6EE}
-.slide .srf .hl{color:#FDEDAF !important;font-weight:400;-webkit-text-stroke-color:#FDEDAF}
-.slide .srfb{font-family:'Instrument Serif',Georgia,serif;color:#FFF6EE;line-height:1.1;letter-spacing:-.7px;word-spacing:-.5px;-webkit-text-stroke:.45px #FFF6EE;margin-top:10px}
-.slide .srfb .hl{color:#FDEDAF !important;font-weight:400;-webkit-text-stroke-color:#FDEDAF}
+.slide .srf{font-family:'Instrument Serif',Georgia,serif;color:#FFF6EE;line-height:.96;letter-spacing:-.6px;text-shadow:.35px 0 #FFF6EE,-.35px 0 #FFF6EE,0 .3px #FFF6EE}
+.slide .srf .hl{color:#FDEDAF !important;font-weight:400;text-shadow:.35px 0 #FDEDAF,-.35px 0 #FDEDAF,0 .3px #FDEDAF}
+.slide .srfb{font-family:'Instrument Serif',Georgia,serif;color:#FFF6EE;line-height:1.1;letter-spacing:-.35px;text-shadow:.2px 0 #FFF6EE,-.2px 0 #FFF6EE;margin-top:10px}
+.slide .srfb .hl{color:#FDEDAF !important;font-weight:400;text-shadow:.2px 0 #FDEDAF,-.2px 0 #FDEDAF}
 .slide .nt2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;line-height:.95}
 .slide .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffffff88;font-size:13px}
 /* roteiro */
@@ -688,6 +688,8 @@ function zineFrame(top, bot, dark) {
 }
 
 /* ---------- desenhar um slide ---------- */
+const _dotC = {}; const dotSvg = (dot, step, r) => { const k = dot + step + r; if (!_dotC[k]) { const c = document.createElement('canvas'), z = 8; c.width = c.height = Math.round(step * z); const x = c.getContext('2d'); x.fillStyle = dot; x.beginPath(); x.arc(c.width / 2, c.height / 2, r * z, 0, Math.PI * 2); x.fill(); _dotC[k] = c.toDataURL('image/png'); } return `url(${_dotC[k]})`; };
+const dotsDiv = (dot, step, r = 1.1) => `<div style="position:absolute;inset:0;background-image:${dotSvg(dot, step, r)};background-size:${step}px ${step}px;background-repeat:repeat;z-index:0"></div>`;
 function slideHTML(s) {
   const lay = L[s.l] || L.liso, F = fotoById(s.foto), u = F ? (F.tipo === 'Prova' ? F.src : urlFor(F)) : null;
   const t = tone(s.fundo); let hlc = '#F7E59B'; const hlCss = c => (hlc = c, '');
@@ -842,11 +844,11 @@ function slideHTML(s) {
           + (s.c ? `<p data-f="c" style="color:#FFFFFF;font-size:9.5px;margin-top:6px;opacity:.9">${esc(s.c)}</p>` : ''), 'left:26px;right:26px;bottom:34px;text-align:center');
       break; }
     case 'serifa': {
-      bg = `radial-gradient(rgba(255,200,180,.30) 1.1px, transparent 1.6px) 7px 7px/15.5px 15.5px, #5D0B0F`;
+      bg = '#5D0B0F'; const DOTS = dotsDiv('rgba(255,200,180,.30)', 15.5);
       const cr = '#FFF6EE', am = '#FDEDAF';
       hlCss(am);
       const ik = (s.c || '').trim(), ic = s.capa && ik ? (ICON3D[ik.toLowerCase()] || `<div style="font-size:52px;line-height:1">${esc(ik)}</div>`) : '';
-      const tag = `<p style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:'Instrument Serif',Georgia,serif;font-size:15px;letter-spacing:-.4px;-webkit-text-stroke:.3px ${am};color:${am};opacity:.9;z-index:3">@catiacreator</p>`;
+      const tag = `<p style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:'Instrument Serif',Georgia,serif;font-size:15px;letter-spacing:-.4px;color:${am};opacity:.9;z-index:3">@catiacreator</p>`;
       const zl = (t, k, lo, hi) => Math.min(hi, Math.max(lo, k / Math.sqrt(Math.max(1, String(t || '').replace(/\*\*/g, '').length))));
       const tt = z => s.a ? `<p class="srf" data-f="a" style="font-size:${z}px">${fmt(s.a)}</p>` : '';
       const tx = z => s.b ? String(s.b).split(/\n\s*\n/).map(x => `<p class="srfb" data-f="b" style="font-size:${z}px">${fmt(x.trim())}</p>`).join('') : '';
@@ -859,9 +861,10 @@ function slideHTML(s) {
       } else {
         h = blk(kick + tt(zl(s.a, 330, 24, 44)) + tx(zl(s.b, 270, 18, 26)), 'left:30px;right:30px;top:50%;transform:translateY(-50%);text-align:center') + tag;
       }
+      h = DOTS + h;
       break; }
     case 'passo': {
-      bg = `radial-gradient(rgba(255,235,200,.13) 1px, transparent 1.5px) 0 0/12px 12px, #6B1B23`;
+      bg = '#6B1B23'; const DOTS = dotsDiv('rgba(255,235,200,.13)', 12, 1);
       const cr = '#FBEBD8', am = '#F5E3A1';
       const tag = `<p style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:9px;color:${cr};opacity:.8;z-index:3">@catiacreator</p>`;
       const pill = (x, z) => `<span style="display:inline-block;background:${am};color:#6B1B23;font-family:Poppins,sans-serif;font-weight:700;font-size:${z}px;line-height:1.25;padding:4px 8px;border-radius:5px">${esc(x)}</span>`;
@@ -880,6 +883,7 @@ function slideHTML(s) {
       } else {
         h = blk(`<div style="text-align:center">${num}</div>` + tt(31 * fit(s.a, 50)) + tx(15 * fit(s.b, 170)) + (s.c ? `<div data-f="c" style="margin-top:12px;text-align:center">${pill(s.c, 9)}</div>` : ''), 'left:36px;right:36px;top:50%;transform:translateY(-50%);text-align:center') + tag;
       }
+      h = DOTS + h;
       break; }
     case 'fecho': {
       const am = '#F5E3A1';
