@@ -828,7 +828,7 @@ function slideHTML(s) {
         + zineFrame(1, 1, dk);
       break; }
     case 'nota': {
-      h = hlCss('#F7E59B') + bgp() + ov(`linear-gradient(180deg,rgba(94,20,32,0) 35%,rgba(94,20,32,${0.45+e}) 100%)`)
+      h = hlCss('#F7E59B') + bgp() + ov(`linear-gradient(180deg,rgba(85,26,32,0) 35%,rgba(85,26,32,${0.45+e}) 100%)`)
         + blk(`<div style="text-align:left;margin:0 0 4px 22px;display:flex;align-items:flex-end;gap:2px"><span style="font-size:13px">📌</span><span class="hw" style="color:#FFFFFF;font-size:11px;display:inline-block;transform:rotate(-7deg);margin-bottom:6px">guarda este post</span></div>`
           + `<svg width="34" height="22" viewBox="0 0 34 22" style="display:block;margin:-4px 0 2px 40px" fill="none"><path d="M3 2 C 6 12, 14 17, 27 17" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><path d="M22 12 L 28 17 L 22 21" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
           + (s.a ? `<p class="nt1" data-f="a" style="color:#FFF1DA;font-size:${23 * fit(s.a, 50)}px">${fmt(s.a)}</p>` : '')
@@ -836,10 +836,10 @@ function slideHTML(s) {
           + (s.c ? `<p data-f="c" style="color:#FFFFFF;font-size:9.5px;margin-top:6px;opacity:.9">${esc(s.c)}</p>` : ''), 'left:26px;right:26px;bottom:34px;text-align:center');
       break; }
     case 'passo': {
-      bg = `radial-gradient(rgba(255,235,200,.13) 1px, transparent 1.5px) 0 0/12px 12px, #5E1420`;
+      bg = `radial-gradient(rgba(255,235,200,.13) 1px, transparent 1.5px) 0 0/12px 12px, #551A20`;
       const cr = '#FBEBD8', am = '#F5E3A1';
       const tag = `<p style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:9px;color:${cr};opacity:.8;z-index:3">@catiacreator</p>`;
-      const pill = (x, z) => `<span style="display:inline-block;background:${am};color:#5E1420;font-family:Poppins,sans-serif;font-weight:700;font-size:${z}px;line-height:1.25;padding:4px 8px;border-radius:5px">${esc(x)}</span>`;
+      const pill = (x, z) => `<span style="display:inline-block;background:${am};color:#551A20;font-family:Poppins,sans-serif;font-weight:700;font-size:${z}px;line-height:1.25;padding:4px 8px;border-radius:5px">${esc(x)}</span>`;
       const num = s.num ? `<div style="margin-bottom:9px">${pill(s.num, 11)}</div>` : '';
       const tt = z => s.a ? `<p class="pt" data-f="a" style="color:${cr};font-size:${z}px;line-height:1.02">${fmt(s.a)}</p>` : '';
       const tx = z => s.b ? `<p class="ptx" data-f="b" style="color:${cr};font-size:${z}px;margin-top:9px;opacity:.95">${fmt(s.b)}</p>` : '';
@@ -859,8 +859,8 @@ function slideHTML(s) {
     case 'fecho': {
       const am = '#F5E3A1';
       hlCss('#FBEBD8');
-      const bt = (s.b || '').split('|').map(x => x.trim()).filter(Boolean).map((x, i) => `<span style="display:inline-block;font-family:Poppins,sans-serif;font-weight:800;font-size:13px;padding:5px 12px;border-radius:5px;${i ? `border:1.5px solid ${am};color:${am}` : `background:${am};color:#5E1420;border:1.5px solid ${am}`}">${esc(x)}</span>`).join('<span style="display:inline-block;width:8px"></span>');
-      h = bgp() + ov(`linear-gradient(180deg,rgba(94,20,32,0) 42%,rgba(94,20,32,${0.55 + e * .6}) 100%)`)
+      const bt = (s.b || '').split('|').map(x => x.trim()).filter(Boolean).map((x, i) => `<span style="display:inline-block;font-family:Poppins,sans-serif;font-weight:800;font-size:13px;padding:5px 12px;border-radius:5px;${i ? `border:1.5px solid ${am};color:${am}` : `background:${am};color:#551A20;border:1.5px solid ${am}`}">${esc(x)}</span>`).join('<span style="display:inline-block;width:8px"></span>');
+      h = bgp() + ov(`linear-gradient(180deg,rgba(85,26,32,0) 42%,rgba(85,26,32,${0.55 + e * .6}) 100%)`)
         + blk((s.a ? `<p class="pt" data-f="a" style="color:#FBEBD8;font-size:${20 * fit(s.a, 50)}px">${fmt(s.a)}</p>` : '')
           + (bt ? `<div data-f="b" style="margin-top:12px">${bt}</div>` : '')
           + (s.c ? `<p class="ptx" data-f="c" style="color:#FBEBD8;font-size:9.5px;margin-top:10px">${fmt(s.c)}</p>` : ''), 'left:26px;right:26px;bottom:30px;text-align:center');
