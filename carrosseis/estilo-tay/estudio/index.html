@@ -168,10 +168,10 @@ input[type=range]{width:100%;accent-color:var(--hot);min-height:30px}
 .slide .clx.stt .hl{color:var(--ac) !important;font-style:italic}
 .slide .nt1{font-family:Poppins,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:-.3px}
 .slide .nt1 .hl{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;text-transform:none;font-size:1.4em;line-height:.85;letter-spacing:0}
-.slide .srf{font-family:'Instrument Serif',Georgia,serif;color:#FFF6EE;line-height:.96;letter-spacing:-.6px;text-shadow:.35px 0 #FFF6EE,-.35px 0 #FFF6EE,0 .3px #FFF6EE}
-.slide .srf .hl{color:#FDEDAF !important;font-weight:400;text-shadow:.35px 0 #FDEDAF,-.35px 0 #FDEDAF,0 .3px #FDEDAF}
-.slide .srfb{font-family:'Instrument Serif',Georgia,serif;color:#FFF6EE;line-height:1.1;letter-spacing:-.35px;text-shadow:.2px 0 #FFF6EE,-.2px 0 #FFF6EE;margin-top:10px}
-.slide .srfb .hl{color:#FDEDAF !important;font-weight:400;text-shadow:.2px 0 #FDEDAF,-.2px 0 #FDEDAF}
+.slide .srf{font-family:'Advercase','Instrument Serif',Georgia,serif;color:#FFF6EE;line-height:1.04;letter-spacing:-.4px}
+.slide .srf .hl{color:#FDEDAF !important;font-weight:400}
+.slide .srfb{font-family:'Advercase','Instrument Serif',Georgia,serif;color:#FFF6EE;line-height:1.18;letter-spacing:-.2px;margin-top:10px}
+.slide .srfb .hl{color:#FDEDAF !important;font-weight:400}
 .slide .nt2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;line-height:.95}
 .slide .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffffff88;font-size:13px}
 /* roteiro */
@@ -849,7 +849,7 @@ function slideHTML(s) {
       const cr = '#FFF6EE', am = '#FDEDAF';
       hlCss(am);
       const ik = (s.c || '').trim(), ic = s.capa && ik ? (ICON3D[ik.toLowerCase()] || `<div style="font-size:52px;line-height:1">${esc(ik)}</div>`) : '';
-      const tag = `<p style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:'Instrument Serif',Georgia,serif;font-size:15px;letter-spacing:-.4px;color:${am};opacity:.9;z-index:3">@catiacreator</p>`;
+      const tag = `<p style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:'Advercase','Instrument Serif',Georgia,serif;font-size:12px;letter-spacing:-.2px;color:${am};opacity:.9;z-index:3">@catiacreator</p>`;
       const zl = (t, k, lo, hi) => Math.min(hi, Math.max(lo, k / Math.sqrt(Math.max(1, String(t || '').replace(/\*\*/g, '').length))));
       const tt = z => s.a ? `<p class="srf" data-f="a" style="font-size:${z}px">${fmt(s.a)}</p>` : '';
       const tx = z => s.b ? String(s.b).split(/\n\s*\n/).map(x => `<p class="srfb" data-f="b" style="font-size:${z}px">${fmt(x.trim())}</p>`).join('') : '';
@@ -1237,6 +1237,7 @@ $('#expBtn').onclick = async () => {
 async function renderPNGs(car, label = 'Slide') {
   const box = $('#exp'), out = [];
   await Promise.all(car.slides.flatMap(s => [s.foto, s.foto2, s.foto3]).map(fotoById).filter(Boolean).map(f => (urlFor(f), pending[f.id])));
+  await Promise.all(['400 20px Advercase', '400 20px "Instrument Serif"'].map(f => document.fonts.load(f).catch(() => {})));
   await document.fonts.ready;
   try {
     for (let i = 0; i < car.slides.length; i++) {
