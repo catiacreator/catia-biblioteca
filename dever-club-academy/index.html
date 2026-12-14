@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa técnico da Viral Club Academy</title>
+<meta name="claude:search" content="Aula em formato de plataforma de cursos que mostra, passo a passo, como montar uma escola online com Cloudflare, Supabase, Resend, Stripe, GitHub e Vercel. Tem menu lateral com as aulas, barra de progresso, botões para abrir cada serviço, esquemas e ilustrações de cada ecrã, código para copiar, tabela de chaves, erros comuns e custos. Visual branco, roxo e rosa, com tema claro e escuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* ===== Claro: tema principal ===== */
+:root,[data-tema="claro"]{
+  --bg:#FFFFFF; --bg2:#FAF7FD; --card:#F5F1FA; --glass:#FAF7FD; --glass2:rgb(31 16 56 / .05); --glass3:rgb(31 16 56 / .09);
+  --edge:rgb(31 16 56 / .08); --edge2:rgb(31 16 56 / .16);
+  --ink:#1A1028; --text2:#43385A; --muted:#6B6180; --dim:#9A90AE;
+  --red:#6A2FD6; --glow:rgb(106 47 214 / .2); --rose:#E0418F;
+  --soft:#F1E6FF; --soft-ink:#1A1028; --pinksoft:#FFE3F0;
+  --active-bg:#6A2FD6; --active-ink:#FFFFFF; --ok:#1F8A4C;
+  --input:#FFFFFF; --code:#22123F;
+  color-scheme:light;
+}
+/* ===== Escuro: roxo-noite ===== */
+[data-tema="escuro"]{
+  --bg:#130D1D; --bg2:#181024; --card:#211830; --glass:rgb(255 255 255 / .03); --glass2:rgb(255 255 255 / .06); --glass3:rgb(255 255 255 / .1);
+  --edge:rgb(255 255 255 / .08); --edge2:rgb(255 255 255 / .16);
+  --ink:#F4EEFC; --text2:#D3C9E3; --muted:#A397B8; --dim:#6F6385;
+  --red:#B48CFF; --glow:rgb(180 140 255 / .3); --rose:#FF7AB8;
+  --soft:#3A2463; --soft-ink:#F4EEFC; --pinksoft:#4A1E36;
+  --active-bg:#F4EEFC; --active-ink:#1A1028; --ok:#5BE49B;
+  --input:rgb(255 255 255 / .05); --code:#0C0714;
+  color-scheme:dark;
+}
+:root{
+  --title:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --sans:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --side:340px; --rail:64px; --r:24px;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:20px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+img,svg{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}
+a{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:10px}
+[tabindex="-1"]:focus{outline:none}
+.skip{position:absolute;left:8px;top:-60px;background:var(--red);color:#fff;padding:10px 14px;border-radius:99px;z-index:100;font-weight:600}
+.skip:focus{top:8px}
+.readline{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--rose));z-index:70}
+
+/* ============ Layout: barra lateral fixa ============ */
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--bg2);border-right:1px solid var(--edge);display:flex;flex-direction:column;z-index:40;scrollbar-width:thin}
+.content{min-width:0;display:flex;flex-direction:column}
+.side-head{padding:22px 20px 16px}
+.railbtn,.railpct{display:none}
+.side-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.side-back{font-size:12.5px;font-weight:500;color:var(--muted)}
+.closenav{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge2);background:var(--glass2);cursor:pointer;font-size:15px}
+.side-title{display:block;font-family:var(--title);font-weight:500;font-size:21px;line-height:1.15;letter-spacing:-.01em;margin-top:8px;color:var(--ink);text-decoration:none}
+.side-title em{font-style:normal;color:var(--red)}
+.side-prog{margin-top:16px}
+.bar{height:5px;border-radius:9px;background:var(--glass3);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--rose));border-radius:9px;transition:width .5s var(--ease)}
+.side-prog-t{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.side-nav{padding:0 14px 20px;flex:1}
+.nav-g{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:18px 8px 8px}
+.navlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.navlist a{display:grid;grid-template-columns:40px 1fr 18px;gap:12px;align-items:center;min-height:60px;padding:10px 14px 10px 12px;border-radius:16px;background:var(--glass2);color:var(--ink);text-decoration:none;transition:background .2s}
+.navlist a:hover{background:var(--glass3)}
+.navlist .ic{width:40px;height:40px;border-radius:50%;background:var(--glass3);display:grid;place-items:center;font-weight:600;font-size:13.5px}
+.navlist .tx b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.navlist .tx small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.navlist .arr{color:var(--muted);font-size:16px}
+.navlist a.done .ic{background:var(--ok);color:#fff}
+.navlist a[aria-current="page"]{background:var(--active-bg);color:var(--active-ink)}
+.navlist a[aria-current="page"] .ic{background:var(--rose);color:#fff}
+.navlist a[aria-current="page"] .tx small,.navlist a[aria-current="page"] .arr{color:inherit;opacity:.75}
+.side-head{order:0}.side-foot{order:1;padding:0 20px 6px}.side-nav{order:2}
+.temabtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--edge2);background:var(--glass2);font-weight:500;font-size:15px;cursor:pointer}
+.temabtn:hover{background:var(--glass3)}
+.scrim{display:none}
+
+/* Telemóvel e tablet: barra estreita + menu completo ao tocar */
+@media (max-width:899px){
+  .app{grid-template-columns:var(--rail) minmax(0,1fr)}
+  .side{width:var(--rail);overflow-x:hidden;scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side-head{padding:10px 0 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .railbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge2);background:var(--glass2);cursor:pointer}
+  .railbtn svg{width:20px;height:20px}
+  .railpct{display:block;font-weight:600;font-size:11px;color:var(--red)}
+  .side-full{display:none}
+  .side-nav{padding:4px 0 12px}
+  .nav-g{display:none}
+  .navlist{gap:6px}
+  .navlist a{grid-template-columns:1fr;justify-items:center;padding:0;min-height:44px;background:transparent}
+  .navlist a[aria-current="page"]{background:transparent}
+  .navlist .tx,.navlist .arr{display:none}
+  .side-foot{padding:2px 0 8px;display:flex;justify-content:center}
+  .temabtn{padding:0;width:44px;justify-content:center}
+  .temabtn .tx2{display:none}
+  body.side-open .side{position:fixed;left:0;top:0;bottom:0;width:min(88vw,340px);box-shadow:20px 0 60px rgba(0,0,0,.45);z-index:60}
+  body.side-open .side-head{display:block;padding:18px 18px 12px}
+  body.side-open .railbtn,body.side-open .railpct{display:none}
+  body.side-open .side-full{display:block}
+  body.side-open .closenav{display:grid;place-items:center}
+  body.side-open .side-nav{padding:0 12px 16px}
+  body.side-open .nav-g{display:block}
+  body.side-open .navlist{gap:8px}
+  body.side-open .navlist a{grid-template-columns:40px 1fr 18px;justify-items:stretch;padding:10px 14px 10px 12px;min-height:60px;background:var(--glass2)}
+  body.side-open .navlist a[aria-current="page"]{background:var(--active-bg)}
+  body.side-open .navlist .tx,body.side-open .navlist .arr{display:block}
+  body.side-open .side-foot{justify-content:flex-start;padding:0 18px 6px}
+  body.side-open .temabtn{width:auto;padding:8px 18px}
+  body.side-open .temabtn .tx2{display:inline}
+  body.side-open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55}
+  body.side-open{overflow:hidden}
+}
+
+/* ============ Página ============ */
+main{width:100%}
+.wrap{padding:22px 16px 50px;max-width:1000px}
+@media(min-width:900px){.wrap{padding:36px 48px 70px}}
+.band{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--edge);border-radius:26px;padding:26px 22px 28px;margin:8px 8px 30px;box-shadow:0 0 0 8px var(--glass)}
+.band::before{content:"";position:absolute;right:-12%;top:-40%;width:70%;height:150%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rose) 22%,transparent),transparent);pointer-events:none}
+.band>*{position:relative}
+.bandtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.bandtop b{font-weight:600}
+.band h1{font-family:var(--title);font-weight:500;font-size:clamp(28px,6.2vw,42px);line-height:1.1;letter-spacing:-.015em;margin:14px 0 0;max-width:820px}
+.band h1 em{font-style:normal;color:var(--red)}
+.band .meta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--glass2);border:1px solid var(--edge);border-radius:99px;padding:7px 14px;font-size:13.5px;color:var(--text2)}
+.band .meta::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rose);box-shadow:0 0 10px var(--rose)}
+@media(min-width:900px){.band{padding:40px 42px 42px}}
+
+h2{font-family:var(--title);font-weight:500;font-size:clamp(26px,5.6vw,36px);line-height:1.05;letter-spacing:-.01em;margin:44px 0 14px}
+h3{font-family:var(--title);font-weight:600;font-size:21px;line-height:1.15;margin:0}
+p{margin:0 0 12px}
+.lead{font-size:18px;line-height:1.6;color:var(--text2);margin:0 0 28px;padding-left:18px;border-left:3px solid var(--rose)}
+.lead strong{color:var(--ink)}
+.label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:30px 0 12px}
+.note{font-size:14px;color:var(--muted)}
+.box{background:var(--card);border-radius:var(--r);padding:22px;margin:0 0 24px}
+.box h3{margin:0 0 10px}
+.box p:last-child{margin-bottom:0}
+.box.yellow{background:var(--soft);color:var(--soft-ink)}
+.box.pink{background:var(--pinksoft)}
+.box.bordo{background:linear-gradient(135deg,color-mix(in srgb,var(--rose) 20%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--rose) 35%,transparent)}
+.ticks{list-style:none;margin:0;padding:0}.ticks li{position:relative;padding-left:30px;margin:0 0 10px}
+.ticks li:before{content:"✓";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--rose);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.steps{counter-reset:s;list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px}
+.steps li{counter-increment:s;position:relative;padding:16px 18px 16px 66px;min-height:64px;background:var(--card);border-radius:18px}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.trio{display:grid;gap:12px;margin:0 0 24px}
+.trio>div{background:var(--card);border-radius:var(--r);padding:20px 22px}
+.trio b{display:block;font-family:var(--title);font-weight:500;color:var(--red);font-size:24px;margin-bottom:6px}
+@media(min-width:760px){.trio{grid-template-columns:repeat(3,1fr)}}
+.grid2{display:grid;gap:12px;margin:0 0 24px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 22px;border-radius:99px;border:1px solid var(--edge2);background:var(--glass2);color:var(--ink);font-weight:500;font-size:15px;cursor:pointer;text-decoration:none;line-height:1.2;text-align:center;transition:background .2s,box-shadow .2s,transform .15s}
+.btn:hover{background:var(--glass3)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;box-shadow:0 8px 28px -8px var(--glow)}
+[data-tema="escuro"] .btn.primary{color:#1A1028}
+.btn.pink{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:600}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+
+/* Links de serviços */
+.svc{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:0 0 24px}
+.svc a{display:grid;grid-template-columns:48px 1fr 20px;gap:14px;align-items:center;padding:16px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid transparent;transition:border-color .2s,background .2s}
+.svc a:hover{border-color:var(--red)}
+.svc .lg{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff}
+.svc b{display:block;font-size:15.5px}
+.svc small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.svc .go{color:var(--red);font-size:18px}
+
+/* Capa */
+.cover{text-align:center;padding:16px 0 10px}
+.hello{display:inline-flex;align-items:center;gap:10px;background:var(--glass2);border:1px solid var(--edge);border-radius:99px;padding:8px 16px;font-size:14.5px;font-weight:500}
+.live{width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 10px var(--rose);display:inline-block}
+.cover h1{font-family:var(--title);font-weight:500;font-size:clamp(34px,8vw,58px);line-height:1.05;letter-spacing:-.02em;margin:26px auto 20px;max-width:900px}
+.cover h1 em{font-style:normal;color:var(--red)}
+.cover .sub{font-size:18px;color:var(--muted);margin:0 auto 30px;max-width:640px}
+.resume{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--edge);border-radius:99px;padding:8px;max-width:820px;margin:0 auto 30px;box-shadow:0 20px 50px -30px var(--glow)}
+.resume .av{width:56px;height:56px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--red),var(--rose));display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+.resume .rt{flex:1;min-width:0}
+.resume small{display:block;color:var(--rose);font-size:13px;font-weight:600}
+.resume b{display:block;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume .btn{flex:none}
+@media(max-width:520px){.resume{border-radius:22px;flex-wrap:wrap;padding:12px}.resume .btn{width:100%}}
+
+/* Esquemas */
+.fig{margin:0 0 26px;background:var(--card);border-radius:var(--r);padding:16px}
+.fig .sc{overflow-x:auto}
+.fig svg{width:100%;height:auto;min-width:560px;font-family:var(--sans)}
+.fig figcaption{font-size:14px;color:var(--muted);margin-top:10px;text-align:left}
+.sv .bx{fill:var(--bg);stroke:var(--edge2);stroke-width:1.5}
+.sv .bxa{fill:var(--red)}
+.sv .bxp{fill:var(--rose)}
+.sv .bxs{fill:var(--soft);stroke:none}
+.sv text{fill:var(--ink);font-size:13px}
+.sv text.t{font-weight:700;font-size:16px}
+.sv text.w{fill:#fff}
+[data-tema="escuro"] .sv .bxa+text,[data-tema="escuro"] .sv text.w{fill:#fff}
+.sv text.p{fill:var(--rose);font-weight:600}
+.sv text.m{fill:var(--muted);font-size:12px}
+.sv .ln{fill:none;stroke:var(--text2);stroke-width:2}
+.sv .lp{fill:none;stroke:var(--rose);stroke-width:3}
+.sv .dash{stroke-dasharray:6 5}
+.sv .ah{fill:var(--text2)}
+.sv .ahp{fill:var(--rose)}
+
+/* Ilustração de ecrã */
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--edge2);background:var(--bg);margin:0 0 8px}
+.shot .tb{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--glass2);border-bottom:1px solid var(--edge)}
+.shot .tb i{width:10px;height:10px;border-radius:50%;background:var(--edge2)}
+.shot .tb span{margin-left:8px;flex:1;background:var(--bg);border-radius:99px;padding:3px 12px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot .bd{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);min-height:190px}
+.shot ul{list-style:none;margin:0;padding:12px 8px;border-right:1px solid var(--edge);display:grid;gap:3px;align-content:start;font-size:13px}
+.shot li{padding:6px 10px;border-radius:8px;color:var(--text2)}
+.shot li.on{background:var(--soft);color:var(--red);font-weight:600;box-shadow:inset 3px 0 0 var(--rose)}
+.shot .pn{padding:16px;display:grid;gap:10px;align-content:start}
+.shot .pn b{font-size:15px}
+.shot .ph{height:10px;border-radius:6px;background:var(--glass3)}
+.shot .fake{display:inline-flex;align-self:start;justify-self:start;background:var(--red);color:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;box-shadow:0 0 0 4px color-mix(in srgb,var(--rose) 40%,transparent)}
+[data-tema="escuro"] .shot .fake{color:#1A1028}
+.shotcap{font-size:13px;color:var(--muted);margin:0 0 26px}
+@media(max-width:520px){.shot .bd{grid-template-columns:minmax(0,120px) minmax(0,1fr)}.shot ul{font-size:12px}}
+
+/* Código */
+.code{position:relative;margin:0 0 24px}
+pre{margin:0;background:var(--code);color:#F1E8FF;border-radius:18px;padding:18px;padding-top:52px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+p code,li code,td code{background:var(--soft);color:var(--soft-ink);padding:1px 6px;border-radius:6px}
+.copy{position:absolute;top:10px;right:10px;min-height:36px;padding:6px 16px;border:0;border-radius:99px;background:var(--rose);color:#fff;font-weight:600;font-size:13.5px;cursor:pointer}
+.code .lang{position:absolute;top:16px;left:18px;font-size:12px;color:#B9A6E6;font-weight:600}
+
+/* Tabelas */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:0 0 24px;background:var(--card);border-radius:18px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:600}.stack td:empty{display:none}}
+
+/* Erros e custos */
+.erro{background:var(--card);border-radius:20px;padding:18px 20px;border-left:4px solid var(--rose)}
+.erro b{display:block;margin-bottom:4px}
+.erro p{margin:0;color:var(--text2);font-size:15px}
+.errs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:0 0 24px}
+.cost{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;margin:0 0 12px}
+.cost .t{height:30px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--rose))}
+.cost small{color:var(--muted);font-size:13.5px}
+
+/* Concluir e navegação */
+.finish{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--glass2);border:1px solid var(--edge);border-radius:var(--r);padding:16px 20px;margin:34px 0 0}
+.finish p{margin:0;flex:1 1 220px;font-size:15px;color:var(--text2)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:30px 0 10px;padding-top:24px;border-top:1px solid var(--edge)}
+.pg{display:flex;align-items:center;gap:12px;min-height:56px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;line-height:1.25}
+.pg small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.pg .rb{flex:none;width:52px;height:52px;border-radius:50%;background:var(--glass2);border:1px solid var(--edge);display:grid;place-items:center;font-size:20px}
+.pg.next{justify-content:flex-end;text-align:right;grid-column:2}
+.pg.next .rb{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 8px 26px -8px var(--rose)}
+footer.foot{font-size:13px;color:var(--dim);padding:0 16px 30px}
+@media(min-width:900px){footer.foot{padding:0 48px 36px}}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:var(--active-bg);color:var(--active-ink);padding:12px 20px;border-radius:99px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<span class="readline" id="readline" aria-hidden="true"></span>
+<div class="app">
+  <aside class="side" id="drawer" aria-label="Menu da aula">
+    <div class="side-head">
+      <button type="button" class="railbtn" id="menubtn" aria-controls="drawer" aria-expanded="false" aria-label="Abrir o menu completo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="side-full">
+        <div class="side-top"><span class="side-back">Viral Club Academy · Dever</span><button type="button" class="closenav" id="closenav" aria-label="Fechar o menu">✕</button></div>
+        <a class="side-title" href="#inicio">Como montei a <em>Viral Club Academy</em></a>
+        <div class="side-prog">
+          <div class="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gbarwrap"><i id="gbar"></i></div>
+          <div class="side-prog-t"><span id="gtxt">0% concluído</span><span id="gcount"></span></div>
+        </div>
+      </div>
+      <span class="railpct" id="railpct" aria-hidden="true">0%</span>
+    </div>
+    <nav class="side-nav" id="navbody" aria-label="Aulas"></nav>
+    <div class="side-foot"><button type="button" class="temabtn" id="temabtn">☾ <span class="tx2">Escuro</span></button></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="content">
+    <main id="main" tabindex="-1"><div class="wrap" id="view"><p>A carregar a aula…</p></div></main>
+    <footer class="foot">Viral Club Academy · mapa técnico para alunas · @catiacreator. Os ecrãs desenhados são ilustrações dos menus, não capturas reais; os nomes dos menus podem mudar ligeiramente.</footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ================== AULAS ================== -->
+
+<template id="t-inicio">
+<div class="cover">
+  <span class="hello"><span class="live"></span>Dever · estrutura técnica</span>
+  <h1>Como montei a <em>Viral Club Academy</em> com 5 serviços</h1>
+  <p class="sub">O Cloudflare guarda o domínio, a Vercel serve o site, o Supabase guarda as alunas e os vídeos, a Stripe recebe o dinheiro e o Resend envia os emails. Segue as aulas por ordem: cada uma usa o que montaste na anterior.</p>
+  <div class="resume"><span class="av">V</span><div class="rt"><small id="rsmall">Começa aqui</small><b id="rtitle">O percurso da compra</b></div><a class="btn primary" id="rbtn" href="#percurso">Continuar →</a></div>
+</div>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 1000 500" role="img" aria-label="Diagrama: a aluna abre o domínio no Cloudflare, que aponta para a Vercel; a Vercel lê o Supabase; a aluna paga na Stripe, que avisa a Vercel por webhook; a Vercel grava a compra no Supabase, que envia o email de entrada pelo Resend; o GitHub publica o código na Vercel.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="ln" d="M120 196 L300 118" marker-end="url(#a)"/>
+<path class="ln" d="M380 118 L480 196" marker-end="url(#a)"/>
+<path class="ln dash" d="M800 118 L580 196" marker-end="url(#a)"/>
+<path class="ln" d="M610 214 L760 214" marker-end="url(#a)" marker-start="url(#a)"/>
+<path class="lp" d="M150 274 L400 378" marker-end="url(#p)"/>
+<path class="lp" d="M545 360 L545 284" marker-end="url(#p)"/>
+<path class="lp" d="M610 254 L760 254" marker-end="url(#p)"/>
+<path class="lp" d="M880 284 L880 470 L80 470 L80 284" marker-end="url(#p)"/>
+<rect class="bxs" x="20" y="196" width="180" height="78" rx="16"/><text class="t" x="110" y="230" text-anchor="middle">Aluna</text><text x="110" y="252" text-anchor="middle">telemóvel ou computador</text>
+<rect class="bx" x="250" y="40" width="200" height="78" rx="16"/><text class="t" x="350" y="74" text-anchor="middle">Cloudflare</text><text x="350" y="96" text-anchor="middle">domínio · DNS · email</text>
+<rect class="bx" x="720" y="40" width="200" height="78" rx="16"/><text class="t" x="820" y="74" text-anchor="middle">GitHub</text><text x="820" y="96" text-anchor="middle">o código do site</text>
+<rect class="bxa" x="410" y="196" width="200" height="88" rx="16"/><text class="t w" x="510" y="232" text-anchor="middle">Vercel</text><text class="w" x="510" y="254" text-anchor="middle">site + /api/checkout</text><text class="w" x="510" y="272" text-anchor="middle">+ /api/stripe/webhook</text>
+<rect class="bx" x="760" y="196" width="220" height="88" rx="16"/><text class="t" x="870" y="230" text-anchor="middle">Supabase</text><text x="870" y="252" text-anchor="middle">login · base de dados</text><text x="870" y="270" text-anchor="middle">vídeos (Storage)</text>
+<rect class="bxp" x="410" y="360" width="200" height="78" rx="16"/><text class="t w" x="510" y="394" text-anchor="middle">Stripe</text><text class="w" x="510" y="416" text-anchor="middle">checkout · faturas</text>
+<rect class="bx" x="640" y="444" width="170" height="52" rx="12"/><text class="t" x="725" y="466" text-anchor="middle">Resend</text><text x="725" y="485" text-anchor="middle">envio de emails</text>
+<text x="30" y="150" font-weight="600">1 · escreve o endereço</text>
+<text x="440" y="150" font-weight="600">2 · DNS aponta</text>
+<text x="690" y="176" font-weight="600">cada push publica</text>
+<text x="625" y="206" font-weight="600">lê aulas</text>
+<text class="p" x="190" y="342">3 · paga no checkout</text>
+<text class="p" x="556" y="328">4 · webhook: pago</text>
+<text class="p" x="618" y="276">5 · grava compra</text>
+<text class="p" x="300" y="462">6 · email com link mágico para entrar</text>
+</svg></div>
+<figcaption>A linha rosa é o dinheiro e o acesso: compra na Stripe, aviso à Vercel, registo no Supabase, email à aluna pelo Resend. A linha roxa é o dia a dia: abrir o site e ver as aulas.</figcaption></figure>
+<div class="trio">
+<div><b>5 serviços</b>Cloudflare, Supabase, Resend, Stripe e Vercel, mais o GitHub para guardar o código.</div>
+<div><b>1 percurso</b>Compra na Stripe → aviso ao site → registo no Supabase → email para entrar.</div>
+<div><b>Ordem certa</b>Domínio, base de dados, emails, pagamentos, site e, só no fim, o webhook e o teste.</div>
+</div>
+<div class="btnrow"><a class="btn primary" href="#percurso">Começar a aula 1 →</a><a class="btn" href="#chaves">Ver a tabela de chaves</a><a class="btn" href="#erros">Erros comuns</a></div>
+</template>
+
+<template id="t-percurso">
+<p class="lead">Antes de mexer em qualquer painel, percebe o caminho que uma aluna faz desde que abre o site até ver a primeira aula. <strong>Tudo o que vais montar serve este percurso.</strong></p>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 420" role="img" aria-label="Esquema em sequência com cinco colunas: Aluna, Site na Vercel, Stripe, Supabase e Resend, e as seis mensagens entre eles.">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker><marker id="p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
+<g><rect class="bxs" x="20" y="14" width="140" height="44" rx="12"/><text class="t" x="90" y="42" text-anchor="middle">Aluna</text>
+<rect class="bxa" x="200" y="14" width="150" height="44" rx="12"/><text class="t w" x="275" y="42" text-anchor="middle">Site (Vercel)</text>
+<rect class="bxp" x="390" y="14" width="140" height="44" rx="12"/><text class="t w" x="460" y="42" text-anchor="middle">Stripe</text>
+<rect class="bx" x="570" y="14" width="140" height="44" rx="12"/><text class="t" x="640" y="42" text-anchor="middle">Supabase</text>
+<rect class="bx" x="750" y="14" width="130" height="44" rx="12"/><text class="t" x="815" y="42" text-anchor="middle">Resend</text></g>
+<g class="ln dash"><path d="M90 58V410"/><path d="M275 58V410"/><path d="M460 58V410"/><path d="M640 58V410"/><path d="M815 58V410"/></g>
+<path class="ln" d="M90 95H268" marker-end="url(#a2)"/><text x="100" y="88">1 · abre o site e clica em «Comprar»</text>
+<path class="ln" d="M275 145H453" marker-end="url(#a2)"/><text x="285" y="138">2 · pede sessão de pagamento</text>
+<path class="lp" d="M90 195H453" marker-end="url(#p2)"/><text class="p" x="100" y="188">3 · paga (cartão, MB WAY, Multibanco)</text>
+<path class="lp" d="M460 245H282" marker-end="url(#p2)"/><text class="p" x="292" y="238">4 · webhook: «pago»</text>
+<path class="lp" d="M275 295H633" marker-end="url(#p2)"/><text class="p" x="285" y="288">5 · grava a compra e cria a conta</text>
+<path class="lp" d="M640 345H808" marker-end="url(#p2)"/><text class="p" x="650" y="338">6a · pede o email</text>
+<path class="lp" d="M815 395H97" marker-end="url(#p2)"/><text class="p" x="420" y="388">6b · link mágico chega à caixa da aluna</text>
+</svg></div><figcaption>Lê de cima para baixo. As setas rosa só acontecem quando há dinheiro a entrar.</figcaption></figure>
+<ol class="steps">
+<li><b>Entra no site.</b> Escreve <code>teudominio.com</code>. O Cloudflare responde com o endereço da Vercel e a página abre.</li>
+<li><b>Clica em «Comprar».</b> O site chama <code>/api/checkout</code> na Vercel, que pede à Stripe uma sessão de pagamento com o produto certo e devolve o link.</li>
+<li><b>Paga na página da Stripe.</b> Cartão, MB WAY, Multibanco ou Klarna, conforme ligares no painel. A Stripe trata do cartão; o teu site nunca vê os dados.</li>
+<li><b>A Stripe avisa o site.</b> Envia o evento <code>checkout.session.completed</code> para <code>/api/stripe/webhook</code>. O site confirma a assinatura do aviso antes de acreditar nele.</li>
+<li><b>O site grava a compra.</b> Com a chave secreta do Supabase, escreve uma linha na tabela <code>compras</code> (email, produto, sessão Stripe) e cria a conta da aluna se ainda não existir.</li>
+<li><b>A aluna recebe o email.</b> O Supabase envia o link mágico através do Resend, com remetente do teu domínio. Ela clica, fica com sessão iniciada e vê só os cursos que comprou.</li>
+</ol>
+<div class="box bordo"><h3>Regra de ouro</h3><p>O acesso é dado pelo <b>webhook</b>, nunca pela página de «obrigada». A página de obrigada pode ser aberta por qualquer pessoa; o webhook só vem da Stripe.</p></div>
+</template>
+
+<template id="t-contas">
+<p class="lead">Cria estas contas antes de começar e abre um <strong>caderno de chaves</strong> num gestor de palavras-passe. Cada chave que copiares fica lá com o nome exato da tabela de chaves.</p>
+<div class="svc">
+<a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener"><span class="lg" style="background:#F38020">CF</span><span><b>Cloudflare</b><small>Domínio, DNS e email de receção</small></span><span class="go">↗</span></a>
+<a href="https://github.com/signup" target="_blank" rel="noopener"><span class="lg" style="background:#24292F">GH</span><span><b>GitHub</b><small>Repositório privado com o código</small></span><span class="go">↗</span></a>
+<a href="https://vercel.com/signup" target="_blank" rel="noopener"><span class="lg" style="background:#111">▲</span><span><b>Vercel</b><small>Entra com o GitHub. Plano Pro para vender</small></span><span class="go">↗</span></a>
+<a href="https://supabase.com/dashboard/sign-up" target="_blank" rel="noopener"><span class="lg" style="background:#3ECF8E">SB</span><span><b>Supabase</b><small>Um projeto por escola</small></span><span class="go">↗</span></a>
+<a href="https://dashboard.stripe.com/register" target="_blank" rel="noopener"><span class="lg" style="background:#635BFF">S</span><span><b>Stripe</b><small>NIF, morada, IBAN e documento</small></span><span class="go">↗</span></a>
+<a href="https://resend.com/signup" target="_blank" rel="noopener"><span class="lg" style="background:#000">R</span><span><b>Resend</b><small>Emails de login com o teu domínio</small></span><span class="go">↗</span></a>
+</div>
+<div class="grid2">
+<div class="box"><h3>Vercel: Hobby ou Pro?</h3><p>O plano Hobby é só para uso pessoal, não comercial. Para vender cursos usa o Pro.</p></div>
+<div class="box"><h3>Supabase: guarda a palavra-passe</h3><p>A palavra-passe da base de dados só aparece quando crias o projeto. Vai direta para o caderno.</p></div>
+<div class="box"><h3>Stripe: modo de teste</h3><p>Até ativares a conta com os teus dados, trabalhas só em modo de teste. Isso chega para montar tudo.</p></div>
+<div class="box pink"><h3>Nunca no WhatsApp</h3><p>Chaves secretas não vão para o WhatsApp, o email nem para um Notion partilhado. Só para o gestor de palavras-passe.</p></div>
+</div>
+</template>
+
+<template id="t-cloudflare">
+<p class="lead">O Cloudflare é a morada da escola. Aqui compras o domínio, crias os registos que apontam para o site e ativas um email profissional que <strong>recebe</strong> mensagens no teu Gmail.</p>
+<div class="btnrow"><a class="btn primary" href="https://dash.cloudflare.com/?to=/:account/domains/register" target="_blank" rel="noopener">Abrir o registo de domínios ↗</a><a class="btn" href="https://dash.cloudflare.com/?to=/:account/:zone/dns/records" target="_blank" rel="noopener">Abrir o DNS ↗</a><a class="btn" href="https://dash.cloudflare.com/?to=/:account/:zone/email/routing" target="_blank" rel="noopener">Abrir o Email Routing ↗</a></div>
+<div class="shot" data-url="dash.cloudflare.com" data-menu="Account Home|Domain Registration|Websites|DNS|Email Routing|SSL/TLS" data-on="Domain Registration" data-title="Register Domains" data-btn="Purchase"></div>
+<p class="shotcap">Ilustração: onde fica o registo de domínios no painel.</p>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 260" role="img" aria-label="Esquema: o domínio no Cloudflare tem registos A e CNAME que apontam para a Vercel, e um registo MX que reencaminha os emails para o Gmail.">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker><marker id="p3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bxa" x="20" y="95" width="200" height="70" rx="16"/><text class="t w" x="120" y="126" text-anchor="middle">nomedaescola.com</text><text class="w" x="120" y="148" text-anchor="middle">no Cloudflare</text>
+<rect class="bx" x="320" y="20" width="230" height="60" rx="14"/><text class="t" x="435" y="46" text-anchor="middle">A @ → 76.76.21.21</text><text class="m" x="435" y="66" text-anchor="middle">nuvem cinzenta (DNS only)</text>
+<rect class="bx" x="320" y="100" width="230" height="60" rx="14"/><text class="t" x="435" y="126" text-anchor="middle">CNAME www → vercel</text><text class="m" x="435" y="146" text-anchor="middle">nuvem cinzenta (DNS only)</text>
+<rect class="bx" x="320" y="180" width="230" height="60" rx="14"/><text class="t" x="435" y="206" text-anchor="middle">MX + TXT (automáticos)</text><text class="m" x="435" y="226" text-anchor="middle">Email Routing</text>
+<rect class="bxa" x="660" y="60" width="200" height="60" rx="14"/><text class="t w" x="760" y="96" text-anchor="middle">Vercel (site)</text>
+<rect class="bxp" x="660" y="180" width="200" height="60" rx="14"/><text class="t w" x="760" y="216" text-anchor="middle">o teu Gmail</text>
+<path class="ln" d="M220 120 L318 50" marker-end="url(#a3)"/><path class="ln" d="M220 130 L318 130" marker-end="url(#a3)"/><path class="lp" d="M220 145 L318 208" marker-end="url(#p3)"/>
+<path class="ln" d="M550 50 L658 85" marker-end="url(#a3)"/><path class="ln" d="M550 130 L658 95" marker-end="url(#a3)"/><path class="lp" d="M550 210 L658 210" marker-end="url(#p3)"/>
+</svg></div><figcaption>Os registos A e CNAME só se criam no passo 4, quando a Vercel te mostrar os valores exatos.</figcaption></figure>
+<ol class="steps">
+<li>Em <b>Domain Registration → Register Domains</b>, compra o domínio (por exemplo <code>nomedaescola.com</code>). Se já o tens noutro sítio, em <b>Add a domain</b> adiciona-o e troca os nameservers no fornecedor antigo pelos dois que o Cloudflare te dá. Pode demorar até 24 h.</li>
+<li>Não cries ainda os registos do site: só no passo 4 a Vercel te diz os valores exatos. Ficam normalmente assim:</li>
+</ol>
+<div class="scroll"><table class="stack"><thead><tr><th>Tipo</th><th>Nome</th><th>Valor</th><th>Proxy</th></tr></thead><tbody>
+<tr><td>A</td><td><code>@</code></td><td>o IP que a Vercel mostrar (costuma ser <code>76.76.21.21</code>)</td><td>DNS only (nuvem cinzenta)</td></tr>
+<tr><td>CNAME</td><td><code>www</code></td><td>o valor que a Vercel mostrar (ex.: <code>cname.vercel-dns.com</code>)</td><td>DNS only (nuvem cinzenta)</td></tr>
+</tbody></table></div>
+<ol class="steps" start="3" style="counter-reset:s 2">
+<li>Deixa a nuvem <b>cinzenta</b> nos registos da Vercel. Com a nuvem laranja, o certificado SSL pode falhar e aparecem erros de redirecionamento.</li>
+<li><b>Email Routing:</b> em <b>Email → Email Routing</b>, ativa, cria o endereço (ex.: <code>ola@nomedaescola.com</code>) e escolhe o Gmail de destino. O Cloudflare acrescenta sozinho os registos MX e TXT. Confirma o email de verificação que chega ao Gmail.</li>
+</ol>
+<div class="box yellow"><h3>Só recebe, não envia</h3><p>O Email Routing só recebe e reencaminha. Para enviar emails com o teu domínio (incluindo os de login do Supabase) precisas do Resend, na aula 2B.</p></div>
+</template>
+
+<template id="t-supabase">
+<p class="lead">O Supabase é o cérebro da escola: guarda as alunas, as compras, o progresso e os vídeos. <strong>Aqui decides quem vê o quê.</strong></p>
+<div class="btnrow"><a class="btn primary" href="https://supabase.com/dashboard/new" target="_blank" rel="noopener">Criar projeto no Supabase ↗</a><a class="btn" href="https://supabase.com/dashboard/project/_/sql/new" target="_blank" rel="noopener">Abrir o SQL Editor ↗</a><a class="btn" href="https://supabase.com/dashboard/project/_/auth/url-configuration" target="_blank" rel="noopener">URL Configuration ↗</a></div>
+<div class="shot" data-url="supabase.com/dashboard/project/…/sql" data-menu="Table Editor|SQL Editor|Database|Authentication|Storage|Project Settings" data-on="SQL Editor" data-title="New query" data-btn="Run"></div>
+<p class="shotcap">Ilustração: o SQL Editor, onde colas o código das tabelas e carregas em «Run».</p>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 300" role="img" aria-label="Esquema das tabelas: auth.users liga-se a progresso pelo user_id e a compras pelo email; o bucket videos guarda as aulas por pasta de curso.">
+<rect class="bxa" x="20" y="20" width="230" height="44" rx="12"/><text class="t w" x="135" y="48" text-anchor="middle">auth.users</text>
+<rect class="bx" x="20" y="64" width="230" height="110" rx="0"/><text x="36" y="92">id</text><text x="36" y="118">email</text><text class="m" x="36" y="146">criada pelo convite</text>
+<rect class="bxp" x="340" y="20" width="250" height="44" rx="12"/><text class="t w" x="465" y="48" text-anchor="middle">compras</text>
+<rect class="bx" x="340" y="64" width="250" height="200"/><text x="356" y="92">email</text><text x="356" y="118">produto</text><text x="356" y="144">stripe_session_id (único)</text><text x="356" y="170">stripe_payment_intent</text><text x="356" y="196">valor_cent</text><text x="356" y="222">estado: pago / reembolsado</text><text class="m" x="356" y="248">a aluna só vê as suas</text>
+<rect class="bxa" x="660" y="20" width="220" height="44" rx="12"/><text class="t w" x="770" y="48" text-anchor="middle">progresso</text>
+<rect class="bx" x="660" y="64" width="220" height="90"/><text x="676" y="92">user_id</text><text x="676" y="118">aula</text><text x="676" y="144">concluida_em</text>
+<rect class="bxs" x="660" y="190" width="220" height="74" rx="12"/><text class="t" x="770" y="220" text-anchor="middle">Storage: videos/</text><text class="m" x="770" y="244" text-anchor="middle">curso/aula-01.mp4</text>
+<path class="lp" d="M250 118 H338"/><text class="p" x="262" y="110">email</text>
+<path class="ln" d="M250 92 C 450 300, 560 120, 658 92"/><text class="m" x="560" y="290">user_id</text>
+</svg></div><figcaption>A ligação entre compra e aluna é o email: por isso o webhook grava o email em minúsculas.</figcaption></figure>
+<ol class="steps">
+<li><b>New project</b>, região na Europa (ex.: Frankfurt), palavra-passe forte guardada no caderno.</li>
+<li>Em <b>Project Settings → API</b> copia: <code>Project URL</code>, a chave pública (<code>anon</code> / publishable) e a chave secreta (<code>service_role</code> / secret). A secreta nunca vai para o código do navegador.</li>
+<li>Em <b>SQL Editor → New query</b>, cola e corre isto. Cria as tabelas e as regras de quem vê o quê (RLS).</li>
+</ol>
+<div class="code"><span class="lang">SQL</span><button class="copy" type="button">Copiar</button><pre><code>-- Compras: uma linha por pagamento confirmado pela Stripe
+create table public.compras (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  produto text not null,              -- ex.: 'all-in', 'maquina-de-conteudo'
+  stripe_session_id text unique not null,
+  stripe_payment_intent text,
+  valor_cent integer,
+  estado text not null default 'pago', -- 'pago' ou 'reembolsado'
+  criado_em timestamptz not null default now()
+);
+create index on public.compras (lower(email));
+alter table public.compras enable row level security;
+
+-- A aluna só vê as compras do próprio email
+create policy "ver as minhas compras" on public.compras
+  for select to authenticated
+  using (lower(email) = lower(auth.jwt() -&gt;&gt; 'email'));
+
+-- Progresso: que aulas cada aluna concluiu
+create table public.progresso (
+  user_id uuid not null references auth.users on delete cascade,
+  aula text not null,
+  concluida_em timestamptz not null default now(),
+  primary key (user_id, aula)
+);
+alter table public.progresso enable row level security;
+create policy "o meu progresso" on public.progresso
+  for all to authenticated
+  using (user_id = auth.uid()) with check (user_id = auth.uid());</code></pre></div>
+<ol class="steps" style="counter-reset:s 3">
+<li><b>Authentication → Sign In / Providers → Email:</b> ligado. Usa link mágico (sem palavra-passe): menos pedidos «esqueci-me da senha».</li>
+<li><b>Authentication → URL Configuration:</b> <code>Site URL</code> = <code>https://nomedaescola.com</code>. Em <code>Redirect URLs</code> acrescenta <code>https://nomedaescola.com/**</code>, <code>https://*-teuprojeto.vercel.app/**</code> e <code>http://localhost:3000/**</code>.</li>
+<li><b>Authentication → Emails:</b> traduz os modelos «Magic Link» e «Invite user» para português. Na aula 2B ligas o Resend em <b>SMTP Settings</b>.</li>
+<li><b>Storage → New bucket</b> <code>videos</code>, organizado por pasta de curso: <code>videos/nome-do-curso/aula-01.mp4</code>.</li>
+</ol>
+<div class="box bordo"><h3>Bucket público ou privado?</h3><p>Num bucket público, o link do vídeo funciona para quem o tiver, mesmo sem comprar. Para cursos pagos usa bucket <b>privado</b>: o site pede um link temporário com <code>createSignedUrl(caminho, 7200)</code> (válido 2 h) só depois de confirmar a compra. Se mudares um vídeo e o antigo continuar a aparecer, acrescenta <code>?v=2</code> ao link.</p></div>
+<p class="note">No plano grátis cada ficheiro tem limite de 50 MB. Exporta as aulas em 720p (H.264) ou passa ao plano Pro e sobe o limite em Storage → Settings.</p>
+</template>
+
+<template id="t-resend">
+<p class="lead">O Resend entrega os emails de login, convite e boas-vindas <strong>com o nome da escola</strong>. Sem ele, o Supabase envia de um endereço genérico, com limite baixo por hora, e muitos emails caem no spam.</p>
+<div class="btnrow"><a class="btn primary" href="https://resend.com/domains" target="_blank" rel="noopener">Adicionar domínio no Resend ↗</a><a class="btn" href="https://resend.com/api-keys" target="_blank" rel="noopener">Criar API Key ↗</a><a class="btn" href="https://supabase.com/dashboard/project/_/auth/smtp" target="_blank" rel="noopener">SMTP no Supabase ↗</a></div>
+<div class="shot" data-url="resend.com/domains" data-menu="Emails|Broadcasts|Audiences|Domains|API Keys|Logs" data-on="Domains" data-title="Add Domain · eu-west-1" data-btn="Verify DNS Records"></div>
+<p class="shotcap">Ilustração: a página dos domínios, onde verificas os registos DNS.</p>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 220" role="img" aria-label="Esquema: o Supabase envia o email de login pelo SMTP do Resend, que assina com o domínio da escola e entrega na caixa de entrada da aluna.">
+<defs><marker id="p4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bx" x="20" y="70" width="190" height="80" rx="16"/><text class="t" x="115" y="104" text-anchor="middle">Supabase</text><text class="m" x="115" y="126" text-anchor="middle">«envia link mágico»</text>
+<rect class="bxa" x="300" y="70" width="210" height="80" rx="16"/><text class="t w" x="405" y="104" text-anchor="middle">Resend</text><text class="w" x="405" y="126" text-anchor="middle">smtp.resend.com:465</text>
+<rect class="bxs" x="600" y="20" width="280" height="54" rx="14"/><text x="740" y="52" text-anchor="middle">DKIM + SPF + DMARC no Cloudflare</text>
+<rect class="bxp" x="600" y="110" width="280" height="80" rx="16"/><text class="t w" x="740" y="144" text-anchor="middle">Caixa de entrada</text><text class="w" x="740" y="166" text-anchor="middle">de ola@nomedaescola.com</text>
+<path class="lp" d="M210 110 H298" marker-end="url(#p4)"/><path class="lp" d="M510 120 L598 145" marker-end="url(#p4)"/><path class="ln dash" d="M510 100 L598 50"/>
+</svg></div><figcaption>Os registos DNS são a prova de que o email vem mesmo de ti: sem eles vai para o spam.</figcaption></figure>
+<ol class="steps">
+<li>Em <b>Domains → Add Domain</b> escreve <code>nomedaescola.com</code> e escolhe a região da Europa (Irlanda, <code>eu-west-1</code>).</li>
+<li>O Resend mostra os registos DNS a criar no Cloudflare (<b>DNS → Records → Add record</b>). Se aparecer a opção de os adicionar automaticamente no Cloudflare, usa-a. Copia sempre os valores exatos do Resend:</li>
+</ol>
+<div class="scroll"><table class="stack"><thead><tr><th>Tipo</th><th>Nome</th><th>Valor</th></tr></thead><tbody>
+<tr><td>MX</td><td><code>send</code></td><td><code>feedback-smtp.eu-west-1.amazonses.com</code>, prioridade 10</td></tr>
+<tr><td>TXT</td><td><code>send</code></td><td><code>v=spf1 include:amazonses.com ~all</code></td></tr>
+<tr><td>TXT</td><td><code>resend._domainkey</code></td><td>a chave longa <code>p=MIGf…</code> que o Resend mostra</td></tr>
+<tr><td>TXT (recomendado)</td><td><code>_dmarc</code></td><td><code>v=DMARC1; p=none;</code></td></tr>
+</tbody></table></div>
+<ol class="steps" style="counter-reset:s 2">
+<li>Carrega em <b>Verify DNS Records</b>. Normalmente fica «Verified» em minutos; às vezes demora umas horas.</li>
+<li><b>API Keys → Create API Key</b>, permissão <b>Sending access</b>, só para este domínio. Copia o <code>re_…</code> logo para o caderno: só aparece uma vez.</li>
+<li>No Supabase, <b>Authentication → Emails → SMTP Settings</b>, liga <b>Enable custom SMTP</b> e preenche a tabela abaixo.</li>
+</ol>
+<div class="scroll"><table class="stack"><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody>
+<tr><td>Sender email</td><td><code>ola@nomedaescola.com</code> (tem de ser do domínio verificado)</td></tr>
+<tr><td>Sender name</td><td>o nome da escola</td></tr>
+<tr><td>Host</td><td><code>smtp.resend.com</code></td></tr>
+<tr><td>Port</td><td><code>465</code></td></tr>
+<tr><td>Username</td><td><code>resend</code></td></tr>
+<tr><td>Password</td><td>a chave <code>re_…</code></td></tr>
+</tbody></table></div>
+<ol class="steps" style="counter-reset:s 5">
+<li>Em <b>Authentication → Rate Limits</b> sobe o limite de emails por hora (por exemplo para 100) antes de um lançamento.</li>
+<li>Pede a ti própria um link mágico e confirma em <b>Resend → Emails</b> que saiu como «Delivered».</li>
+</ol>
+<div class="box bordo"><h3>Não mexas nos registos do Email Routing</h3><p>Os do Resend ficam no subdomínio <code>send</code> e em <code>resend._domainkey</code>, por isso convivem com o MX e o SPF que o Cloudflare criou na raiz. Nunca cries um segundo registo SPF na raiz: dois SPF no mesmo nome invalidam os dois.</p></div>
+<p>Opcional: email de boas-vindas enviado pelo próprio webhook (aula 5), logo a seguir a gravar a compra. Precisa da variável <code>RESEND_API_KEY</code> na Vercel.</p>
+<div class="code"><span class="lang">TypeScript</span><button class="copy" type="button">Copiar</button><pre><code>// dentro do webhook, depois do upsert da compra
+await fetch("https://api.resend.com/emails", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    from: "Nome da Escola &lt;ola@nomedaescola.com&gt;",
+    to: [email],
+    subject: "Bem-vinda à academia",
+    html: `&lt;p&gt;Obrigada pela tua compra!&lt;/p&gt;
+           &lt;p&gt;Entra em &lt;a href="${site}/entrar"&gt;${site}/entrar&lt;/a&gt; com este email.&lt;/p&gt;`,
+  }),
+});</code></pre></div>
+</template>
+
+<template id="t-stripe">
+<p class="lead">A Stripe recebe o dinheiro. Aqui crias os produtos e os preços, ligas os meios de pagamento portugueses e preparas os cupões. <strong>Faz tudo primeiro em modo de teste.</strong></p>
+<div class="btnrow"><a class="btn primary" href="https://dashboard.stripe.com/test/products/create" target="_blank" rel="noopener">Criar produto (teste) ↗</a><a class="btn" href="https://dashboard.stripe.com/settings/payment_methods" target="_blank" rel="noopener">Meios de pagamento ↗</a><a class="btn" href="https://dashboard.stripe.com/test/apikeys" target="_blank" rel="noopener">API keys ↗</a></div>
+<div class="shot" data-url="dashboard.stripe.com/test/products" data-menu="Home|Balances|Transactions|Customers|Product catalog|Developers" data-on="Product catalog" data-title="Add product · One-off" data-btn="Add product"></div>
+<p class="shotcap">Ilustração: o catálogo de produtos, com o interruptor de modo de teste ligado.</p>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 200" role="img" aria-label="Esquema: produto, preço com ID price, sessão de checkout e quatro meios de pagamento.">
+<defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bx" x="20" y="60" width="170" height="80" rx="16"/><text class="t" x="105" y="94" text-anchor="middle">Produto</text><text class="m" x="105" y="116" text-anchor="middle">«All-in vitalício»</text>
+<rect class="bxs" x="240" y="60" width="170" height="80" rx="16"/><text class="t" x="325" y="94" text-anchor="middle">Preço</text><text class="m" x="325" y="116" text-anchor="middle">price_… (One-off)</text>
+<rect class="bxp" x="460" y="60" width="170" height="80" rx="16"/><text class="t w" x="545" y="94" text-anchor="middle">Checkout</text><text class="w" x="545" y="116" text-anchor="middle">+ cupões</text>
+<g><rect class="bx" x="690" y="10" width="190" height="38" rx="10"/><text x="785" y="34" text-anchor="middle">Cartão</text>
+<rect class="bx" x="690" y="56" width="190" height="38" rx="10"/><text x="785" y="80" text-anchor="middle">MB WAY</text>
+<rect class="bx" x="690" y="102" width="190" height="38" rx="10"/><text x="785" y="126" text-anchor="middle">Multibanco (pago depois)</text>
+<rect class="bx" x="690" y="148" width="190" height="38" rx="10"/><text x="785" y="172" text-anchor="middle">Klarna</text></g>
+<path class="ln" d="M190 100 H238" marker-end="url(#a5)"/><path class="ln" d="M410 100 H458" marker-end="url(#a5)"/><path class="ln" d="M630 100 L688 30 M630 100 L688 75 M630 100 L688 121 M630 100 L688 167"/>
+</svg></div><figcaption>Cada curso tem o seu produto e o seu <code>price_…</code>. Os IDs de teste e de modo real são diferentes.</figcaption></figure>
+<ol class="steps">
+<li>Liga o <b>modo de teste</b> (canto superior direito).</li>
+<li><b>Product catalog → Add product</b>, um por curso e um para o pacote completo. Preço <b>One-off</b> para acesso vitalício, <b>Recurring</b> se for clube mensal. Copia o <code>price_…</code> de cada um.</li>
+<li><b>Settings → Payment methods:</b> liga Cartões, MB WAY, Multibanco e Klarna. Multibanco é pago mais tarde: por isso o webhook também escuta <code>checkout.session.async_payment_succeeded</code>.</li>
+<li><b>Product catalog → Coupons:</b> cria cupões e códigos promocionais. O checkout aceita-os porque o código usa <code>allow_promotion_codes</code>.</li>
+<li><b>Settings → Business → Customer emails:</b> liga os recibos automáticos. Em <b>Branding</b> põe logótipo e cores da escola.</li>
+<li><b>Developers → API keys:</b> copia a <code>Secret key</code> (<code>sk_test_…</code>). O webhook só se cria na aula 5.</li>
+</ol>
+<div class="box yellow"><h3>Alternativa sem código: Payment Links</h3><p>Funciona, mas o webhook tem de reconhecer o produto pelo ID do link (<code>session.payment_link</code>) em vez de <code>metadata.produto</code>. Com a rota <code>/api/checkout</code> controlas tudo num só sítio.</p></div>
+</template>
+
+<template id="t-vercel">
+<p class="lead">O código vive no GitHub e a Vercel publica-o. <strong>Cada alteração enviada para <code>main</code> fica no ar sozinha.</strong></p>
+<div class="btnrow"><a class="btn primary" href="https://vercel.com/new" target="_blank" rel="noopener">Importar projeto na Vercel ↗</a><a class="btn" href="https://github.com/new" target="_blank" rel="noopener">Novo repositório no GitHub ↗</a></div>
+<div class="shot" data-url="vercel.com/…/settings/domains" data-menu="General|Domains|Environment Variables|Git|Deployments" data-on="Domains" data-title="nomedaescola.com · Valid Configuration" data-btn="Add Domain"></div>
+<p class="shotcap">Ilustração: as definições do projeto na Vercel, separador Domains.</p>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 190" role="img" aria-label="Esquema: push no GitHub, a Vercel constrói com as variáveis de ambiente, publica e serve no domínio.">
+<defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bx" x="20" y="50" width="180" height="80" rx="16"/><text class="t" x="110" y="84" text-anchor="middle">GitHub</text><text class="m" x="110" y="106" text-anchor="middle">push para main</text>
+<rect class="bxa" x="260" y="50" width="200" height="80" rx="16"/><text class="t w" x="360" y="84" text-anchor="middle">Vercel build</text><text class="w" x="360" y="106" text-anchor="middle">lê as variáveis</text>
+<rect class="bxs" x="260" y="148" width="200" height="34" rx="10"/><text x="360" y="170" text-anchor="middle">Environment Variables</text>
+<rect class="bx" x="520" y="50" width="160" height="80" rx="16"/><text class="t" x="600" y="84" text-anchor="middle">Deployment</text><text class="m" x="600" y="106" text-anchor="middle">versão nova</text>
+<rect class="bxp" x="740" y="50" width="140" height="80" rx="16"/><text class="t w" x="810" y="94" text-anchor="middle">o teu domínio</text>
+<path class="ln" d="M200 90 H258" marker-end="url(#a6)"/><path class="ln" d="M460 90 H518" marker-end="url(#a6)"/><path class="ln" d="M680 90 H738" marker-end="url(#a6)"/><path class="ln dash" d="M360 148 V132"/>
+</svg></div><figcaption>Mudaste uma variável? Só entra numa publicação nova: Deployments → ⋯ → Redeploy.</figcaption></figure>
+<ol class="steps">
+<li>O código do site vive num repositório privado no GitHub (Next.js, por exemplo).</li>
+<li>Na Vercel: <b>Add New → Project → Import</b> o repositório. A Vercel reconhece o framework sozinha.</li>
+<li>Antes de publicar, em <b>Settings → Environment Variables</b>, cola todas as chaves da tabela de chaves (Production e Preview).</li>
+<li><b>Settings → Domains → Add</b> <code>nomedaescola.com</code> e <code>www.nomedaescola.com</code>. Cria no Cloudflare os registos A e CNAME que a Vercel mostrar, com a nuvem cinzenta. Em minutos aparece «Valid Configuration».</li>
+<li>Escolhe qual dos dois é o principal (ex.: sem <code>www</code>) e redireciona o outro para ele.</li>
+<li>Sempre que mudares uma variável, faz <b>Deployments → ⋯ → Redeploy</b>.</li>
+</ol>
+<p>Rota que cria o pagamento. O botão «Comprar» faz <code>POST</code> com o nome do produto e abre o link devolvido.</p>
+<div class="code"><span class="lang">app/api/checkout/route.ts</span><button class="copy" type="button">Copiar</button><pre><code>import Stripe from "stripe";
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+const site = process.env.NEXT_PUBLIC_SITE_URL!;
+
+const PRECOS: Record&lt;string, string | undefined&gt; = {
+  "all-in": process.env.STRIPE_PRICE_ALLIN,
+  "maquina-de-conteudo": process.env.STRIPE_PRICE_MAQUINA,
+};
+
+export async function POST(req: Request) {
+  const { produto } = await req.json();
+  const price = PRECOS[produto];
+  if (!price) return Response.json({ erro: "Produto desconhecido" }, { status: 400 });
+
+  const sessao = await stripe.checkout.sessions.create({
+    mode: "payment",                       // "subscription" para clube mensal
+    line_items: [{ price, quantity: 1 }],
+    allow_promotion_codes: true,
+    metadata: { produto },
+    success_url: `${site}/obrigada?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${site}/#planos`,
+  });
+  return Response.json({ url: sessao.url });
+}</code></pre></div>
+</template>
+
+<template id="t-webhook">
+<p class="lead">O webhook é a peça que liga tudo: <strong>a Stripe avisa, o site confirma a assinatura, grava a compra e dá acesso.</strong></p>
+<div class="btnrow"><a class="btn primary" href="https://dashboard.stripe.com/test/webhooks/create" target="_blank" rel="noopener">Criar webhook (teste) ↗</a><a class="btn" href="https://dashboard.stripe.com/test/webhooks" target="_blank" rel="noopener">Ver tentativas do webhook ↗</a></div>
+<div class="shot" data-url="dashboard.stripe.com/test/webhooks" data-menu="API keys|Webhooks|Events|Logs|Workbench" data-on="Webhooks" data-title="Endpoint · /api/stripe/webhook" data-btn="Reveal signing secret"></div>
+<p class="shotcap">Ilustração: o endpoint criado, com o botão para revelar o <code>whsec_…</code>.</p>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 230" role="img" aria-label="Esquema do webhook: a Stripe envia o evento, o site verifica a assinatura; se for inválida responde 400; se for válida grava a compra no Supabase e envia o convite.">
+<defs><marker id="p7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahp" d="M0 0L10 5L0 10z"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bxp" x="20" y="70" width="160" height="80" rx="16"/><text class="t w" x="100" y="104" text-anchor="middle">Stripe</text><text class="w" x="100" y="126" text-anchor="middle">evento «pago»</text>
+<rect class="bxa" x="240" y="70" width="190" height="80" rx="16"/><text class="t w" x="335" y="104" text-anchor="middle">Assinatura</text><text class="w" x="335" y="126" text-anchor="middle">confere com whsec_?</text>
+<rect class="bx" x="500" y="20" width="170" height="60" rx="14"/><text class="t" x="585" y="56" text-anchor="middle">400 · recusa</text>
+<rect class="bx" x="500" y="140" width="170" height="70" rx="14"/><text class="t" x="585" y="170" text-anchor="middle">upsert compras</text><text class="m" x="585" y="192" text-anchor="middle">sem duplicados</text>
+<rect class="bxs" x="730" y="140" width="150" height="70" rx="14"/><text class="t" x="805" y="170" text-anchor="middle">convite</text><text class="m" x="805" y="192" text-anchor="middle">+ boas-vindas</text>
+<path class="lp" d="M180 110 H238" marker-end="url(#p7)"/><path class="ln dash" d="M430 95 L498 55" marker-end="url(#a7)"/><text class="m" x="440" y="62">não</text>
+<path class="lp" d="M430 125 L498 170" marker-end="url(#p7)"/><text class="p" x="446" y="168">sim</text><path class="lp" d="M670 175 H728" marker-end="url(#p7)"/>
+</svg></div><figcaption>Se o site responder com erro, a Stripe volta a tentar durante vários dias.</figcaption></figure>
+<ol class="steps">
+<li>Na Stripe: <b>Developers → Webhooks → Add endpoint</b>. URL: <code>https://nomedaescola.com/api/stripe/webhook</code>.</li>
+<li>Eventos: <code>checkout.session.completed</code>, <code>checkout.session.async_payment_succeeded</code>, <code>charge.refunded</code> (e, com clube mensal, <code>customer.subscription.deleted</code>).</li>
+<li>Copia o <b>Signing secret</b> (<code>whsec_…</code>) para a Vercel como <code>STRIPE_WEBHOOK_SECRET</code> e faz Redeploy.</li>
+</ol>
+<div class="code"><span class="lang">app/api/stripe/webhook/route.ts</span><button class="copy" type="button">Copiar</button><pre><code>import Stripe from "stripe";
+import { createClient } from "@supabase/supabase-js";
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+const admin = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY!   // só aqui, no servidor
+);
+const site = process.env.NEXT_PUBLIC_SITE_URL!;
+
+export async function POST(req: Request) {
+  const corpo = await req.text();          // texto cru: a assinatura depende dele
+  const assinatura = req.headers.get("stripe-signature") ?? "";
+  let evento: Stripe.Event;
+  try {
+    evento = stripe.webhooks.constructEvent(corpo, assinatura, process.env.STRIPE_WEBHOOK_SECRET!);
+  } catch {
+    return new Response("Assinatura inválida", { status: 400 });
+  }
+
+  if (evento.type === "checkout.session.completed" ||
+      evento.type === "checkout.session.async_payment_succeeded") {
+    const s = evento.data.object as Stripe.Checkout.Session;
+    if (s.payment_status !== "paid") return new Response("à espera do pagamento");
+    const email = (s.customer_details?.email ?? "").toLowerCase();
+
+    // upsert: se a Stripe repetir o aviso, não duplica
+    const { error } = await admin.from("compras").upsert({
+      email,
+      produto: s.metadata?.produto ?? "desconhecido",
+      stripe_session_id: s.id,
+      stripe_payment_intent: String(s.payment_intent ?? ""),
+      valor_cent: s.amount_total,
+      estado: "pago",
+    }, { onConflict: "stripe_session_id" });
+    if (error) return new Response(error.message, { status: 500 }); // a Stripe tenta de novo
+
+    // cria a conta e envia o convite; se já existir, dá erro e seguimos
+    await admin.auth.admin.inviteUserByEmail(email, { redirectTo: `${site}/entrar` }).catch(() =&gt; {});
+  }
+
+  if (evento.type === "charge.refunded") {
+    const c = evento.data.object as Stripe.Charge;
+    await admin.from("compras").update({ estado: "reembolsado" })
+      .eq("stripe_payment_intent", String(c.payment_intent));
+  }
+
+  return new Response("ok");
+}</code></pre></div>
+<div class="box yellow"><h3>Onde ver se correu bem</h3><p>Em <b>Developers → Webhooks → o teu endpoint</b> vês cada tentativa, a resposta do site e um botão para reenviar.</p></div>
+</template>
+
+<template id="t-acesso">
+<p class="lead">Login sem palavra-passe e aulas protegidas no servidor. <strong>A verificação nunca fica só no navegador.</strong></p>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 220" role="img" aria-label="Fluxograma: tem sessão? Se não, vai para /entrar. Tem compra paga deste curso? Se não, vai para os planos. Se sim, recebe um link temporário de 2 horas e vê o vídeo.">
+<defs><marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker><marker id="p8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bxa" x="20" y="60" width="170" height="70" rx="16"/><text class="t w" x="105" y="92" text-anchor="middle">Tem sessão?</text><text class="w" x="105" y="114" text-anchor="middle">getUser()</text>
+<rect class="bxa" x="270" y="60" width="200" height="70" rx="16"/><text class="t w" x="370" y="92" text-anchor="middle">Tem compra paga?</text><text class="w" x="370" y="114" text-anchor="middle">tabela compras</text>
+<rect class="bxp" x="550" y="60" width="160" height="70" rx="16"/><text class="t w" x="630" y="92" text-anchor="middle">Link de 2 h</text><text class="w" x="630" y="114" text-anchor="middle">createSignedUrl</text>
+<rect class="bxs" x="770" y="60" width="110" height="70" rx="16"/><text class="t" x="825" y="100" text-anchor="middle">Vídeo</text>
+<rect class="bx" x="20" y="170" width="170" height="40" rx="12"/><text x="105" y="195" text-anchor="middle">→ /entrar</text>
+<rect class="bx" x="270" y="170" width="200" height="40" rx="12"/><text x="370" y="195" text-anchor="middle">→ /#planos</text>
+<path class="lp" d="M190 95 H268" marker-end="url(#p8)"/><text class="p" x="210" y="86">sim</text>
+<path class="lp" d="M470 95 H548" marker-end="url(#p8)"/><text class="p" x="490" y="86">sim</text>
+<path class="lp" d="M710 95 H768" marker-end="url(#p8)"/>
+<path class="ln dash" d="M105 130 V168" marker-end="url(#a8)"/><text class="m" x="112" y="155">não</text>
+<path class="ln dash" d="M370 130 V168" marker-end="url(#a8)"/><text class="m" x="377" y="155">não</text>
+</svg></div><figcaption>Cada página de curso faz estas três perguntas antes de mostrar o vídeo.</figcaption></figure>
+<ol class="steps">
+<li><b>Página /entrar:</b> um campo de email e o botão «Receber link». Chama <code>supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: site + "/auth/callback" } })</code>.</li>
+<li><b>/auth/callback</b> troca o código do link por sessão (<code>exchangeCodeForSession</code>) e envia para <code>/aulas</code>.</li>
+<li><b>Cada página de curso</b> verifica no servidor, antes de mostrar o vídeo:</li>
+</ol>
+<div class="code"><span class="lang">TypeScript · servidor</span><button class="copy" type="button">Copiar</button><pre><code>const { data: { user } } = await supabase.auth.getUser();
+if (!user) redirect("/entrar");
+
+// a RLS já filtra pelas compras do email desta aluna
+const { data: compras } = await supabase
+  .from("compras").select("produto").eq("estado", "pago");
+const temAcesso = compras?.some(c =&gt; c.produto === "all-in" || c.produto === CURSO);
+if (!temAcesso) redirect("/#planos");
+
+// bucket privado: link temporário de 2 horas
+const { data } = await supabase.storage.from("videos")
+  .createSignedUrl(`${CURSO}/aula-01.mp4`, 7200);</code></pre></div>
+<div class="box"><h3>Regra no Storage</h3><p>Para o bucket privado aceitar o link temporário, cria em <b>Storage → Policies</b> uma regra de leitura para <code>authenticated</code>, ou gera o link no servidor com a chave secreta depois de confirmares a compra.</p></div>
+</template>
+
+<template id="t-testes">
+<p class="lead">Antes de anunciar, compra no teu próprio site. <strong>Primeiro em teste, depois com dinheiro real e valor baixo.</strong></p>
+<div class="btnrow"><a class="btn primary" href="https://docs.stripe.com/testing" target="_blank" rel="noopener">Cartões de teste da Stripe ↗</a><a class="btn" href="https://docs.stripe.com/stripe-cli" target="_blank" rel="noopener">Instalar a Stripe CLI ↗</a></div>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 140" role="img" aria-label="Linha do tempo do teste: compra de teste, webhook 200, linha na tabela compras, email de convite, vê só o curso comprado, reembolso de teste, modo real.">
+<path class="lp" d="M40 60 H860"/>
+<g><circle class="bxa" cx="60" cy="60" r="16"/><text class="w" x="60" y="65" text-anchor="middle" font-weight="700">1</text><text x="60" y="104" text-anchor="middle">compra 4242</text>
+<circle class="bxa" cx="190" cy="60" r="16"/><text class="w" x="190" y="65" text-anchor="middle" font-weight="700">2</text><text x="190" y="104" text-anchor="middle">webhook 200</text>
+<circle class="bxa" cx="320" cy="60" r="16"/><text class="w" x="320" y="65" text-anchor="middle" font-weight="700">3</text><text x="320" y="104" text-anchor="middle">linha em compras</text>
+<circle class="bxa" cx="450" cy="60" r="16"/><text class="w" x="450" y="65" text-anchor="middle" font-weight="700">4</text><text x="450" y="104" text-anchor="middle">email chega</text>
+<circle class="bxa" cx="580" cy="60" r="16"/><text class="w" x="580" y="65" text-anchor="middle" font-weight="700">5</text><text x="580" y="104" text-anchor="middle">só vê o comprado</text>
+<circle class="bxa" cx="710" cy="60" r="16"/><text class="w" x="710" y="65" text-anchor="middle" font-weight="700">6</text><text x="710" y="104" text-anchor="middle">reembolso</text>
+<circle class="bxp" cx="840" cy="60" r="18"/><text class="w" x="840" y="65" text-anchor="middle" font-weight="700">€</text><text class="p" x="840" y="104" text-anchor="middle">modo real</text></g>
+</svg></div><figcaption>Se um ponto falhar, não avances: vê a aula «Erros comuns».</figcaption></figure>
+<ol class="steps">
+<li>Em modo de teste, compra com o cartão <code>4242 4242 4242 4242</code>, qualquer data futura e qualquer CVC.</li>
+<li>Confirma por esta ordem: o webhook na Stripe mostra <b>200</b> → aparece a linha em <b>Supabase → Table Editor → compras</b> → chega o email de convite → ao entrar vês o curso comprado e não vês os outros.</li>
+<li>Testa um reembolso no painel da Stripe e confirma que o estado muda para <code>reembolsado</code> e o curso desaparece.</li>
+<li>Para testar no computador sem publicar, instala a Stripe CLI e corre os dois comandos abaixo.</li>
+</ol>
+<div class="code"><span class="lang">Terminal</span><button class="copy" type="button">Copiar</button><pre><code>stripe listen --forward-to localhost:3000/api/stripe/webhook</code></pre></div>
+<div class="code"><span class="lang">Terminal</span><button class="copy" type="button">Copiar</button><pre><code>stripe trigger checkout.session.completed</code></pre></div>
+<div class="box bordo"><h3>Lançamento: passar para modo real</h3><ul class="ticks">
+<li>Desliga o modo de teste e copia a <code>sk_live_…</code> e os novos <code>price_…</code> (os de teste não existem no modo real).</li>
+<li>Cria <b>outro</b> webhook no modo real com o mesmo URL e eventos. O <code>whsec_</code> é diferente do de teste.</li>
+<li>Troca as variáveis na Vercel (Production), faz Redeploy e faz uma compra real de valor baixo com um cupão de 100%, ou reembolsa-a a seguir.</li></ul></div>
+</template>
+
+<template id="t-chaves">
+<p class="lead">Cada chave tem um nome exato na Vercel. <strong>Tudo o que começa por <code>NEXT_PUBLIC_</code> fica visível no navegador</strong>, por isso as chaves secretas nunca levam esse prefixo.</p>
+<div class="btnrow"><a class="btn primary" href="https://vercel.com/dashboard" target="_blank" rel="noopener">Abrir as variáveis na Vercel ↗</a></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Nome na Vercel</th><th>Onde se tira</th><th>Exemplo</th><th>Secreta?</th></tr></thead><tbody id="tk"></tbody></table></div>
+<div class="box pink"><h3>E a chave do Resend para o login?</h3><p>Essa não vai para a Vercel: cola-se em Supabase → Authentication → Emails → SMTP Settings. Na Vercel só entra a <code>RESEND_API_KEY</code> se o site enviar emails próprios.</p></div>
+</template>
+
+<template id="t-erros">
+<p class="lead">Quando algo falha, quase sempre é um destes. <strong>Começa sempre por ver a resposta do webhook na Stripe.</strong></p>
+<div class="errs" id="er"></div>
+</template>
+
+<template id="t-custos">
+<p class="lead">Valores aproximados por mês, à data deste guia. <strong>Confirma sempre no site de cada serviço.</strong></p>
+<div id="cs"></div>
+<div class="box yellow" style="margin-top:20px"><p>A Stripe cobra por venda (cartões europeus perto de 1,5 % + 0,25 €; MB WAY, Multibanco e Klarna têm taxas próprias). O domínio .com custa cerca de 10 € por ano no Cloudflare.</p></div>
+<div class="box bordo"><h3>Ordem de montagem resumida</h3><p>Domínio no Cloudflare → projeto e tabelas no Supabase → domínio verificado no Resend e SMTP no Supabase → produtos na Stripe → site na Vercel com as chaves → registos DNS → webhook → compra de teste → modo real.</p></div>
+</template>
+
+<script>
+{
+const LESSONS=[
+ {id:"inicio",g:"Começar",ic:"◆",t:"Visão geral",d:"O mapa completo da escola"},
+ {id:"percurso",g:"Começar",ic:"→",t:"Percurso da compra",d:"Da página ao primeiro vídeo"},
+ {id:"contas",g:"Começar",ic:"✓",t:"Contas a criar",d:"6 serviços e o caderno de chaves"},
+ {id:"cloudflare",g:"Montagem",ic:"1",t:"Cloudflare",d:"Domínio, DNS e email · 20 min"},
+ {id:"supabase",g:"Montagem",ic:"2",t:"Supabase",d:"Alunas, compras e vídeos · 40 min"},
+ {id:"resend",g:"Montagem",ic:"2B",t:"Resend",d:"Emails com o teu domínio · 20 min"},
+ {id:"stripe",g:"Montagem",ic:"3",t:"Stripe",d:"Produtos, preços e pagamentos · 30 min"},
+ {id:"vercel",g:"Montagem",ic:"4",t:"GitHub e Vercel",d:"Site no ar com domínio · 30 min"},
+ {id:"webhook",g:"Montagem",ic:"5",t:"Webhook",d:"A peça que liga tudo"},
+ {id:"acesso",g:"Montagem",ic:"6",t:"Proteger as aulas",d:"Login e acesso por compra"},
+ {id:"testes",g:"Montagem",ic:"7",t:"Testar e lançar",d:"Compra de teste e modo real"},
+ {id:"chaves",g:"Consulta",ic:"#",t:"Tabela de chaves",d:"Onde se tira e onde se cola"},
+ {id:"erros",g:"Consulta",ic:"!",t:"Erros comuns",d:"11 problemas e a solução"},
+ {id:"custos",g:"Consulta",ic:"€",t:"Custos por mês",d:"Quanto custa manter a escola"}];
+const KEY="vca-dever-feito",TKEY="vca-dever-tema";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let feito=[];try{feito=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(feito))}catch(e){}};
+const $=id=>document.getElementById(id);
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),1800)};
+
+/* tema */
+const root=document.documentElement;
+const setTema=t=>{root.setAttribute("data-tema",t);$("temabtn").innerHTML=t==="escuro"?'☀ <span class="tx2">Claro</span>':'☾ <span class="tx2">Escuro</span>'};
+let tema="claro";try{tema=localStorage.getItem(TKEY)||(root.dataset.theme==="dark"?"escuro":"claro")}catch(e){}
+setTema(tema);
+$("temabtn").addEventListener("click",()=>{tema=tema==="escuro"?"claro":"escuro";setTema(tema);try{localStorage.setItem(TKEY,tema)}catch(e){}});
+
+/* menu */
+const groups=[...new Set(LESSONS.map(l=>l.g))];
+const gname={"Começar":"Começar","Montagem":"Montagem, passo a passo","Consulta":"Consulta"};
+const drawNav=cur=>{$("navbody").innerHTML=groups.map(g=>`<p class="nav-g">${gname[g]}</p><ul class="navlist">${LESSONS.filter(l=>l.g===g).map(l=>`<li><a href="#${l.id}" class="${feito.includes(l.id)?"done":""}" ${l.id===cur?'aria-current="page"':""}><span class="ic">${feito.includes(l.id)?"✓":esc(l.ic)}</span><span class="tx"><b>${esc(l.t)}</b><small>${esc(l.d)}</small></span><span class="arr">›</span></a></li>`).join("")}</ul>`).join("");
+ const pct=Math.round(feito.length/LESSONS.length*100);
+ $("gbar").style.width=pct+"%";$("gbarwrap").setAttribute("aria-valuenow",pct);$("gtxt").textContent=pct+"% concluído";$("railpct").textContent=pct+"%";$("gcount").textContent=feito.length+" de "+LESSONS.length+" aulas"};
+
+/* ilustrações de ecrã */
+const shots=()=>{for(const s of document.querySelectorAll("#view .shot")){const m=s.dataset.menu.split("|");s.setAttribute("role","img");s.setAttribute("aria-label","Ilustração do painel "+s.dataset.url+", menu "+s.dataset.on+" selecionado");
+ s.innerHTML=`<div class="tb"><i></i><i></i><i></i><span>${esc(s.dataset.url)}</span></div><div class="bd"><ul>${m.map(x=>`<li class="${x===s.dataset.on?"on":""}">${esc(x)}</li>`).join("")}</ul><div class="pn"><b>${esc(s.dataset.title)}</b><span class="ph" style="width:90%"></span><span class="ph" style="width:70%"></span><span class="ph" style="width:80%"></span><span class="fake">${esc(s.dataset.btn)}</span></div></div>`}};
+
+const chaves=[
+["NEXT_PUBLIC_SITE_URL","o teu domínio","https://nomedaescola.com","Não"],
+["NEXT_PUBLIC_SUPABASE_URL","Supabase → Project Settings → API → Project URL","https://abcd.supabase.co","Não"],
+["NEXT_PUBLIC_SUPABASE_ANON_KEY","Supabase → API → anon / publishable","eyJhbGci… ou sb_publishable_…","Não (protegida pela RLS)"],
+["SUPABASE_SERVICE_ROLE_KEY","Supabase → API → service_role / secret","eyJhbGci… ou sb_secret_…","Sim, ignora a RLS"],
+["STRIPE_SECRET_KEY","Stripe → Developers → API keys → Secret key","sk_test_… / sk_live_…","Sim"],
+["STRIPE_WEBHOOK_SECRET","Stripe → Webhooks → o endpoint → Signing secret","whsec_…","Sim"],
+["STRIPE_PRICE_ALLIN","Stripe → produto → preço → ID","price_…","Não"],
+["STRIPE_PRICE_MAQUINA","um por cada curso à venda","price_…","Não"],
+["RESEND_API_KEY","Resend → API Keys (só se o site enviar emails próprios)","re_…","Sim"]];
+const erros=[
+["Pagou e não recebeu acesso","Abre o webhook na Stripe e vê a resposta. 400 = whsec errado ou de outro modo (teste vs real). 500 = erro ao gravar no Supabase (nome de coluna, chave secreta em falta). Corrige e carrega em «Resend»."],
+["O link do email abre o localhost","Em Supabase → URL Configuration, o Site URL ainda é localhost. Muda para o domínio e acrescenta-o às Redirect URLs."],
+["«Email rate limit exceeded»","Estás a usar o envio de origem do Supabase. Liga o Resend em Authentication → Emails → SMTP Settings e sobe o limite em Authentication → Rate Limits."],
+["Domínio com «Too many redirects»","A nuvem do Cloudflare está laranja nos registos da Vercel. Põe em DNS only (cinzenta)."],
+["Mudei uma chave e nada mudou","As variáveis só entram numa publicação nova: Vercel → Deployments → Redeploy."],
+["A aluna vê cursos que não comprou","A RLS está desligada ou a página verifica a compra só no navegador. Liga a RLS e faz a verificação no servidor."],
+["Compras em duplicado","Falta o unique em stripe_session_id ou usas insert em vez de upsert. A Stripe pode repetir o mesmo aviso."],
+["Multibanco pago e sem acesso","Falta o evento checkout.session.async_payment_succeeded no webhook."],
+["Emails de login no spam","O domínio não está verificado no Resend ou falta o DKIM ou o DMARC. Confirma «Verified» em Resend → Domains e envia do mesmo domínio."],
+["«Error sending magic link email»","Dados de SMTP errados no Supabase: o utilizador é resend, a palavra-passe é a chave re_… e o remetente tem de ser do domínio verificado. Vê o motivo em Resend → Logs."],
+["Comprou com outro email","O acesso segue o email do checkout. Corrige o email na linha da tabela compras e reenvia o convite em Authentication → Users."]];
+const custos=[["Vercel Pro",20,"cerca de 20 $"],["Supabase Pro",25,"cerca de 25 $ (grátis no início)"],["Resend",20,"grátis até ~3 000 emails/mês; Pro cerca de 20 $"],["Cloudflare",1,"domínio ~10 €/ano; DNS e email grátis"],["Stripe",0,"sem mensalidade, taxa por venda"]];
+
+const fill=id=>{
+ if(id==="chaves")$("tk").innerHTML=chaves.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0||i===2?`<code>${esc(c)}</code>`:esc(c)}</td>`).join("")}</tr>`).join("");
+ if(id==="erros")$("er").innerHTML=erros.map(([t,d])=>`<div class="erro"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("");
+ if(id==="custos")$("cs").innerHTML=custos.map(([n,v,l])=>`<div class="cost"><b>${esc(n)}</b><div><div class="t" style="width:${Math.max(v/25*100,3)}%"></div><small>${esc(l)}</small></div></div>`).join("");
+ if(id==="inicio"){const prox=LESSONS.find(l=>l.id!=="inicio"&&!feito.includes(l.id));if(prox){$("rsmall").textContent=feito.length?"Continua onde ficaste":"Começa aqui";$("rtitle").textContent=prox.t;$("rbtn").href="#"+prox.id}else{$("rsmall").textContent="Terminaste";$("rtitle").textContent="Todas as aulas concluídas";$("rbtn").href="#chaves";$("rbtn").textContent="Rever chaves"}}
+};
+
+/* página */
+const show=()=>{
+ const id=(location.hash||"#inicio").slice(1);
+ const i=Math.max(0,LESSONS.findIndex(l=>l.id===id));const L=LESSONS[i];
+ const tpl=$("t-"+L.id);
+ const prev=LESSONS[i-1],next=LESSONS[i+1];
+ const head=L.id==="inicio"?"":`<div class="band"><div class="bandtop"><b>${L.g==="Montagem"?"Aula "+esc(L.ic):esc(gname[L.g])}</b><span>Viral Club Academy</span></div><h1>${esc(L.t)}</h1><span class="meta">${esc(L.d)}</span></div>`;
+ const fim=`<div class="finish"><p>${feito.includes(L.id)?"Já marcaste esta aula como concluída.":"Fizeste tudo desta aula? Marca-a para a barra de progresso avançar."}</p><button type="button" class="btn ${feito.includes(L.id)?"ok":"pink"}" id="feito">${feito.includes(L.id)?"✓ Concluída":"Marcar como concluída"}</button></div>
+ <nav class="pager" aria-label="Aula anterior e seguinte">${prev?`<a class="pg" href="#${prev.id}"><span class="rb">←</span><span><small>Anterior</small>${esc(prev.t)}</span></a>`:"<span></span>"}${next?`<a class="pg next" href="#${next.id}"><span><small>Seguinte</small>${esc(next.t)}</span><span class="rb">→</span></a>`:""}</nav>`;
+ const v=$("view");v.innerHTML=head;v.appendChild(tpl.content.cloneNode(true));v.insertAdjacentHTML("beforeend",fim);
+ shots();fill(L.id);drawNav(L.id);
+ for(const b of v.querySelectorAll(".copy"))b.addEventListener("click",async()=>{const t=b.parentElement.querySelector("code").textContent;try{await navigator.clipboard.writeText(t);b.textContent="Copiado";toast("Código copiado")}catch(e){b.textContent="Seleciona e copia"}setTimeout(()=>b.textContent="Copiar",1800)});
+ $("feito").addEventListener("click",()=>{if(feito.includes(L.id))feito=feito.filter(x=>x!==L.id);else{feito.push(L.id);toast("Aula concluída")}guardar();show()});
+ document.body.classList.remove("side-open");$("menubtn").setAttribute("aria-expanded","false");
+ document.title=L.id==="inicio"?"Mapa técnico da Viral Club Academy":L.t+" · Viral Club Academy";
+};
+let primeira=true;
+addEventListener("hashchange",()=>{show();scrollTo(0,0);$("main").focus({preventScroll:true})});
+show();
+
+/* menu móvel */
+$("menubtn").addEventListener("click",()=>{document.body.classList.add("side-open");$("menubtn").setAttribute("aria-expanded","true")});
+$("closenav").addEventListener("click",()=>document.body.classList.remove("side-open"));
+$("scrim").addEventListener("click",()=>document.body.classList.remove("side-open"));
+addEventListener("keydown",e=>{if(e.key==="Escape")document.body.classList.remove("side-open")});
+
+/* barra de leitura */
+const rl=$("readline");
+addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;rl.style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
+}
+</script>
+</body>
+</html>
