@@ -463,6 +463,35 @@ dialog::backdrop{background:#1a0e09aa}
 <script src="prontos-cleice.js"></script>
 <script src="prontos-novos.js"></script>
 <script>
+/* Fecho de todos os prontos: sem MENTORIA e sempre dois slides separados, um só para «Comenta CLUBE» e outro só para seguir. */
+(() => {
+  const strip = t => typeof t !== 'string' ? t : t
+    .replace(/\s*Queres o meu acompanhamento\? Comenta \*\*MENTORIA\*\*\./g, '')
+    .replace(/\s*Se quiser(es)? o meu acompanhamento, comenta MENTORIA\./g, '')
+    .replace(/\s*Para o meu acompanhamento, comenta MENTORIA\./g, '')
+    .replace(/^CLUBE\|MENTORIA$/, 'CLUBE');
+  const FOTOS = ['tweed', 'retrato-noite', 'sofa-riso', 'selfie', 'alfama-tarde', 'biblioteca-classica'];
+  const SEG_TX = 'Todos os dias ensino-te a criar conteúdo e a viralizar.';
+  (window.PRONTOS || []).forEach((c, n) => {
+    c.legenda = strip(c.legenda);
+    c.slides = c.slides.filter(([, s]) => !(s && s.b === 'MENTORIA'));
+    c.slides.forEach(([l, s]) => {
+      if (!s) return;
+      for (const k in s) s[k] = strip(s[k]);
+      if (l === 'fecho' && s.b === 'GUARDA|PARTILHA') delete s.b;
+    });
+    let ic = -1;
+    c.slides.forEach(([, s], i) => { if (/CLUBE/.test(JSON.stringify(s || {}))) ic = i; });
+    if (ic < 0 || c.slides.slice(ic + 1).some(([, s]) => /[Ss]egue/.test(JSON.stringify(s || {})))) return;
+    const l = c.slides[ic][0];
+    const seg = l === 'serifa' ? ['serifa', {c: 'gostaste?', a: 'segue a **@catiacreator**', b: SEG_TX}]
+      : l === 'fecho' ? ['fecho', {foto: FOTOS[n % FOTOS.length], fy: 30, a: 'Gostaste? Segue a **@catiacreator**', c: SEG_TX}]
+      : ['centro', {foto: FOTOS[n % FOTOS.length], fy: 30, esc: 60, a: 'Gostaste? Segue a **@catiacreator**', b: SEG_TX}];
+    c.slides.splice(ic + 1, 0, seg);
+  });
+})();
+</script>
+<script>
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -585,7 +614,7 @@ const MODELOS = {
   S('liso',{fundo:'castanho', a:'A viragem:', b:'**Mas a verdade é que** ->'}),
   S('dialogo',{foto:'cafe-manha', a:'Uma confissão curta.', c:'E a lição.'}),
   S('frase',{foto:'janela-chuva', a:'Uma frase de fecho.'}),
-  S('cta',{fundo:'rosa', a:'Queres todos os meus cursos e skills pelo preço de um?', b:'CLUBE', c:'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'})
+  S('cta',{fundo:'rosa', a:'Queres todos os meus cursos e skills pelo preço de um?', b:'CLUBE', c:'e tens acesso a tudo (até 26/12).'})
  ]}),
  cinema: () => ({nome:'Legenda de cinema', legenda:'', slides:
   ['janela-chuva','cafe-manha','rua-eletrico','maos-caderno','sofa-domingo','secretaria-noite','telemovel-cafe'].map((f,i)=>S('cinema',{foto:f, fy:50, esc:10,
@@ -1725,7 +1754,7 @@ function planear(txt, opts) {
   for (let i = 1; i < slides.length; i++) if (SOLID[slides[i].l] && SOLID[slides[i-1].l] && slides[i].l === 'liso') {
     const s = slides[i]; slides[i] = S('dialogo', {a: s.a || s.b, c: s.a ? s.b : ''});
   }
-  if (opts.cta && slides[slides.length - 1].l !== 'cta') { slides.push(S('cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).\nQueres o meu acompanhamento? Comenta **MENTORIA**.'})); notes.push('Juntei o slide final da campanha: CLUBE e MENTORIA (até 26/12).'); }
+  if (opts.cta && !slides.some(x => x.l === 'cta')) { slides.push(S('cta', {fundo: 'rosa', a: 'Queres todos os meus cursos e skills pelo preço de um?', b: 'CLUBE', c: 'e tens acesso a tudo (até 26/12).'}), S('centro', {foto: 'tweed', fy: 30, esc: 60, a: 'Gostaste? Segue a **@catiacreator**', b: 'Todos os dias ensino-te a criar conteúdo e a viralizar.'})); notes.push('Juntei os 2 slides finais, separados: «Comenta CLUBE» (até 26/12) e «Segue a @catiacreator».'); }
   // fotos
   if (opts.fotos) {
     const vis = allFotos().filter(f => !f.oculta), used = new Set();

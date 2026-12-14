@@ -1,8 +1,8 @@
 """Monta prontos-novos.js a partir de gen/novos.json.
 
 Formatos (os dois aprovados pela Cátia):
-  passo  -> capa 'nota' com foto, passos 'passo' (telemóvel, «NN / TT»), 2 fechos 'fecho' (CLUBE e seguir)
-  serifa -> capa 'serifa' com emoji, passos 'serifa', 2 CTA 'serifa' (CLUBE e seguir)
+  passo  -> capa 'nota' com foto, passos 'passo' (telemóvel, «NN / TT»), 2 fechos 'fecho' (CLUBE e seguir, separados; sem MENTORIA)
+  serifa -> capa 'serifa' com emoji, passos 'serifa', 2 CTA 'serifa' (CLUBE e seguir, separados; sem MENTORIA)
 
 Correr a partir da pasta estudio:  python3 gen/novos.py
 """
@@ -21,7 +21,7 @@ INFO = {
     'Cleice': 'Os carrosséis mais recentes da Cleice, modelados todos os dias. Só entram temas que ainda não tens.',
 }
 CTA_LEG = ('\n\nSegue @catiacreator para mais.\n\nComenta CLUBE e tens acesso a todos os meus cursos e skills '
-           'pelo preço de um. Se quiseres o meu acompanhamento, comenta MENTORIA. Campanha válida até 26/12.')
+           'pelo preço de um. Campanha válida até 26/12.')
 
 
 def capa_nota(cp, n, ico):
@@ -49,7 +49,7 @@ def montar(c, n):
             if p.get('b'): o['b'] = p['b']
             if p.get('c'): o['c'] = p['c']
             slides.append(['serifa', o])
-        slides.append(['serifa', {'c': 'queres tudo pelo preço de um?', 'a': 'Comenta **CLUBE**', 'b': 'e tens acesso a todos os meus cursos e skills (até 26/12).\n\nQueres o meu acompanhamento? Comenta **MENTORIA**.'}])
+        slides.append(['serifa', {'c': 'queres tudo pelo preço de um?', 'a': 'Comenta **CLUBE**', 'b': 'e tens acesso a todos os meus cursos e skills (até 26/12).'}])
         slides.append(['serifa', {'c': 'gostaste?', 'a': 'segue a **@catiacreator**', 'b': 'Todos os dias ensino-te a criar conteúdo e a viralizar.'}])
     else:
         slides.append(capa_nota(c['capa'], n, ico))
@@ -58,8 +58,8 @@ def montar(c, n):
             if p.get('b'): o['b'] = p['b']
             if p.get('foto'): o['foto'] = p['foto']
             slides.append(['passo', o])
-        slides.append(['fecho', {'foto': CAPAS[(n + 3) % len(CAPAS)], 'fy': 30, 'a': 'Queres todos os meus cursos e skills pelo preço de **um?**', 'b': 'CLUBE|MENTORIA', 'c': 'Comenta CLUBE e tens tudo (até 26/12). Para o meu acompanhamento, comenta MENTORIA.'}])
-        slides.append(['fecho', {'foto': CAPAS[(n + 6) % len(CAPAS)], 'fy': 30, 'a': 'Gostaste? Segue a **@catiacreator**', 'b': 'GUARDA|PARTILHA', 'c': 'Todos os dias ensino-te a criar conteúdo e a viralizar.'}])
+        slides.append(['fecho', {'foto': CAPAS[(n + 3) % len(CAPAS)], 'fy': 30, 'a': 'Queres todos os meus cursos e skills pelo preço de **um?**', 'b': 'CLUBE', 'c': 'Comenta CLUBE e tens acesso a todos os meus cursos e skills (até 26/12).'}])
+        slides.append(['fecho', {'foto': CAPAS[(n + 6) % len(CAPAS)], 'fy': 30, 'a': 'Gostaste? Segue a **@catiacreator**', 'c': 'Todos os dias ensino-te a criar conteúdo e a viralizar.'}])
     estilo = 'Serifada centrada' if c['fmt'] == 'serifa' else 'Passo a passo com telemóvel'
     fonte = c.get('fonte', '')
     origem = f"{c['criador']} · {estilo}" + (f" · post {fonte}" if re.match(r'^[A-Za-z0-9_-]{10,12}$', fonte) else '')
