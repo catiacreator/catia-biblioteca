@@ -64,6 +64,7 @@ a.course:hover{transform:translateY(-3px)}
 .order{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:0 0 40px}
 .order div{background:var(--card);border-radius:20px;padding:16px 18px;font-size:15px;color:var(--text2)}.order b{display:block;color:var(--ink)}
 footer{font-size:13px;color:var(--muted);padding:10px 0 40px}
+.course.soon{cursor:default}.course.soon:hover{transform:none}
 </style>
 </head>
 <body>
@@ -75,13 +76,13 @@ footer{font-size:13px;color:var(--muted);padding:10px 0 40px}
 <a class="course" href="https://claude.ai/artifact/UaxzvdLQtsTYJ8y4iZgugs" target="_blank" rel="noopener">
  <div class="cover c1"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="80" width="22" height="30" rx="6" fill="#fff" opacity=".45"/><rect x="38" y="60" width="22" height="50" rx="6" fill="#fff" opacity=".6"/><rect x="66" y="40" width="22" height="70" rx="6" fill="#fff" opacity=".8"/><rect x="94" y="18" width="22" height="92" rx="6" fill="#fff"/></svg><b>Curso · 28 aulas</b></div>
  <div class="body"><h2>Monta a tua escola online</h2><p>Da escada de público ao produto, à página de vendas e à escola no ar, com backoffice e mensagens.</p>
- <div class="meta"><span>Escada de público</span><span>Produto e estilo</span><span>Montagem técnica</span></div>
+ <div class="meta"><span>Escada de público</span><span>Identidade visual</span><span>Página de vendas</span><span>Montagem técnica</span></div>
  <div class="go">Entrar no curso<i>→</i></div></div></a>
-<a class="course" id="lt" href="#" target="_blank" rel="noopener">
+<div class="course soon" id="lt" aria-disabled="true">
  <div class="cover c2"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="#fff" opacity=".25"/><text x="60" y="76" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="44" fill="#fff">€</text></svg><b>Curso · em gravação</b></div>
  <div class="body"><h2>Low ticket</h2><p>O produto de entrada: o que é, como escolher, criar, pôr preço e vender um produto barato que paga os anúncios e traz clientes.</p>
- <div class="meta"><span>Oferta</span><span>Funil</span><span>Order bump e upsell</span></div>
- <div class="go">Ver os roteiros<i>→</i></div></div></a>
+ <div class="meta"><span>Escolher o tema</span><span>Página e Hotmart</span><span>Anúncios</span></div>
+ <div class="go">Em breve</div></div></div>
 </div>
 <p class="label">Por onde começar</p>
 <div class="order">
