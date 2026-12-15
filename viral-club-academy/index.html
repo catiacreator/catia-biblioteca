@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cátia Creator</title>
+<meta name="claude:search" content="Plataforma-mãe da Cátia Creator com os cursos em cartões: Monta a tua escola online e Low ticket. Branco e vermelho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* ===== Claro: tema principal ===== */
+:root,[data-tema="claro"]{
+  --bg:#FFFFFF; --bg2:#FBF8F7; --card:#F7F4F2; --glass:#FBF8F7; --glass2:rgb(22 30 42 / .05); --glass3:rgb(22 30 42 / .09);
+  --edge:rgb(22 30 42 / .08); --edge2:rgb(22 30 42 / .16);
+  --ink:#161E2A; --text2:#3A4252; --muted:#5B6170; --dim:#9A9FAA;
+  --red:#BD1B1B; --glow:rgb(189 27 27 / .2); --rose:#9E1616;
+  --soft:#FBE3E0; --soft-ink:#161E2A; --pinksoft:#FFF0EA;
+  --active-bg:#BD1B1B; --active-ink:#FFFFFF; --ok:#1F8A4C;
+  --input:#FFFFFF; --code:#1A1416;
+  color-scheme:light;
+}
+/* ===== Escuro: vermelho-noite ===== */
+[data-tema="escuro"]{
+  --bg:#140C0D; --bg2:#1A1011; --card:#241617; --glass:rgb(255 255 255 / .03); --glass2:rgb(255 255 255 / .06); --glass3:rgb(255 255 255 / .1);
+  --edge:rgb(255 255 255 / .08); --edge2:rgb(255 255 255 / .16);
+  --ink:#F7EFEE; --text2:#E0CFCD; --muted:#B39A98; --dim:#7A6260;
+  --red:#FF5A52; --glow:rgb(255 90 82 / .3); --rose:#FF8A7A;
+  --soft:#4A1A1A; --soft-ink:#F7EFEE; --pinksoft:#3D1A17;
+  --active-bg:#F7EFEE; --active-ink:#161E2A; --ok:#5BE49B;
+  --input:rgb(255 255 255 / .05); --code:#0E0707;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0}
+.brand{font-weight:600;font-size:17px}.brand em{font-style:normal;color:var(--red)}
+.temabtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--edge2);background:var(--glass2);color:var(--ink);font:inherit;font-weight:500;font-size:15px;cursor:pointer}
+.hero{position:relative;border-radius:34px;padding:clamp(28px,6vw,64px);background:var(--card);overflow:hidden;margin:6px 0 34px}
+.hero:before{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rose) 35%,transparent),transparent);pointer-events:none}
+.hero small{position:relative;display:inline-block;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px;color:var(--red)}
+.hero h1{position:relative;font-weight:500;font-size:clamp(32px,6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 14px;max-width:760px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{position:relative;max-width:620px;color:var(--text2);font-size:18px;margin:0}
+.label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin:0 0 40px}
+.course{display:flex;flex-direction:column;background:var(--card);border-radius:28px;overflow:hidden;text-decoration:none;transition:transform .2s}
+a.course:hover{transform:translateY(-3px)}
+.cover{height:170px;position:relative;display:grid;place-items:end start;padding:18px 20px;color:#fff}
+.cover b{font-size:13px;font-weight:600;background:rgb(255 255 255 / .22);border-radius:99px;padding:5px 12px;backdrop-filter:blur(6px)}
+.cover svg{position:absolute;right:14px;top:14px;width:120px;height:120px;opacity:.9}
+.c1{background:linear-gradient(135deg,var(--red),var(--rose))}
+.c2{background:linear-gradient(135deg,#E3201B,#FF5A1F)}
+.c3{background:linear-gradient(135deg,#161E2A,#BD1B1B)}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{margin:0;font-size:22px;font-weight:600;line-height:1.2}
+.body p{margin:0;color:var(--text2);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.meta span{font-size:13px;background:var(--bg);border:1px solid var(--edge2);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.go{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--red)}
+.go i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
+[data-tema="escuro"] .go i{color:#161E2A}
+.soon .go{color:var(--muted)}.soon .go i{background:var(--dim)}
+.order{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:0 0 40px}
+.order div{background:var(--card);border-radius:20px;padding:16px 18px;font-size:15px;color:var(--text2)}.order b{display:block;color:var(--ink)}
+footer{font-size:13px;color:var(--muted);padding:10px 0 40px}
+.course.soon{cursor:default}.course.soon:hover{transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><span class="brand">Cátia <em>Creator</em></span><button class="temabtn" id="tema" type="button">☾ <span id="tematx">Escuro</span></button></header>
+<section class="hero"><small>A tua plataforma</small><h1>Aprende a criar, vender e entregar o teu <em>produto digital</em></h1><p>Escolhe um curso. Cada um tem as aulas por ordem, esquemas e ferramentas para usares com o Claude.</p></section>
+<p class="label">Os cursos</p>
+<div class="grid">
+<a class="course" href="https://claude.ai/artifact/UaxzvdLQtsTYJ8y4iZgugs" target="_blank" rel="noopener">
+ <div class="cover c1"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="80" width="22" height="30" rx="6" fill="#fff" opacity=".45"/><rect x="38" y="60" width="22" height="50" rx="6" fill="#fff" opacity=".6"/><rect x="66" y="40" width="22" height="70" rx="6" fill="#fff" opacity=".8"/><rect x="94" y="18" width="22" height="92" rx="6" fill="#fff"/></svg><b>Curso · 28 aulas</b></div>
+ <div class="body"><h2>Monta a tua escola online</h2><p>Da escada de público ao produto, à página de vendas e à escola no ar, com backoffice e mensagens.</p>
+ <div class="meta"><span>Escada de público</span><span>Identidade visual</span><span>Página de vendas</span><span>Montagem técnica</span></div>
+ <div class="go">Entrar no curso<i>→</i></div></div></a>
+<div class="course soon" id="lt" aria-disabled="true">
+ <div class="cover c2"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="#fff" opacity=".25"/><text x="60" y="76" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="44" fill="#fff">€</text></svg><b>Curso · em gravação</b></div>
+ <div class="body"><h2>Low ticket</h2><p>O produto de entrada: o que é, como escolher, criar, pôr preço e vender um produto barato que paga os anúncios e traz clientes.</p>
+ <div class="meta"><span>Escolher o tema</span><span>Página e Hotmart</span><span>Anúncios</span></div>
+ <div class="go">Em breve</div></div></div>
+</div>
+<p class="label">Por onde começar</p>
+<div class="order">
+<div><b>1 · Low ticket</b>Cria a tua primeira oferta e faz a primeira venda.</div>
+<div><b>2 · Monta a tua escola online</b>Junta tudo numa escola tua, com escada, página e área de alunas.</div>
+</div>
+<footer>Cátia Creator · @catiacreator</footer>
+</div>
+<script>
+(()=>{const r=document.documentElement,K="vca-mae-tema";try{const t=localStorage.getItem(K);if(t)r.dataset.tema=t}catch(e){}
+const upd=()=>{document.getElementById("tematx").textContent=r.dataset.tema==="escuro"?"Claro":"Escuro"};upd();
+document.getElementById("tema").onclick=()=>{r.dataset.tema=r.dataset.tema==="escuro"?"claro":"escuro";try{localStorage.setItem(K,r.dataset.tema)}catch(e){}upd()}})();
+</script>
+</body>
+</html>

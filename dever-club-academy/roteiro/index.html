@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro de gravação · Viral Club Academy</title>
+<meta name="claude:search" content="Roteiro para gravar o ecrã e explicar a quem não sabe nada como montar uma escola online com Cloudflare, Supabase, Resend, Stripe e Vercel. Cada vídeo tem objetivo, preparação, cenas com o que se mostra no ecrã e o que se diz, duração e o que evitar mostrar. Tem modo teleponto em letra grande, menu lateral e lista do que preparar antes de gravar. Visual branco, roxo e rosa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* ===== Claro: tema principal ===== */
+:root,[data-tema="claro"]{
+  --bg:#FFFFFF; --bg2:#FAF7FD; --card:#F5F1FA; --glass:#FAF7FD; --glass2:rgb(31 16 56 / .05); --glass3:rgb(31 16 56 / .09);
+  --edge:rgb(31 16 56 / .08); --edge2:rgb(31 16 56 / .16);
+  --ink:#1A1028; --text2:#43385A; --muted:#6B6180; --dim:#9A90AE;
+  --red:#6A2FD6; --glow:rgb(106 47 214 / .2); --rose:#E0418F;
+  --soft:#F1E6FF; --soft-ink:#1A1028; --pinksoft:#FFE3F0;
+  --active-bg:#6A2FD6; --active-ink:#FFFFFF; --ok:#1F8A4C;
+  --input:#FFFFFF; --code:#22123F;
+  color-scheme:light;
+}
+/* ===== Escuro: roxo-noite ===== */
+[data-tema="escuro"]{
+  --bg:#130D1D; --bg2:#181024; --card:#211830; --glass:rgb(255 255 255 / .03); --glass2:rgb(255 255 255 / .06); --glass3:rgb(255 255 255 / .1);
+  --edge:rgb(255 255 255 / .08); --edge2:rgb(255 255 255 / .16);
+  --ink:#F4EEFC; --text2:#D3C9E3; --muted:#A397B8; --dim:#6F6385;
+  --red:#B48CFF; --glow:rgb(180 140 255 / .3); --rose:#FF7AB8;
+  --soft:#3A2463; --soft-ink:#F4EEFC; --pinksoft:#4A1E36;
+  --active-bg:#F4EEFC; --active-ink:#1A1028; --ok:#5BE49B;
+  --input:rgb(255 255 255 / .05); --code:#0C0714;
+  color-scheme:dark;
+}
+:root{
+  --title:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --sans:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --side:340px; --rail:64px; --r:24px;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:20px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+img,svg{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}
+a{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:10px}
+[tabindex="-1"]:focus{outline:none}
+.skip{position:absolute;left:8px;top:-60px;background:var(--red);color:#fff;padding:10px 14px;border-radius:99px;z-index:100;font-weight:600}
+.skip:focus{top:8px}
+.readline{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--rose));z-index:70}
+
+/* ============ Layout: barra lateral fixa ============ */
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--bg2);border-right:1px solid var(--edge);display:flex;flex-direction:column;z-index:40;scrollbar-width:thin}
+.content{min-width:0;display:flex;flex-direction:column}
+.side-head{padding:22px 20px 16px}
+.railbtn,.railpct{display:none}
+.side-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.side-back{font-size:12.5px;font-weight:500;color:var(--muted)}
+.closenav{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge2);background:var(--glass2);cursor:pointer;font-size:15px}
+.side-title{display:block;font-family:var(--title);font-weight:500;font-size:21px;line-height:1.15;letter-spacing:-.01em;margin-top:8px;color:var(--ink);text-decoration:none}
+.side-title em{font-style:normal;color:var(--red)}
+.side-prog{margin-top:16px}
+.bar{height:5px;border-radius:9px;background:var(--glass3);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--rose));border-radius:9px;transition:width .5s var(--ease)}
+.side-prog-t{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.side-nav{padding:0 14px 20px;flex:1}
+.nav-g{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:18px 8px 8px}
+.navlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.navlist a{display:grid;grid-template-columns:40px 1fr 18px;gap:12px;align-items:center;min-height:60px;padding:10px 14px 10px 12px;border-radius:16px;background:var(--glass2);color:var(--ink);text-decoration:none;transition:background .2s}
+.navlist a:hover{background:var(--glass3)}
+.navlist .ic{width:40px;height:40px;border-radius:50%;background:var(--glass3);display:grid;place-items:center;font-weight:600;font-size:13.5px}
+.navlist .tx b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.navlist .tx small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.navlist .arr{color:var(--muted);font-size:16px}
+.navlist a.done .ic{background:var(--ok);color:#fff}
+.navlist a[aria-current="page"]{background:var(--active-bg);color:var(--active-ink)}
+.navlist a[aria-current="page"] .ic{background:var(--rose);color:#fff}
+.navlist a[aria-current="page"] .tx small,.navlist a[aria-current="page"] .arr{color:inherit;opacity:.75}
+.side-head{order:0}.side-foot{order:1;padding:0 20px 6px}.side-nav{order:2}
+.temabtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--edge2);background:var(--glass2);font-weight:500;font-size:15px;cursor:pointer}
+.temabtn:hover{background:var(--glass3)}
+.scrim{display:none}
+
+/* Telemóvel e tablet: barra estreita + menu completo ao tocar */
+@media (max-width:899px){
+  .app{grid-template-columns:var(--rail) minmax(0,1fr)}
+  .side{width:var(--rail);overflow-x:hidden;scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side-head{padding:10px 0 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .railbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge2);background:var(--glass2);cursor:pointer}
+  .railbtn svg{width:20px;height:20px}
+  .railpct{display:block;font-weight:600;font-size:11px;color:var(--red)}
+  .side-full{display:none}
+  .side-nav{padding:4px 0 12px}
+  .nav-g{display:none}
+  .navlist{gap:6px}
+  .navlist a{grid-template-columns:1fr;justify-items:center;padding:0;min-height:44px;background:transparent}
+  .navlist a[aria-current="page"]{background:transparent}
+  .navlist .tx,.navlist .arr{display:none}
+  .side-foot{padding:2px 0 8px;display:flex;justify-content:center}
+  .temabtn{padding:0;width:44px;justify-content:center}
+  .temabtn .tx2{display:none}
+  body.side-open .side{position:fixed;left:0;top:0;bottom:0;width:min(88vw,340px);box-shadow:20px 0 60px rgba(0,0,0,.45);z-index:60}
+  body.side-open .side-head{display:block;padding:18px 18px 12px}
+  body.side-open .railbtn,body.side-open .railpct{display:none}
+  body.side-open .side-full{display:block}
+  body.side-open .closenav{display:grid;place-items:center}
+  body.side-open .side-nav{padding:0 12px 16px}
+  body.side-open .nav-g{display:block}
+  body.side-open .navlist{gap:8px}
+  body.side-open .navlist a{grid-template-columns:40px 1fr 18px;justify-items:stretch;padding:10px 14px 10px 12px;min-height:60px;background:var(--glass2)}
+  body.side-open .navlist a[aria-current="page"]{background:var(--active-bg)}
+  body.side-open .navlist .tx,body.side-open .navlist .arr{display:block}
+  body.side-open .side-foot{justify-content:flex-start;padding:0 18px 6px}
+  body.side-open .temabtn{width:auto;padding:8px 18px}
+  body.side-open .temabtn .tx2{display:inline}
+  body.side-open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55}
+  body.side-open{overflow:hidden}
+}
+
+/* ============ Página ============ */
+main{width:100%}
+.wrap{padding:22px 16px 50px;max-width:1000px}
+@media(min-width:900px){.wrap{padding:36px 48px 70px}}
+.band{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--edge);border-radius:26px;padding:26px 22px 28px;margin:8px 8px 30px;box-shadow:0 0 0 8px var(--glass)}
+.band::before{content:"";position:absolute;right:-12%;top:-40%;width:70%;height:150%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rose) 22%,transparent),transparent);pointer-events:none}
+.band>*{position:relative}
+.bandtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.bandtop b{font-weight:600}
+.band h1{font-family:var(--title);font-weight:500;font-size:clamp(28px,6.2vw,42px);line-height:1.1;letter-spacing:-.015em;margin:14px 0 0;max-width:820px}
+.band h1 em{font-style:normal;color:var(--red)}
+.band .meta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--glass2);border:1px solid var(--edge);border-radius:99px;padding:7px 14px;font-size:13.5px;color:var(--text2)}
+.band .meta::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rose);box-shadow:0 0 10px var(--rose)}
+@media(min-width:900px){.band{padding:40px 42px 42px}}
+
+h2{font-family:var(--title);font-weight:500;font-size:clamp(26px,5.6vw,36px);line-height:1.05;letter-spacing:-.01em;margin:44px 0 14px}
+h3{font-family:var(--title);font-weight:600;font-size:21px;line-height:1.15;margin:0}
+p{margin:0 0 12px}
+.lead{font-size:18px;line-height:1.6;color:var(--text2);margin:0 0 28px;padding-left:18px;border-left:3px solid var(--rose)}
+.lead strong{color:var(--ink)}
+.label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:30px 0 12px}
+.note{font-size:14px;color:var(--muted)}
+.box{background:var(--card);border-radius:var(--r);padding:22px;margin:0 0 24px}
+.box h3{margin:0 0 10px}
+.box p:last-child{margin-bottom:0}
+.box.yellow{background:var(--soft);color:var(--soft-ink)}
+.box.pink{background:var(--pinksoft)}
+.box.bordo{background:linear-gradient(135deg,color-mix(in srgb,var(--rose) 20%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--rose) 35%,transparent)}
+.ticks{list-style:none;margin:0;padding:0}.ticks li{position:relative;padding-left:30px;margin:0 0 10px}
+.ticks li:before{content:"✓";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--rose);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.steps{counter-reset:s;list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px}
+.steps li{counter-increment:s;position:relative;padding:16px 18px 16px 66px;min-height:64px;background:var(--card);border-radius:18px}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.trio{display:grid;gap:12px;margin:0 0 24px}
+.trio>div{background:var(--card);border-radius:var(--r);padding:20px 22px}
+.trio b{display:block;font-family:var(--title);font-weight:500;color:var(--red);font-size:24px;margin-bottom:6px}
+@media(min-width:760px){.trio{grid-template-columns:repeat(3,1fr)}}
+.grid2{display:grid;gap:12px;margin:0 0 24px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 22px;border-radius:99px;border:1px solid var(--edge2);background:var(--glass2);color:var(--ink);font-weight:500;font-size:15px;cursor:pointer;text-decoration:none;line-height:1.2;text-align:center;transition:background .2s,box-shadow .2s,transform .15s}
+.btn:hover{background:var(--glass3)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;box-shadow:0 8px 28px -8px var(--glow)}
+[data-tema="escuro"] .btn.primary{color:#1A1028}
+.btn.pink{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:600}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+
+/* Links de serviços */
+.svc{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:0 0 24px}
+.svc a{display:grid;grid-template-columns:48px 1fr 20px;gap:14px;align-items:center;padding:16px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid transparent;transition:border-color .2s,background .2s}
+.svc a:hover{border-color:var(--red)}
+.svc .lg{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff}
+.svc b{display:block;font-size:15.5px}
+.svc small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.svc .go{color:var(--red);font-size:18px}
+
+/* Capa */
+.cover{text-align:center;padding:16px 0 10px}
+.hello{display:inline-flex;align-items:center;gap:10px;background:var(--glass2);border:1px solid var(--edge);border-radius:99px;padding:8px 16px;font-size:14.5px;font-weight:500}
+.live{width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 10px var(--rose);display:inline-block}
+.cover h1{font-family:var(--title);font-weight:500;font-size:clamp(34px,8vw,58px);line-height:1.05;letter-spacing:-.02em;margin:26px auto 20px;max-width:900px}
+.cover h1 em{font-style:normal;color:var(--red)}
+.cover .sub{font-size:18px;color:var(--muted);margin:0 auto 30px;max-width:640px}
+.resume{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--edge);border-radius:99px;padding:8px;max-width:820px;margin:0 auto 30px;box-shadow:0 20px 50px -30px var(--glow)}
+.resume .av{width:56px;height:56px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--red),var(--rose));display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+.resume .rt{flex:1;min-width:0}
+.resume small{display:block;color:var(--rose);font-size:13px;font-weight:600}
+.resume b{display:block;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume .btn{flex:none}
+@media(max-width:520px){.resume{border-radius:22px;flex-wrap:wrap;padding:12px}.resume .btn{width:100%}}
+
+/* Esquemas */
+.fig{margin:0 0 26px;background:var(--card);border-radius:var(--r);padding:16px}
+.fig .sc{overflow-x:auto}
+.fig svg{width:100%;height:auto;min-width:560px;font-family:var(--sans)}
+.fig figcaption{font-size:14px;color:var(--muted);margin-top:10px;text-align:left}
+.sv .bx{fill:var(--bg);stroke:var(--edge2);stroke-width:1.5}
+.sv .bxa{fill:var(--red)}
+.sv .bxp{fill:var(--rose)}
+.sv .bxs{fill:var(--soft);stroke:none}
+.sv text{fill:var(--ink);font-size:13px}
+.sv text.t{font-weight:700;font-size:16px}
+.sv text.w{fill:#fff}
+[data-tema="escuro"] .sv .bxa+text,[data-tema="escuro"] .sv text.w{fill:#fff}
+.sv text.p{fill:var(--rose);font-weight:600}
+.sv text.m{fill:var(--muted);font-size:12px}
+.sv .ln{fill:none;stroke:var(--text2);stroke-width:2}
+.sv .lp{fill:none;stroke:var(--rose);stroke-width:3}
+.sv .dash{stroke-dasharray:6 5}
+.sv .ah{fill:var(--text2)}
+.sv .ahp{fill:var(--rose)}
+
+/* Ilustração de ecrã */
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--edge2);background:var(--bg);margin:0 0 8px}
+.shot .tb{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--glass2);border-bottom:1px solid var(--edge)}
+.shot .tb i{width:10px;height:10px;border-radius:50%;background:var(--edge2)}
+.shot .tb span{margin-left:8px;flex:1;background:var(--bg);border-radius:99px;padding:3px 12px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot .bd{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);min-height:190px}
+.shot ul{list-style:none;margin:0;padding:12px 8px;border-right:1px solid var(--edge);display:grid;gap:3px;align-content:start;font-size:13px}
+.shot li{padding:6px 10px;border-radius:8px;color:var(--text2)}
+.shot li.on{background:var(--soft);color:var(--red);font-weight:600;box-shadow:inset 3px 0 0 var(--rose)}
+.shot .pn{padding:16px;display:grid;gap:10px;align-content:start}
+.shot .pn b{font-size:15px}
+.shot .ph{height:10px;border-radius:6px;background:var(--glass3)}
+.shot .fake{display:inline-flex;align-self:start;justify-self:start;background:var(--red);color:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;box-shadow:0 0 0 4px color-mix(in srgb,var(--rose) 40%,transparent)}
+[data-tema="escuro"] .shot .fake{color:#1A1028}
+.shotcap{font-size:13px;color:var(--muted);margin:0 0 26px}
+@media(max-width:520px){.shot .bd{grid-template-columns:minmax(0,120px) minmax(0,1fr)}.shot ul{font-size:12px}}
+
+/* Código */
+.code{position:relative;margin:0 0 24px}
+pre{margin:0;background:var(--code);color:#F1E8FF;border-radius:18px;padding:18px;padding-top:52px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+p code,li code,td code{background:var(--soft);color:var(--soft-ink);padding:1px 6px;border-radius:6px}
+.copy{position:absolute;top:10px;right:10px;min-height:36px;padding:6px 16px;border:0;border-radius:99px;background:var(--rose);color:#fff;font-weight:600;font-size:13.5px;cursor:pointer}
+.code .lang{position:absolute;top:16px;left:18px;font-size:12px;color:#B9A6E6;font-weight:600}
+
+/* Tabelas */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:0 0 24px;background:var(--card);border-radius:18px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:600}.stack td:empty{display:none}}
+
+/* Erros e custos */
+.erro{background:var(--card);border-radius:20px;padding:18px 20px;border-left:4px solid var(--rose)}
+.erro b{display:block;margin-bottom:4px}
+.erro p{margin:0;color:var(--text2);font-size:15px}
+.errs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:0 0 24px}
+.cost{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;margin:0 0 12px}
+.cost .t{height:30px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--rose))}
+.cost small{color:var(--muted);font-size:13.5px}
+
+/* Concluir e navegação */
+.finish{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--glass2);border:1px solid var(--edge);border-radius:var(--r);padding:16px 20px;margin:34px 0 0}
+.finish p{margin:0;flex:1 1 220px;font-size:15px;color:var(--text2)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:30px 0 10px;padding-top:24px;border-top:1px solid var(--edge)}
+.pg{display:flex;align-items:center;gap:12px;min-height:56px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;line-height:1.25}
+.pg small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.pg .rb{flex:none;width:52px;height:52px;border-radius:50%;background:var(--glass2);border:1px solid var(--edge);display:grid;place-items:center;font-size:20px}
+.pg.next{justify-content:flex-end;text-align:right;grid-column:2}
+.pg.next .rb{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 8px 26px -8px var(--rose)}
+footer.foot{font-size:13px;color:var(--dim);padding:0 16px 30px}
+@media(min-width:900px){footer.foot{padding:0 48px 36px}}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:var(--active-bg);color:var(--active-ink);padding:12px 20px;border-radius:99px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.cena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:0;background:var(--card);border-radius:20px;overflow:hidden;margin:0 0 10px}
+.cena>div{padding:16px 18px}
+.cena .ecra{background:var(--soft);font-size:14.5px;color:var(--soft-ink)}
+.cena .ecra small,.cena .diz small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.cena .ecra small{color:var(--red)}.cena .diz small{color:var(--rose)}
+.cena .diz p{margin:0;font-size:16.5px}
+.cena .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:12.5px;font-weight:700;margin-right:6px}
+[data-tema="escuro"] .cena .n{color:#1A1028}
+@media(max-width:640px){.cena{grid-template-columns:minmax(0,1fr)}}
+.tp{position:fixed;inset:0;z-index:95;background:#0E0817;color:#fff;display:none;flex-direction:column}
+.tp.open{display:flex}
+.tp .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid #ffffff22}
+.tp .bar2 b{flex:1 1 200px}
+.tp .bar2 .btn{color:#fff;border-color:#ffffff44;background:#ffffff12}
+.tp .txt{flex:1;overflow-y:auto;padding:8vh max(6vw,20px) 60vh;font-size:clamp(28px,4.4vw,52px);line-height:1.35;font-weight:500}
+.tp .txt p{margin:0 0 1.2em}
+.tp .txt p span{display:block;font-size:.42em;color:#FF7AB8;font-weight:600;margin-bottom:.3em}
+.tp .mid{position:absolute;left:0;right:0;top:38%;height:2px;background:#E0418F55;pointer-events:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<div class="app">
+  <aside class="side" id="drawer" aria-label="Vídeos">
+    <div class="side-head">
+      <button type="button" class="railbtn" id="menubtn" aria-controls="drawer" aria-expanded="false" aria-label="Abrir o menu completo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="side-full">
+        <div class="side-top"><span class="side-back">Viral Club Academy · Gravação</span><button type="button" class="closenav" id="closenav" aria-label="Fechar o menu">✕</button></div>
+        <a class="side-title" href="#antes">Roteiro para <em>gravar o ecrã</em></a>
+        <div class="side-prog"><div class="bar" role="progressbar" aria-label="Vídeos gravados" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gbarwrap"><i id="gbar"></i></div>
+        <div class="side-prog-t"><span id="gtxt">0 gravados</span><span id="gtot"></span></div></div>
+      </div>
+      <span class="railpct" id="railpct" aria-hidden="true">0</span>
+    </div>
+    <nav class="side-nav" id="navbody" aria-label="Lista de vídeos"></nav>
+    <div class="side-foot"><button type="button" class="temabtn" id="temabtn">☾ <span class="tx2">Escuro</span></button></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="content"><main id="main" tabindex="-1"><div class="wrap" id="view"></div></main>
+  <footer class="foot">Roteiro de gravação do Mapa técnico da Viral Club Academy · @catiacreator. As durações são estimativas pela leitura em voz alta.</footer></div>
+</div>
+<div class="tp" id="tp" role="dialog" aria-modal="true" aria-label="Teleponto"><div class="bar2"><b id="tpt"></b><button class="btn sm" id="tpgo" type="button">▶ Rolar</button><button class="btn sm" id="tpm" type="button">Mais lento</button><button class="btn sm" id="tpp" type="button">Mais rápido</button><button class="btn sm" id="tpx" type="button">Fechar ✕</button></div><div class="txt" id="tptxt"></div><div class="mid"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<template id="t-antes">
+<p class="lead">Grava um vídeo por aula, curto, com o Mapa técnico aberto ao lado. <strong>Quem vê não sabe nada: mostra devagar, aponta com o rato e explica cada palavra nova.</strong></p>
+<div class="trio"><div><b>10 vídeos</b>Um por aula, de 3 a 8 minutos.</div><div><b id="tottxt"></b>De gravação, sem contar cortes.</div><div><b>1 regra</b>Nunca mostrar chaves nem palavras-passe.</div></div>
+<p class="label">Com que gravar</p>
+<div class="grid2">
+<div class="box"><h3>Mac: já tens</h3><p>Carrega em <b>Cmd + Shift + 5</b>, escolhe «Gravar uma parte do ecrã» e, em Opções, o microfone. Grava em blocos, uma cena de cada vez.</p></div>
+<div class="box"><h3>Com câmara no canto</h3><p>Loom ou Screen Studio gravam o ecrã com a tua cara numa bolinha e fazem zoom onde clicas. Bom para quem nunca viu um painel.</p></div>
+</div>
+<p class="label">Prepara o ecrã</p>
+<ul class="ticks">
+<li>Zoom do browser a 125% (Cmd e +) para as letras se lerem no telemóvel.</li>
+<li>Fecha notificações (modo Não incomodar), separadores pessoais e o WhatsApp.</li>
+<li>Grava num projeto de demonstração: outro projeto no Supabase e a Stripe em modo de teste.</li>
+<li>Deixa abertos só os separadores do vídeo, pela ordem em que os vais usar.</li>
+<li>Tem o Mapa técnico aberto noutro ecrã ou no telemóvel, para copiar daí.</li>
+</ul>
+<div class="box bordo"><h3>Segredos: desfoca sempre</h3><p>Chaves que começam por <code>sk_</code>, <code>whsec_</code>, <code>re_</code>, a chave <code>service_role</code> e palavras-passe nunca podem ficar legíveis. Se aparecerem, desfoca na edição. Depois de publicar, apaga essas chaves de demonstração e cria novas.</p></div>
+<p class="label">Como falar</p>
+<ul class="ticks">
+<li>Diz primeiro para que serve, depois onde se clica: «Agora o email. Vamos a Email Routing.»</li>
+<li>Explica cada palavra técnica com uma imagem do dia a dia: morada, caixa registadora, carteiro.</li>
+<li>Aponta com o rato e para 1 segundo antes de clicar.</li>
+<li>Se te enganares, para, respira e repete a frase: cortas na edição.</li>
+</ul>
+<div class="btnrow" style="margin-top:20px"><a class="btn primary" href="#v0">Começar pelo vídeo 0 →</a></div>
+</template>
+
+<script>
+{
+const V=[{"id": "antes", "ic": "●", "t": "Antes de gravar", "d": "Preparar o ecrã e não mostrar segredos", "min": 0, "prep": [], "cenas": []}, {"id": "v0", "ic": "0", "t": "Boas-vindas e o mapa", "d": "O que vamos construir", "min": 4, "obj": "A pessoa percebe, sem termos técnicos, o que é uma escola online e as 5 peças que vai montar.", "prep": ["Abre a aula «Visão geral» do Mapa técnico, com o diagrama à vista.", "Zoom do browser a 125%."], "cenas": [["Tu na câmara (ou o ecrã com a capa da aula).", "Olá! Neste vídeo não vais mexer em nada. Só vais perceber o que vamos construir juntas: uma escola online onde alguém paga e recebe acesso às aulas sozinha, sem tu teres de fazer nada à mão.", 30], ["Aponta com o rato para a caixa «Aluna».", "Imagina a tua aluna no telemóvel. Ela escreve o nome do teu site.", 15], ["Aponta para «Cloudflare».", "O Cloudflare é a morada. É onde fica o nome do teu site, o ponto com.", 20], ["Aponta para «Vercel».", "A Vercel é a casa: é ela que mostra o site a quem o abre.", 15], ["Aponta para «Supabase».", "O Supabase é o caderno da escola: guarda quem são as alunas, o que compraram e os vídeos.", 20], ["Aponta para «Stripe» e segue a linha rosa.", "A Stripe é a caixa registadora. Recebe o dinheiro e, quando o pagamento entra, avisa o site. Esta linha rosa é o caminho do dinheiro.", 30], ["Aponta para «Resend».", "E o Resend é o carteiro: envia à aluna o email com o link para entrar.", 15], ["Mostra o menu lateral, da aula 1 à 7.", "Vamos montar isto por esta ordem, um vídeo por peça. Cada vídeo usa o que fizeste no anterior, por isso não saltes nenhum.", 25], ["Tu na câmara.", "Antes do próximo vídeo, abre um bloco de notas seguro, como o gestor de palavras-passe do telemóvel. Vamos chamar-lhe o caderno das chaves. Até já!", 20]], "evita": ["Não digas DNS, API ou webhook sem explicar logo a seguir.", "Não abras nenhum painel neste vídeo: é só o mapa."]}, {"id": "v1", "ic": "1", "t": "Criar as contas", "d": "6 contas e o caderno de chaves", "min": 4, "obj": "A pessoa cria as contas que faltam e sabe onde guardar as chaves.", "prep": ["Abre a aula «Contas a criar».", "Usa um browser sem sessões abertas ou com a tua conta já com login feito, mas sem notificações à vista."], "cenas": [["Aula «Contas a criar», cartões dos serviços.", "Precisas de seis contas. Todas têm plano grátis para começar. Vou mostrar-te onde clicar em cada uma.", 20], ["Clica no cartão Cloudflare, mostra a página de registo.", "Primeiro o Cloudflare. Email, palavra-passe, e confirmas o email que te chega. Só isto.", 30], ["Clica em GitHub.", "Depois o GitHub. É onde fica guardado o código do site. Mesmo que nunca o vás abrir, precisas de conta.", 30], ["Clica em Vercel, mostra «Continue with GitHub».", "Na Vercel, escolhe entrar com o GitHub. Assim os dois ficam ligados e poupas um passo.", 30], ["Clica em Supabase.", "No Supabase também podes entrar com o GitHub.", 20], ["Clica em Stripe.", "Na Stripe crias a conta com o teu email. Ela vai pedir NIF, morada e IBAN, mas isso pode ficar para depois: para montar tudo usamos o modo de teste.", 35], ["Clica em Resend.", "E por fim o Resend, para os emails.", 15], ["Mostra o caderno de chaves (uma nota vazia com títulos).", "Agora o caderno de chaves. Cria uma nota com estes títulos. Sempre que eu disser «copia para o caderno», é aqui. Nunca no WhatsApp, nunca num email.", 40]], "evita": ["Não mostres o teu email pessoal: usa o email da escola ou desfoca.", "Não mostres códigos de verificação."]}, {"id": "v2", "ic": "2", "t": "Cloudflare", "d": "Domínio e email profissional · aula 1", "min": 4, "obj": "A pessoa tem o domínio e um email ola@ que chega ao Gmail.", "prep": ["Login feito no Cloudflare.", "Se não queres comprar outro domínio, mostra a pesquisa e para antes de pagar."], "cenas": [["Painel do Cloudflare, menu à esquerda.", "Este é o Cloudflare. Parece muita coisa, mas só vamos usar duas: Domain Registration e Email.", 20], ["Domain Registration → Register Domains, escreve um nome.", "Aqui procuras o nome da tua escola. Se aparecer disponível, vês o preço por ano. Um ponto com anda à volta de dez euros.", 40], ["Mostra o botão de compra sem clicar.", "Clicas em comprar, preenches os dados e pagas. Eu não vou comprar agora porque já tenho o meu.", 20], ["Abre o teu domínio → Email → Email Routing.", "Agora o email. Entras no teu domínio e vais a Email Routing.", 20], ["Carrega em Enable / Create address.", "Crias um endereço, por exemplo ola arroba o teu domínio, e dizes para onde vai: o teu Gmail.", 40], ["Mostra o Gmail com o email de verificação (desfocado).", "Vai chegar um email ao Gmail. Abres e confirmas. A partir de agora, quem escrever para ola arroba a tua escola cai no teu Gmail.", 30], ["Volta ao DNS, mostra a lista de registos.", "Estas linhas apareceram sozinhas. Não lhes mexas. No vídeo da Vercel vamos voltar aqui e acrescentar duas.", 30], ["Tu na câmara.", "Dica: este email só recebe. Para enviar emails da escola usamos o Resend, no vídeo 4.", 15]], "evita": ["Não mostres os teus dados de pagamento.", "Não apagues registos DNS durante a gravação."]}, {"id": "v3", "ic": "3", "t": "Supabase", "d": "O caderno da escola · aula 2", "min": 5, "obj": "A pessoa cria o projeto, as tabelas e o sítio dos vídeos.", "prep": ["Copia o código SQL da aula 2 para a área de transferência antes de gravar.", "Cria um projeto de demonstração para não mostrar o verdadeiro."], "cenas": [["Painel do Supabase, botão New project.", "O Supabase é onde a escola guarda tudo. Clicas em New project.", 15], ["Preenche nome, escolhe região Frankfurt.", "Dás o nome da escola, escolhes uma região na Europa, por exemplo Frankfurt, e crias uma palavra-passe forte.", 30], ["Mostra o botão Generate password, sem mostrar a palavra-passe.", "Esta palavra-passe vai já para o caderno. Ela só aparece agora.", 15], ["Espera o projeto ficar pronto (corta a espera na edição).", "Demora um ou dois minutos a ficar pronto.", 10], ["Menu SQL Editor → New query, cola o código.", "Agora a parte que parece difícil e não é. Vais ao SQL Editor, abres uma página nova, e colas o código que está na aula. É só colar.", 40], ["Carrega em Run, mostra «Success».", "Carregas em Run. Se aparecer Success, ficou feito. Acabaste de criar a lista de compras e o registo das aulas vistas.", 25], ["Abre Table Editor, mostra compras e progresso.", "Vês aqui as duas tabelas. Por agora estão vazias. Quando alguém comprar, aparece aqui uma linha.", 25], ["Authentication → URL Configuration.", "Agora dizemos ao Supabase qual é o nosso site. Em Site URL escreves o teu domínio com https.", 35], ["Authentication → Emails → Templates.", "Aqui traduzes os emails para português: o email de entrada e o de convite.", 30], ["Storage → New bucket «videos», privado.", "Por fim, o sítio dos vídeos. Crias uma pasta chamada videos e deixas privada, para só quem comprou ver.", 35], ["Project Settings → API, com as chaves desfocadas.", "Nesta página estão três coisas para o caderno: o endereço do projeto, a chave pública e a chave secreta. A secreta é mesmo secreta: nunca a mostres a ninguém.", 40]], "evita": ["Desfoca SEMPRE a página API Keys na edição.", "Não leias as chaves em voz alta."]}, {"id": "v4", "ic": "4", "t": "Resend", "d": "O carteiro dos emails · aula 2B", "min": 5, "obj": "Os emails de entrada saem com o nome da escola e não vão para o spam.", "prep": ["Domínio já no Cloudflare.", "Abre dois separadores: Resend e Cloudflare DNS."], "cenas": [["Resend → Domains → Add Domain.", "No Resend vais a Domains e adicionas o teu domínio. Escolhe a região da Irlanda.", 25], ["Mostra a lista de registos que o Resend pede.", "O Resend diz: prova que este domínio é teu. E dá-te estas linhas para pôr no Cloudflare.", 25], ["Se aparecer o botão automático do Cloudflare, usa-o.", "Se te aparecer este botão para ligar ao Cloudflare, melhor ainda: faz tudo sozinho.", 25], ["Caso não apareça: separador Cloudflare → DNS → Add record, copia uma linha.", "Se não aparecer, copias linha a linha: tipo, nome e valor. Copia sempre do ecrã, nunca escrevas à mão.", 50], ["Volta ao Resend → Verify.", "Voltas ao Resend e carregas em Verify. Às vezes é logo, às vezes demora umas horas. Não faz mal.", 25], ["API Keys → Create API Key (desfoca a chave).", "Crias uma chave de envio. Copia-a já para o caderno, porque só aparece uma vez.", 30], ["Supabase → Authentication → Emails → SMTP Settings.", "Agora dizemos ao Supabase para usar o Resend. Ligas Enable custom SMTP e preenches: o teu email da escola, o nome, smtp ponto resend ponto com, porta 465, utilizador resend, e na palavra-passe colas a chave.", 60], ["Pede um link mágico para ti e mostra Resend → Emails «Delivered».", "Testamos: peço um link para o meu email e vejo aqui «Delivered». Chegou.", 30]], "evita": ["Não mostres a chave re_.", "Não cries dois registos SPF na raiz: se ainda tiveres dúvidas, para e revê a aula."]}, {"id": "v5", "ic": "5", "t": "Stripe", "d": "A caixa registadora · aula 3", "min": 4, "obj": "A pessoa cria o produto com preço e liga MB WAY e Multibanco, em modo de teste.", "prep": ["Liga o Test mode antes de começar a gravar.", "Tem o nome e o preço do curso de demonstração."], "cenas": [["Painel da Stripe com o interruptor Test mode ligado.", "Esta é a Stripe. Repara neste interruptor: modo de teste. Enquanto estiver ligado, nada é dinheiro a sério. Podemos errar à vontade.", 30], ["Product catalog → Add product.", "Criamos o curso como produto. Nome, uma frase a descrever e o preço.", 35], ["Escolhe One-off, guarda.", "One-off quer dizer que paga uma vez e fica com acesso. Se fosse uma mensalidade, escolhias Recurring.", 25], ["Abre o produto, mostra o ID price_.", "Este código que começa por price é o número do preço. Copia-o para o caderno: o site precisa dele.", 30], ["Settings → Payment methods.", "Agora os meios de pagamento. Ligas cartões, MB WAY, Multibanco e, se quiseres, Klarna.", 35], ["Settings → Branding.", "Aqui pões o logótipo e as cores da escola, para a página de pagamento parecer tua.", 25], ["Developers → API keys (desfoca).", "E a chave secreta da Stripe, que vai para o caderno. Atenção: em teste começa por sk_test.", 25]], "evita": ["Nunca gravar com o modo real ligado.", "Desfoca as chaves sk_."]}, {"id": "v6", "ic": "6", "t": "GitHub e Vercel", "d": "Pôr o site no ar · aula 4", "min": 4, "obj": "O site fica online no domínio da escola, com cadeado.", "prep": ["O repositório do site já existe no GitHub.", "Separadores: Vercel e Cloudflare DNS."], "cenas": [["Vercel → Add New → Project.", "Na Vercel clicas em Add New, Project, e escolhes o repositório do site.", 30], ["Ecrã Environment Variables (valores desfocados).", "Antes de publicar, a Vercel precisa das chaves do caderno. Copias o nome exatamente como está na tabela de chaves da aula e colas o valor.", 60], ["Carrega em Deploy e mostra a animação.", "Carregas em Deploy. Em um ou dois minutos o site está no ar, num endereço provisório.", 25], ["Settings → Domains → Add.", "Agora pomos o teu domínio. Escreves o teu ponto com e o www.", 25], ["Mostra os valores A e CNAME que a Vercel pede.", "A Vercel diz-te o que pôr no Cloudflare. Lembras-te que voltávamos lá? É agora.", 25], ["Cloudflare → DNS → Add record, nuvem cinzenta.", "Crias as duas linhas e, muito importante, deixas a nuvem cinzenta. Laranja dá erro.", 45], ["Volta à Vercel e mostra «Valid Configuration».", "Quando aparecer Valid Configuration, está feito. Abre o teu site: tem cadeado, é teu.", 30]], "evita": ["Não mostres os valores das variáveis.", "Se a configuração demorar, corta a espera na edição."]}, {"id": "v7", "ic": "7", "t": "Webhook", "d": "O aviso de que pagou · aula 5", "min": 4, "obj": "A Stripe passa a avisar o site sempre que alguém paga.", "prep": ["Site já no ar.", "Separadores: Stripe (Test mode) e Vercel Environment Variables."], "cenas": [["Aula «Webhook», esquema na página.", "Este é o vídeo mais importante. O webhook é o recado que a Stripe manda ao site: «esta pessoa pagou». Sem ele, a aluna paga e não recebe nada.", 40], ["Stripe → Developers → Webhooks → Add endpoint.", "Na Stripe vais a Webhooks e crias um endereço novo.", 20], ["Escreve o URL com /api/stripe/webhook.", "O endereço é o teu domínio, barra api, barra stripe, barra webhook. Copia da aula para não errar.", 30], ["Seleciona os 3 eventos.", "Escolhes estes três avisos: pagamento concluído, pagamento por Multibanco concluído, e reembolso.", 40], ["Reveal signing secret (desfoca).", "A Stripe dá-te uma senha para este recado. Copia-a.", 20], ["Vercel → Environment Variables → STRIPE_WEBHOOK_SECRET → Redeploy.", "Colas na Vercel com este nome e fazes Redeploy. Sem Redeploy o site não vê a senha nova.", 40]], "evita": ["Desfoca o whsec_."]}, {"id": "v8", "ic": "8", "t": "Proteger as aulas", "d": "Só vê quem pagou · aula 6", "min": 2, "obj": "A pessoa percebe como o site decide quem vê cada aula (sem mexer em código).", "prep": ["Aula «Proteger as aulas», esquema à vista."], "cenas": [["Esquema das três perguntas.", "Este vídeo é só para perceberes. Cada vez que alguém abre uma aula, o site faz três perguntas.", 20], ["Aponta para «Tem sessão?».", "Primeira: tens sessão iniciada? Se não, vai para a página de entrar, onde recebe o link por email.", 25], ["Aponta para «Tem compra paga?».", "Segunda: este email comprou este curso? Se não, vai para a página de preços.", 25], ["Aponta para «Link de 2 h».", "Terceira: se comprou, o site cria um link para o vídeo que só dura duas horas. Assim, se alguém o partilhar, deixa de funcionar.", 30], ["Tu na câmara.", "É por isso que o vídeo está numa pasta privada. Ninguém o vê sem passar por estas perguntas.", 20]], "evita": ["Não mostres o código a quem não sabe programar: chega o esquema."]}, {"id": "v9", "ic": "9", "t": "Testar e lançar", "d": "Comprar no próprio site · aula 7", "min": 4, "obj": "A pessoa faz uma compra de teste e confirma que tudo funciona antes de vender.", "prep": ["Stripe em Test mode.", "Separadores: o site, Stripe Webhooks, Supabase Table Editor, Gmail."], "cenas": [["O teu site, botão Comprar.", "Chegou a hora da verdade. Vou comprar no meu próprio site, a fingir.", 15], ["Página da Stripe, escreve 4242 4242 4242 4242.", "Em modo de teste, o cartão é quatro dois quatro dois, repetido. Qualquer data no futuro e qualquer código.", 30], ["Stripe → Webhooks → tentativa com 200.", "Primeiro confirmo na Stripe: o recado foi entregue e o site respondeu 200. Duzentos quer dizer «recebido».", 30], ["Supabase → Table Editor → compras.", "Depois no Supabase: apareceu uma linha nova com o meu email. A compra ficou registada.", 25], ["Gmail com o convite.", "No email chegou o convite para entrar.", 20], ["Entra no site e mostra só o curso comprado.", "Entro e vejo o curso que comprei, e não os outros. Está tudo a funcionar.", 30], ["Stripe → pagamento → Refund.", "Por fim, testo um reembolso e confirmo que o acesso desaparece.", 30], ["Tu na câmara.", "Quando quiseres vender a sério, desligas o modo de teste e repetes produtos, chaves e webhook no modo real, porque são diferentes. Faz uma compra real pequena e reembolsa. Parabéns, tens uma escola!", 40]], "evita": ["Não faças a passagem para modo real em vídeo sem desfocar tudo."]}];
+const KEY="vca-roteiro-gravado",TKEY="vca-dever-tema";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let feito=[];try{feito=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(feito))}catch(e){}};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),1800)};
+const root=document.documentElement;
+const setTema=t=>{root.setAttribute("data-tema",t);$("temabtn").innerHTML=t==="escuro"?'☀ <span class="tx2">Claro</span>':'☾ <span class="tx2">Escuro</span>'};
+let tema="claro";try{tema=localStorage.getItem(TKEY)||(root.dataset.theme==="dark"?"escuro":"claro")}catch(e){}
+setTema(tema);
+$("temabtn").addEventListener("click",()=>{tema=tema==="escuro"?"claro":"escuro";setTema(tema);try{localStorage.setItem(TKEY,tema)}catch(e){}});
+const vids=V.filter(v=>v.cenas.length);
+const tot=vids.reduce((a,v)=>a+v.min,0);
+const fmt=s=>s>=60?Math.floor(s/60)+" min "+(s%60?s%60+" s":""):s+" s";
+const drawNav=cur=>{
+ $("navbody").innerHTML=`<p class="nav-g">Começar</p><ul class="navlist">${nav(V.slice(0,1),cur)}</ul><p class="nav-g">Vídeos</p><ul class="navlist">${nav(vids,cur)}</ul>`;
+ const n=feito.length,p=Math.round(n/vids.length*100);
+ $("gbar").style.width=p+"%";$("gbarwrap").setAttribute("aria-valuenow",p);$("gtxt").textContent=n+" de "+vids.length+" gravados";$("gtot").textContent="≈ "+tot+" min";$("railpct").textContent=n+"/"+vids.length};
+const nav=(arr,cur)=>arr.map(v=>`<li><a href="#${v.id}" class="${feito.includes(v.id)?"done":""}" ${v.id===cur?'aria-current="page"':""}><span class="ic">${feito.includes(v.id)?"✓":esc(v.ic)}</span><span class="tx"><b>${esc(v.t)}</b><small>${esc(v.d)}${v.min?" · ≈ "+v.min+" min":""}</small></span><span class="arr">›</span></a></li>`).join("");
+let atual=null;
+const show=()=>{
+ const id=(location.hash||"#antes").slice(1);const i=Math.max(0,V.findIndex(v=>v.id===id));const v=V[i];atual=v;
+ const prev=V[i-1],next=V[i+1];
+ let h=`<div class="band"><div class="bandtop"><b>${v.cenas.length?"Vídeo "+esc(v.ic):"Preparação"}</b><span>${v.cenas.length?"≈ "+v.min+" min · "+v.cenas.length+" cenas":"Ler antes de gravar"}</span></div><h1>${esc(v.t)}</h1><span class="meta">${esc(v.d)}</span></div>`;
+ if(!v.cenas.length){$("view").innerHTML=h;$("view").appendChild($("t-antes").content.cloneNode(true));$("tottxt").textContent="≈ "+tot+" min"}
+ else{
+  h+=`<p class="lead"><strong>Objetivo:</strong> ${esc(v.obj)}</p>
+  <div class="btnrow"><button class="btn primary" id="tpopen" type="button">Abrir em teleponto</button><button class="btn" id="cp" type="button">Copiar o texto falado</button></div>
+  <p class="label">Antes de carregar em gravar</p><ul class="ticks">${v.prep.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <p class="label">Cenas</p>${v.cenas.map((c,k)=>`<div class="cena"><div class="ecra"><small><span class="n">${k+1}</span>No ecrã · ${fmt(c[2])}</small>${esc(c[0])}</div><div class="diz"><small>Dizes</small><p>${esc(c[1])}</p></div></div>`).join("")}
+  <div class="box pink" style="margin-top:20px"><h3>Não mostres / não digas</h3><ul class="ticks">${v.evita.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="finish"><p>${feito.includes(v.id)?"Este vídeo já está gravado.":"Quando acabares de gravar, marca o vídeo."}</p><button type="button" class="btn ${feito.includes(v.id)?"ok":"pink"}" id="feito">${feito.includes(v.id)?"✓ Gravado":"Marcar como gravado"}</button></div>`;
+  $("view").innerHTML=h;
+  $("feito").addEventListener("click",()=>{feito=feito.includes(v.id)?feito.filter(x=>x!==v.id):[...feito,v.id];guardar();if(feito.includes(v.id))toast("Vídeo marcado como gravado");show()});
+  $("cp").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(v.cenas.map((c,k)=>(k+1)+". "+c[1]).join("\n\n"));toast("Texto copiado")}catch(e){toast("Não deu para copiar")}});
+  $("tpopen").addEventListener("click",abrirTP);
+ }
+ $("view").insertAdjacentHTML("beforeend",`<nav class="pager" aria-label="Vídeo anterior e seguinte">${prev?`<a class="pg" href="#${prev.id}"><span class="rb">←</span><span><small>Anterior</small>${esc(prev.t)}</span></a>`:"<span></span>"}${next?`<a class="pg next" href="#${next.id}"><span><small>Seguinte</small>${esc(next.t)}</span><span class="rb">→</span></a>`:""}</nav>`);
+ drawNav(v.id);document.body.classList.remove("side-open");
+};
+/* teleponto */
+let vel=1.2,rolar=false,raf=0,acc=0;
+const passo=()=>{if(!rolar)return;acc+=vel;const s=Math.floor(acc);if(s){$("tptxt").scrollTop+=s;acc-=s}raf=requestAnimationFrame(passo)};
+const abrirTP=()=>{$("tpt").textContent="Vídeo "+atual.ic+" · "+atual.t;$("tptxt").innerHTML=atual.cenas.map((c,k)=>`<p><span>${k+1} · ${esc(c[0])}</span>${esc(c[1])}</p>`).join("");$("tptxt").scrollTop=0;$("tp").classList.add("open");$("tpx").focus()};
+const fecharTP=()=>{rolar=false;cancelAnimationFrame(raf);$("tpgo").textContent="▶ Rolar";$("tp").classList.remove("open")};
+$("tpgo").addEventListener("click",()=>{rolar=!rolar;$("tpgo").textContent=rolar?"❚❚ Pausa":"▶ Rolar";if(rolar)passo()});
+$("tpm").addEventListener("click",()=>{vel=Math.max(.3,vel-.3);toast("Velocidade "+vel.toFixed(1))});
+$("tpp").addEventListener("click",()=>{vel=Math.min(4,vel+.3);toast("Velocidade "+vel.toFixed(1))});
+$("tpx").addEventListener("click",fecharTP);
+addEventListener("keydown",e=>{if(!$("tp").classList.contains("open")){if(e.key==="Escape")document.body.classList.remove("side-open");return}if(e.key==="Escape")fecharTP();if(e.key===" "){e.preventDefault();$("tpgo").click()}});
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});
+$("menubtn").addEventListener("click",()=>document.body.classList.add("side-open"));
+$("closenav").addEventListener("click",()=>document.body.classList.remove("side-open"));
+$("scrim").addEventListener("click",()=>document.body.classList.remove("side-open"));
+show();
+}
+</script>
+</body>
+</html>
