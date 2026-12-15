@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monta a tua escola online</title>
-<meta name="claude:search" content="Plataforma de curso em quatro módulos para montar uma escola online: estrutura técnica com Cloudflare, Supabase, Resend, Stripe e Vercel; escada de infoprodutos com formulário e calculadora de faturação; página de vendas; e usabilidade e gestão, com lista de páginas esquecidas, backoffice de alunas e mensagens automáticas. Menu lateral, progresso, esquemas, ilustrações de ecrãs e código para copiar, em branco, roxo e rosa.">
+<meta name="claude:search" content="Plataforma de curso em quatro módulos para montar uma escola online: estrutura técnica com Cloudflare, Supabase, Resend, Stripe e Vercel; escada de público com cinco degraus, o que cada degrau acha e o que compra sem atrito; página de vendas; e usabilidade e gestão, com lista de páginas esquecidas, backoffice de alunas e mensagens automáticas. Menu lateral, progresso, esquemas, ilustrações de ecrãs e código para copiar, em branco, roxo e rosa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
@@ -286,6 +286,32 @@ footer.foot{font-size:13px;color:var(--dim);padding:0 16px 30px}
 .resrow .t{height:22px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--rose));min-width:3px}
 .restot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;border-top:1px solid var(--edge);padding-top:14px;margin-top:6px}
 .restot b{font-size:34px;font-weight:600;color:var(--red)}
+.row2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+details.deg summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none;font-size:17px}
+details.deg summary::-webkit-details-marker{display:none}
+details.deg summary span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;flex:none}
+[data-tema="escuro"] details.deg summary span{color:#1A1028}
+details.deg summary b{white-space:nowrap}
+details.deg summary small{color:var(--muted);font-size:14px;margin-left:auto;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.deg summary:after{content:"+";font-size:22px;color:var(--rose);margin-left:8px}
+details.deg[open] summary:after{content:"−"}
+details.deg[open] summary{margin-bottom:6px}
+.degmock{background:var(--card);border-radius:var(--r);padding:clamp(18px,3vw,28px);margin:0 0 26px}
+.degmock h3{font-size:24px;margin:6px 0 0}
+.tagp{display:inline-block;background:var(--pinksoft);color:var(--rose);font-weight:600;border-radius:99px;padding:4px 12px;font-size:13px}
+.say{position:relative;background:var(--soft);border-radius:18px;padding:14px 18px;margin:18px 0 24px;font-size:17px;font-weight:500}
+.say:after{content:"";position:absolute;left:32px;bottom:-9px;width:18px;height:18px;background:var(--soft);transform:rotate(45deg)}
+.say small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:12px}
+.vsh{font-weight:600;margin:0 0 8px}
+.bub{background:var(--bg);border:1px solid var(--edge2);border-radius:14px;padding:10px 14px;margin:0 0 8px;font-size:15px}
+.bub b{display:block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.real .bub{background:var(--pinksoft);border-color:color-mix(in srgb,var(--rose) 45%,transparent)}.real .bub b{color:var(--rose)}
+.vsm{display:grid;place-items:center}.vsm span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--rose));color:#fff;font-weight:700}
+.blind{background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 18px;margin-top:12px;font-size:15px}
+.blind b{color:var(--rose)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.chips span{border:1px solid var(--edge2);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500;background:var(--bg)}
+@media(max-width:640px){.vs{grid-template-columns:minmax(0,1fr)}.vsm span{transform:rotate(90deg)}}
 .chk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:16px;padding:14px 16px;margin:0 0 8px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--rose);margin:2px 0 0}
 .chk b{display:block;font-size:15.5px}
@@ -376,7 +402,7 @@ table.mini th,table.mini td{padding:6px 8px}
 <p class="label">Os 4 módulos</p>
 <div class="svc">
 <a href="#percurso"><span class="lg" style="background:var(--red)">1</span><span><b>Estrutura técnica</b><small>Domínio, base de dados, emails, pagamentos e site</small></span><span class="go">›</span></a>
-<a href="#escada"><span class="lg" style="background:var(--rose)">2</span><span><b>Escada de infoprodutos</b><small>Do grátis à mentoria, com os teus números</small></span><span class="go">›</span></a>
+<a href="#escada"><span class="lg" style="background:var(--rose)">2</span><span><b>Escada de público</b><small>O que cada degrau diz, acha e compra</small></span><span class="go">›</span></a>
 <a href="#vendas"><span class="lg" style="background:var(--dim)">3</span><span><b>Página de vendas</b><small>Em preparação</small></span><span class="go">›</span></a>
 <a href="#paginas"><span class="lg" style="background:var(--red)">4</span><span><b>Usabilidade e gestão</b><small>Páginas esquecidas, backoffice e mensagens</small></span><span class="go">›</span></a>
 </div>
@@ -822,45 +848,116 @@ const { data } = await supabase.storage.from("videos")
 
 <!-- ================== MÓDULO 2 · ESCADA ================== -->
 <template id="t-escada">
-<p class="lead">Uma escada de infoprodutos é o caminho que uma pessoa faz contigo: entra pelo grátis, faz uma primeira compra pequena e, se gostar, sobe para produtos maiores. <strong>Cada degrau existe para levar ao seguinte.</strong></p>
+<p class="lead">A escada não é uma lista de produtos por preço. <strong>É o teu público dividido em 5 degraus, do mais cru ao mais avançado.</strong> Em cada degrau a pessoa diz coisas diferentes, acha que o problema é outro e compra coisas diferentes.</p>
 <figure class="fig"><div class="sc">
-<svg class="sv" viewBox="0 0 900 330" role="img" aria-label="Escada com cinco degraus a subir: isca gratuita, low ticket, produto principal, recorrente e high ticket. Em cada degrau há menos pessoas e o preço é maior.">
-<rect class="bxs" x="20" y="250" width="170" height="70" rx="14"/><text class="t" x="105" y="280" text-anchor="middle">1 · Grátis</text><text class="m" x="105" y="302" text-anchor="middle">0 € · muitas pessoas</text>
-<rect class="bxs" x="195" y="195" width="170" height="125" rx="14"/><text class="t" x="280" y="225" text-anchor="middle">2 · Low ticket</text><text class="m" x="280" y="247" text-anchor="middle">7 a 30 €</text>
-<rect class="bxa" x="370" y="140" width="170" height="180" rx="14"/><text class="t w" x="455" y="170" text-anchor="middle">3 · Principal</text><text class="w" x="455" y="192" text-anchor="middle">47 a 197 €</text>
-<rect class="bxa" x="545" y="85" width="170" height="235" rx="14"/><text class="t w" x="630" y="115" text-anchor="middle">4 · Recorrente</text><text class="w" x="630" y="137" text-anchor="middle">clube mensal</text>
-<rect class="bxp" x="720" y="30" width="160" height="290" rx="14"/><text class="t w" x="800" y="60" text-anchor="middle">5 · High ticket</text><text class="w" x="800" y="82" text-anchor="middle">mentoria · 1 000 €+</text>
-<text class="p" x="20" y="40">menos pessoas, mais valor por pessoa →</text>
-</svg></div><figcaption>A forma importa mais do que os preços exatos: muita gente em baixo, pouca gente em cima.</figcaption></figure>
-<div class="scroll"><table class="stack"><thead><tr><th>Degrau</th><th>Para que serve</th><th>Exemplos</th><th>Preço típico</th></tr></thead><tbody id="degt"></tbody></table></div>
-<div class="box bordo"><h3>O erro mais comum</h3><p>Começar pelo degrau 5, ou ter cinco produtos soltos que não se ligam. Uma escada pequena e ligada (grátis → 1 produto pago → próximo passo) vende mais do que muitos produtos sem caminho.</p></div>
+<svg class="sv" viewBox="0 0 900 340" role="img" aria-label="Escada com cinco degraus do mesmo público, do mais cru ao mais avançado. O degrau de baixo tem mais gente e dá alcance; o de cima tem menos gente e dá vendas.">
+<rect class="bxs" x="20" y="250" width="164" height="80" rx="14"/><text class="t" x="102" y="282" text-anchor="middle">Degrau 1</text><text class="m" x="102" y="304" text-anchor="middle">mais cru</text>
+<rect class="bxs" x="194" y="200" width="164" height="130" rx="14"/><text class="t" x="276" y="232" text-anchor="middle">Degrau 2</text><text class="m" x="276" y="254" text-anchor="middle">já sente a dor</text>
+<rect class="bxa" x="368" y="150" width="164" height="180" rx="14"/><text class="t w" x="450" y="182" text-anchor="middle">Degrau 3</text><text class="w" x="450" y="204" text-anchor="middle">já tentou</text>
+<rect class="bxa" x="542" y="100" width="164" height="230" rx="14"/><text class="t w" x="624" y="132" text-anchor="middle">Degrau 4</text><text class="w" x="624" y="154" text-anchor="middle">quer método</text>
+<rect class="bxp" x="716" y="50" width="164" height="280" rx="14"/><text class="t w" x="798" y="82" text-anchor="middle">Degrau 5</text><text class="w" x="798" y="104" text-anchor="middle">mais avançado</text>
+<text class="p" x="20" y="60">em baixo: mais gente, dá alcance</text><text class="p" x="20" y="84">em cima: menos gente, dá vendas</text>
+</svg></div><figcaption>Os nomes dos degraus mudam em cada negócio. O que não muda: cinco fases do mesmo público, medidas por um só critério.</figcaption></figure>
+
+<p class="label">Passo 1 · Escolhe o critério que mede os degraus</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Critério</th><th>Quando usar</th><th>Exemplo de degraus</th></tr></thead><tbody id="eixos"></tbody></table></div>
+<div class="box yellow"><p><b>Regra rápida:</b> se o teu público é empresário, mede pela faturação. Se é cliente final, mede pela fase do problema.</p></div>
+
+<p class="label">Passo 2 · Repara no padrão</p>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 230" role="img" aria-label="Três fases: nos degraus 1 e 2 a pessoa diz que não é nada; no 3 diz que já tentou tudo; nos 4 e 5 diz que precisa de ajuda para escalar. A dor muda de natureza à medida que sobe.">
+<defs><marker id="pm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
+<circle class="bxs" cx="140" cy="115" r="100"/><text class="t" x="140" y="108" text-anchor="middle">«Não é nada»</text><text class="m" x="140" y="132" text-anchor="middle">degraus 1 e 2</text>
+<circle class="bxa" cx="450" cy="115" r="100"/><text class="t w" x="450" y="108" text-anchor="middle">«Já tentei tudo»</text><text class="w" x="450" y="132" text-anchor="middle">degrau 3</text>
+<circle class="bxp" cx="760" cy="115" r="100"/><text class="t w" x="760" y="108" text-anchor="middle">«Quero escalar»</text><text class="w" x="760" y="132" text-anchor="middle">degraus 4 e 5</text>
+<path class="lp" d="M245 115H340" marker-end="url(#pm)"/><path class="lp" d="M555 115H650" marker-end="url(#pm)"/>
+</svg></div><figcaption>As frases são um exemplo. A ideia é esta: a dor muda de natureza à medida que o degrau sobe.</figcaption></figure>
+<div class="errs">
+<div class="erro"><b>O que a pessoa acha</b><p>Em todos os degraus, acha que falta algo de fora: mais seguidores, mais clientes, mais tempo, uma ferramenta nova.</p></div>
+<div class="erro" style="border-left-color:var(--red)"><b>O que costuma ser</b><p>Quase sempre é algo de dentro: a oferta, o preço, o processo, o atendimento, largar o controlo.</p></div>
+</div>
+
+<p class="label">Passo 3 · Duas escadas para o mesmo público</p>
+<div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<div><b>Escada de venda</b><p>Para cada degrau: o que compra sem atrito e o que ainda tem atrito alto. Serve para decidir que produto oferecer a quem.</p></div>
+<div><b>Escada de conteúdo</b><p>Para cada degrau: o gancho que o faz parar o dedo, os temas, os formatos, o que passa à frente e a chamada para ação certa.</p></div>
+</div>
+<div class="btnrow"><a class="btn primary" href="#escada-degrau">Ver a anatomia de um degrau →</a></div>
+</template>
+
+<template id="t-escada-degrau">
+<p class="lead">Cada degrau responde sempre às mesmas perguntas. <strong>O segredo está na diferença entre o que a pessoa acha e o que é de verdade.</strong> Vê um exemplo inventado de uma fisioterapeuta.</p>
+<div class="degmock">
+<span class="tagp">Exemplo · degrau 1 de 5</span>
+<h3>Dor que ainda «não é nada»</h3>
+<div class="say"><small>O que a pessoa diz</small>«Tenho dor nas costas há meses, mas acho que é da cadeira do trabalho. Quando piora, tomo um comprimido e passa.»</div>
+<div class="vs">
+<div><p class="vsh">O que ela acha</p><div class="bub"><b>Acha que precisa</b>De uma cadeira nova.</div><div class="bub"><b>Acha que o problema é</b>A postura ao computador.</div></div>
+<div class="vsm"><span>vs</span></div>
+<div class="real"><p class="vsh">O que é de verdade</p><div class="bub"><b>Dor real</b>Passa o dia parada e não tem força no tronco.</div><div class="bub"><b>Bloqueio</b>Não acha que é grave, por isso adia.</div></div>
+</div>
+<div class="blind"><b>Ponto cego:</b> «Não é falta de exercício, eu ando imenso.» Na realidade anda, mas não fortalece nada.</div>
+<p class="vsh" style="margin-top:20px">Compra sem atrito</p>
+<div class="chips"><span>Guia de 10 minutos de alongamentos</span><span>Desafio de 7 dias</span><span>Avaliação online curta</span></div>
+<p class="note"><b>Atrito alto:</b> um pack de 10 sessões presenciais. Ainda não acha que o problema é grave.</p>
+</div>
+
+<p class="label">As 7 partes de um degrau</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Parte</th><th>O que escreves</th><th>Pergunta para descobrir</th></tr></thead><tbody id="partes"></tbody></table></div>
+
+<p class="label">Na escada de conteúdo, junta mais 5</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Parte</th><th>O que escreves</th><th>Exemplo (degrau 1)</th></tr></thead><tbody id="partes2"></tbody></table></div>
+<div class="box bordo"><h3>Onde se vai buscar isto</h3><p>Às mensagens no direct, aos comentários, às perguntas nas lives e às conversas de venda. Copia as frases como a pessoa as escreve. A fala de cada degrau tem de soar a cliente, não a especialista.</p></div>
 <div class="btnrow"><a class="btn primary" href="#escada-monta">Montar a minha escada →</a></div>
 </template>
 
 <template id="t-escada-monta">
-<p class="lead">Preenche um degrau de cada vez. <strong>Não precisas dos cinco para começar:</strong> o grátis e um produto pago já são uma escada. O que escreves fica guardado neste browser.</p>
-<div class="box yellow"><h3>Objetivo de faturação</h3><p>Quanto queres faturar por mês, antes de taxas e anúncios?</p><label class="fl">Meta mensal (€)<input type="number" min="0" step="50" id="esc-meta" inputmode="numeric"></label></div>
-<div id="esc-form"></div>
-<p class="label">A tua escada em números</p>
-<div class="box"><div id="esc-res"></div></div>
-<div class="btnrow"><button class="btn primary" type="button" id="esc-copy">Copiar a minha escada</button><button class="btn" type="button" id="esc-prompt">Copiar pedido ao Claude</button><button class="btn" type="button" id="esc-reset">Limpar tudo</button></div>
-<p class="note">O pedido ao Claude junta o que escreveste e pede-lhe para rever a escada, apontar degraus que não se ligam e sugerir nomes e promessas. Ele não inventa números de vendas: os que puseres aqui são estimativas tuas.</p>
+<p class="lead">Preenche primeiro o nicho, o público e o critério. Depois abre um degrau de cada vez. <strong>Não precisas de tudo à primeira:</strong> a fala e o «acha vs real» já mudam a forma como escreves. O que escreves fica guardado neste browser.</p>
+<div class="box yellow">
+<div class="row2"><label class="fl">Nicho<input id="e-nicho" placeholder="ex.: nutricionista"></label>
+<label class="fl">Público<input id="e-pub" placeholder="ex.: mulheres que querem emagrecer depois dos 40"></label>
+<label class="fl">Critério dos degraus<input id="e-eixo" placeholder="ex.: fase do problema"></label></div>
+</div>
+<div class="bar" style="margin:0 0 6px"><i id="e-bar"></i></div><p class="note" id="e-txt"></p>
+<div id="e-form"></div>
+<div class="btnrow" style="margin-top:20px"><button class="btn primary" type="button" id="e-copy">Copiar a minha escada</button><button class="btn" type="button" id="e-prompt">Copiar pedido ao Claude</button><button class="btn" type="button" id="e-reset">Limpar tudo</button></div>
+<p class="note">O pedido ao Claude leva o que escreveste e pede-lhe para completar os degraus vazios e corrigir os cheios, nas duas versões (venda e conteúdo), com falas reais do teu público. Funciona mesmo que só tenhas preenchido o nicho e o público.</p>
 </template>
 
-<template id="t-escada-ligar">
-<p class="lead">Uma escada só funciona se houver uma ponte entre degraus. <strong>A ponte é sempre uma oferta, no momento certo, para quem acabou de ter um resultado.</strong></p>
-<div class="scroll"><table class="stack"><thead><tr><th>Ponte</th><th>Quando aparece</th><th>Como se monta</th></tr></thead><tbody id="pontes"></tbody></table></div>
-<figure class="fig"><div class="sc">
-<svg class="sv" viewBox="0 0 900 190" role="img" aria-label="Fluxo de compra: página de vendas, checkout com order bump, página de obrigada com upsell, email de boas-vindas e oferta do próximo degrau ao fim de alguns dias.">
-<defs><marker id="pe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="bx" x="10" y="60" width="150" height="70" rx="14"/><text class="t" x="85" y="100" text-anchor="middle">Página</text>
-<rect class="bxa" x="190" y="60" width="160" height="70" rx="14"/><text class="t w" x="270" y="92" text-anchor="middle">Checkout</text><text class="w" x="270" y="114" text-anchor="middle">+ order bump</text>
-<rect class="bxa" x="380" y="60" width="160" height="70" rx="14"/><text class="t w" x="460" y="92" text-anchor="middle">Obrigada</text><text class="w" x="460" y="114" text-anchor="middle">+ upsell</text>
-<rect class="bxs" x="570" y="60" width="140" height="70" rx="14"/><text class="t" x="640" y="92" text-anchor="middle">Email</text><text class="m" x="640" y="114" text-anchor="middle">boas-vindas</text>
-<rect class="bxp" x="740" y="60" width="150" height="70" rx="14"/><text class="t w" x="815" y="92" text-anchor="middle">Dia 3 a 7</text><text class="w" x="815" y="114" text-anchor="middle">próximo degrau</text>
-<path class="lp" d="M160 95H188" marker-end="url(#pe)"/><path class="lp" d="M350 95H378" marker-end="url(#pe)"/><path class="lp" d="M540 95H568" marker-end="url(#pe)"/><path class="lp" d="M710 95H738" marker-end="url(#pe)"/>
-</svg></div><figcaption>Cada seta é um sítio onde a aluna pode subir um degrau sem teres de lhe escrever à mão.</figcaption></figure>
-<div class="box bordo"><h3>Regra das ofertas</h3><p>Oferece o próximo degrau só depois de a pessoa ter um resultado com o atual: acabou o módulo 1, usou o primeiro prompt, publicou o primeiro post. Oferta antes do resultado parece pressão; depois do resultado parece ajuda.</p></div>
+<template id="t-escada-regra">
+<p class="lead">Já sabes o que cada degrau acha e o que é de verdade. Agora usa isso para vender. <strong>A regra cabe numa frase: promete na língua do que a pessoa acha, entrega o que ela precisa de verdade.</strong></p>
+<div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<div><b>Na promessa</b><p>Fala na língua do que a pessoa ACHA que é o problema: «mais seguidores», «mais clientes», «crescer», «sair da operação».</p></div>
+<div><b>Na entrega</b><p>Resolve o que ela precisa de verdade: oferta, preço, processo, atendimento, largar o controlo. Vende com facilidade e ainda dá resultado.</p></div>
+</div>
+
+<p class="label">Monta a tua quebra de crença</p>
+<div class="box">
+<p>Abre com o que a pessoa acha e vira para o real. Escreve uma por degrau.</p>
+<div class="row2"><label class="fl">Achas que precisas de…<input id="qc-a" placeholder="mais seguidores"></label>
+<label class="fl">…mas na verdade<input id="qc-b" placeholder="tens 300 pessoas e nunca lhes ofereceste nada"></label></div>
+<div class="say" id="qc-out" style="margin:18px 0 10px"></div>
+<button class="btn" type="button" id="qc-copy">Copiar a frase</button>
+</div>
+
+<div class="box pink"><h3>Pergunta de diagnóstico</h3><p>«O que tens a certeza que NÃO é o teu problema?» Aponta a resposta. Muitas vezes o bloqueio está mesmo aí. Usa-a em conversas de venda, caixas de perguntas e formulários de candidatura.</p></div>
+
+<p class="label">Do degrau ao produto</p>
+<ol class="steps">
+<li><b>Escolhe o degrau</b> e um item da lista «compra sem atrito».</li>
+<li><b>Escreve a promessa</b> com as palavras do «acha que precisa».</li>
+<li><b>Lista o que a pessoa recebe:</b> 4 a 6 coisas que resolvem a «dor real».</li>
+<li><b>Define formato e preço</b> à medida do degrau: em baixo, rápido e barato; em cima, mais acompanhamento.</li>
+<li><b>Explica numa frase porque não tem atrito</b> neste degrau. Se não consegues, estás a vender ao degrau errado.</li>
+</ol>
+
+<p class="label">No calendário de conteúdo</p>
+<div class="errs">
+<div class="erro"><b>O degrau de baixo dá alcance</b><p>Mais gente se reconhece e o vídeo espalha-se.</p></div>
+<div class="erro" style="border-left-color:var(--red)"><b>O de cima dá vendas</b><p>Menos gente, mas mais perto de comprar. Mistura os dois todas as semanas.</p></div>
+</div>
+<div class="box bordo"><h3>Teste do gancho</h3><p>Lê o gancho e pergunta: «a pessoa deste degrau reconhece-se em 2 segundos?» Se for preciso explicar, não para o dedo.</p></div>
+<div class="btnrow"><a class="btn primary" href="#vendas">Seguir para a página de vendas →</a></div>
 </template>
 
 <!-- ================== MÓDULO 3 · PÁGINA DE VENDAS ================== -->
@@ -995,9 +1092,10 @@ const LESSONS=[
  {id:"chaves",g:"m1c",ic:"#",t:"Tabela de chaves",d:"Onde se tira e onde se cola"},
  {id:"erros",g:"m1c",ic:"!",t:"Erros comuns",d:"11 problemas e a solução"},
  {id:"custos",g:"m1c",ic:"€",t:"Custos por mês",d:"Quanto custa manter a escola"},
- {id:"escada",g:"m2",ic:"A",t:"O que é a escada",d:"5 degraus, do grátis à mentoria"},
- {id:"escada-monta",g:"m2",ic:"B",t:"Monta a tua escada",d:"Preenche e vê os números"},
- {id:"escada-ligar",g:"m2",ic:"C",t:"Ligar os degraus",d:"Order bump, upsell e ofertas"},
+ {id:"escada",g:"m2",ic:"A",t:"O que é a escada",d:"O teu público em 5 degraus"},
+ {id:"escada-degrau",g:"m2",ic:"B",t:"Anatomia de um degrau",d:"Acha vs real, ponto cego, compra"},
+ {id:"escada-monta",g:"m2",ic:"C",t:"Monta a tua escada",d:"Preenche e pede ajuda ao Claude"},
+ {id:"escada-regra",g:"m2",ic:"D",t:"Vender sem atrito",d:"Promessa, quebra de crença, gancho"},
  {id:"vendas",g:"m3",ic:"PV",t:"Estrutura da página",d:"Em preparação",soon:true},
  {id:"paginas",g:"m4",ic:"P",t:"Páginas esquecidas",d:"Registo, senha, faturas, RGPD…"},
  {id:"backoffice",g:"m4",ic:"BO",t:"Backoffice de alunas",d:"Gerir, ajudar e dar acesso"},
@@ -1019,7 +1117,7 @@ $("temabtn").addEventListener("click",()=>{tema=tema==="escuro"?"claro":"escuro"
 
 /* menu */
 const groups=[...new Set(LESSONS.map(l=>l.g))];
-const gname={m1a:"Módulo 1 · Começar",m1b:"Módulo 1 · Montagem",m1c:"Módulo 1 · Consulta",m2:"Módulo 2 · Escada de infoprodutos",m3:"Módulo 3 · Página de vendas",m4:"Módulo 4 · Usabilidade e gestão"};
+const gname={m1a:"Módulo 1 · Começar",m1b:"Módulo 1 · Montagem",m1c:"Módulo 1 · Consulta",m2:"Módulo 2 · Escada de público",m3:"Módulo 3 · Página de vendas",m4:"Módulo 4 · Usabilidade e gestão"};
 const drawNav=cur=>{$("navbody").innerHTML=groups.map(g=>`<p class="nav-g">${gname[g]}</p><ul class="navlist">${LESSONS.filter(l=>l.g===g).map(l=>`<li><a href="#${l.id}" class="${feito.includes(l.id)?"done":""}" ${l.id===cur?'aria-current="page"':""}><span class="ic">${feito.includes(l.id)?"✓":esc(l.ic)}</span><span class="tx"><b>${esc(l.t)}${l.soon?'<span class="lock">em breve</span>':""}</b><small>${esc(l.d)}</small></span><span class="arr">›</span></a></li>`).join("")}</ul>`).join("");
  const pct=Math.round(feito.length/LESSONS.length*100);
  $("gbar").style.width=pct+"%";$("gbarwrap").setAttribute("aria-valuenow",pct);$("gtxt").textContent=pct+"% concluído";$("railpct").textContent=pct+"%";$("gcount").textContent=feito.length+" de "+LESSONS.length+" aulas"};
@@ -1059,49 +1157,66 @@ const fill=id=>{
  if(id==="inicio"){const prox=LESSONS.find(l=>l.id!=="inicio"&&!feito.includes(l.id));if(prox){$("rsmall").textContent=feito.length?"Continua onde ficaste":"Começa aqui";$("rtitle").textContent=prox.t;$("rbtn").href="#"+prox.id}else{$("rsmall").textContent="Terminaste";$("rtitle").textContent="Todas as aulas concluídas";$("rbtn").href="#chaves";$("rbtn").textContent="Rever chaves"}}
 };
 
-/* ===== Módulo 2: escada ===== */
-const DEG=[
- {n:"Grátis (isca)",serve:"Trazer pessoas novas e mostrar que sabes resolver um problema pequeno.",ex:"Guia em PDF, aula curta, checklist, prompts, entregue por DM ou email.",preco:"0 €",p:0,v:0,dica:"Resolve uma coisa pequena e rápida. No fim, oferece o degrau 2."},
- {n:"Low ticket",serve:"Transformar seguidora em cliente: a primeira compra é a mais difícil.",ex:"Mini curso, pack de modelos, análise rápida, workshop gravado.",preco:"7 a 30 €",p:19,v:60,dica:"Compra por impulso: resultado no próprio dia. Paga os anúncios."},
- {n:"Produto principal",serve:"O teu método completo, do problema ao resultado.",ex:"Curso com módulos, programa de 30 dias, formação com exercícios.",preco:"47 a 197 €",p:97,v:15,dica:"É aqui que está a tua promessa grande. Oferece-o a quem comprou o degrau 2."},
- {n:"Recorrente",serve:"Receita previsível todos os meses e alunas que ficam.",ex:"Clube mensal, comunidade, conteúdos novos todos os meses.",preco:"19 a 49 €/mês",p:29,v:30,dica:"Conta as alunas ativas, não as vendas novas: soma todos os meses."},
- {n:"High ticket",serve:"Acompanhamento perto, para poucas pessoas, com resultado mais rápido.",ex:"Mentoria individual ou em grupo, implementação feita contigo.",preco:"1 000 €+",p:1500,v:1,dica:"Poucas vagas. Vende por conversa, não só por página."}];
-const EKEY="vca-escada";
-let esc2={meta:"",d:DEG.map(()=>({nome:"",preco:"",vendas:"",promessa:"",prox:""}))};
-try{const g=JSON.parse(localStorage.getItem(EKEY)||"null");if(g&&g.d&&g.d.length===5)esc2=g}catch(e){}
-const eGuardar=()=>{try{localStorage.setItem(EKEY,JSON.stringify(esc2))}catch(e){}};
-const num=x=>{const n=parseFloat(String(x).replace(",","."));return isFinite(n)&&n>0?n:0};
-const eur=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:0})+" €";
-const escRes=()=>{
- const rows=esc2.d.map((d,i)=>({nome:d.nome||DEG[i].n,v:num(d.preco)*num(d.vendas)}));
- const tot=rows.reduce((a,r)=>a+r.v,0),meta=num(esc2.meta),max=Math.max(...rows.map(r=>r.v),meta/3,1);
- $("esc-res").innerHTML=rows.map((r,i)=>`<div class="resrow"><b>${i+1} · ${esc(r.nome)}</b><div class="t" style="width:${r.v/max*100}%"></div><span>${eur(r.v)}</span></div>`).join("")+
- `<div class="restot"><b>${eur(tot)}</b><span>por mês${meta?` · ${Math.round(tot/meta*100)}% da meta de ${eur(meta)}`:""}</span></div>`+
- (meta&&tot<meta?`<p class="note" style="margin-top:8px">Faltam ${eur(meta-tot)}. Antes de criar um produto novo, vê se consegues mais vendas nos degraus que já tens.</p>`:"")};
+/* ===== Módulo 2: escada de público ===== */
+const EIXOS=[
+ ["Fase do problema","Cliente final com uma dor (saúde, beleza, casa, relação)","«não é nada» → «já tentei tudo» → «quero resolver de vez»"],
+ ["Nível de consciência","Público que ainda não sabe que tem o problema","não sabe → sabe o problema → conhece soluções → compara → decidido"],
+ ["Quanto já tentou","Nichos com muitas soluções à venda","nunca tentou → tentou sozinho → comprou cursos → contratou alguém"],
+ ["Faturação","Empresários e prestadores de serviços","ainda não fatura → até 1 mil € → 1 a 5 mil € → 5 a 20 mil € → mais de 20 mil €"],
+ ["Maturidade","Criadores, profissionais e equipas","começa → publica sem plano → tem plano → tem equipa → quer delegar"]];
+const PARTES=[
+ ["O que a pessoa diz","A fala, na primeira pessoa, como ela escreve no direct. 2 a 3 frases.","Que frase ouves deste tipo de cliente?"],
+ ["Acha que precisa","A solução que ela pede.","O que pesquisa no Google ou pergunta primeiro?"],
+ ["Acha que o problema é","A causa que ela dá.","A quem ou a quê culpa?"],
+ ["Dor real","O que está mesmo a acontecer.","O que vês tu, que ela não vê?"],
+ ["Bloqueio","O que a impede de agir.","Porque ainda não resolveu?"],
+ ["Ponto cego","O que jura que NÃO é o problema, e o que é na realidade.","«O que tens a certeza que não é o teu problema?»"],
+ ["Compra sem atrito vs atrito alto","3 a 4 coisas que compraria hoje, e uma que ainda não compra e porquê.","O que pagaria já, sem pensar duas vezes?"]];
+const PARTES2=[
+ ["Ganchos","3 primeiras frases em que a pessoa se reconhece em 2 segundos.","«Se só te dói as costas ao fim do dia, isto é para ti.»"],
+ ["Temas","4 assuntos que este degrau vê.","pausas no trabalho, cadeira, dormir melhor"],
+ ["Formatos","Os que funcionam com ela.","reel a falar para a câmara, antes e depois"],
+ ["Passa à frente","O tipo de conteúdo que ignora e porquê.","exercícios longos: ainda não acha que precisa"],
+ ["Chamada para ação","O passo certo para este degrau.","«Comenta COSTAS e envio-te o guia de 10 minutos»"]];
+const ECAMPOS=[["nome","Nome do degrau","ex.: dor que ainda não é nada"],["fala","O que a pessoa diz","«…»"],["acha","O que ela acha (precisa / problema)","acha que precisa de… acha que o problema é…"],["real","O que é de verdade (dor real / bloqueio)","a dor real é… o bloqueio é…"],["cego","Ponto cego","«não é…» na realidade é…"],["compra","Compra sem atrito","3 ou 4 coisas, separadas por vírgulas"],["atrito","Atrito alto","o que ainda não compra e porquê"],["gancho","Gancho de conteúdo","a primeira frase do vídeo"],["cta","Chamada para ação","o que pedes a este degrau"]];
+const E2KEY="vca-escada-publico";
+const eVazio=()=>({nicho:"",pub:"",eixo:"",d:[0,1,2,3,4].map(()=>Object.fromEntries(ECAMPOS.map(c=>[c[0],""])))});
+let esc3=eVazio();
+try{const g=JSON.parse(localStorage.getItem(E2KEY)||"null");if(g&&Array.isArray(g.d)&&g.d.length===5)esc3=g}catch(e){}
+const e3Guardar=()=>{try{localStorage.setItem(E2KEY,JSON.stringify(esc3))}catch(e){}};
+const cp=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast("Não deu para copiar")}};
+const eUpd=()=>{const tot=5*ECAMPOS.length,n=esc3.d.reduce((a,d)=>a+ECAMPOS.filter(c=>String(d[c[0]]).trim()).length,0);
+ $("e-bar").style.width=n/tot*100+"%";$("e-txt").textContent=n+" de "+tot+" campos preenchidos";
+ esc3.d.forEach((d,i)=>{const s=$("e-sum"+i);if(s)s.textContent=d.nome||"por preencher"})};
+const eTexto=()=>`Nicho: ${esc3.nicho||"(por definir)"}\nPúblico: ${esc3.pub||"(por definir)"}\nCritério dos degraus: ${esc3.eixo||"(por definir)"}\n\n`+esc3.d.map((d,i)=>`Degrau ${i+1}: ${d.nome||"(por definir)"}\n`+ECAMPOS.slice(1).map(c=>`   ${c[1]}: ${d[c[0]]||"(vazio)"}`).join("\n")).join("\n\n");
 const escForm=()=>{
- $("esc-meta").value=esc2.meta;
- $("esc-form").innerHTML=DEG.map((g,i)=>`<div class="deg"><h3><span>${i+1}</span>${esc(g.n)} <small class="note" style="font-weight:400">· ${esc(g.preco)}</small></h3>
- <p class="hint">${esc(g.dica)}</p>
- <div class="row"><label class="fl">Nome do produto<input data-i="${i}" data-k="nome" value="${esc(esc2.d[i].nome)}" placeholder="ex.: ${esc(g.ex.split(",")[0])}"></label>
- <label class="fl">Preço (€)<input data-i="${i}" data-k="preco" inputmode="decimal" value="${esc(esc2.d[i].preco)}" placeholder="${g.p}"></label>
- <label class="fl">${i===3?"Alunas ativas":"Vendas por mês"}<input data-i="${i}" data-k="vendas" inputmode="numeric" value="${esc(esc2.d[i].vendas)}" placeholder="${g.v}"></label></div>
- <label class="fl">Promessa numa frase<input data-i="${i}" data-k="promessa" value="${esc(esc2.d[i].promessa)}" placeholder="Em [tempo], [resultado] sem [dor]"></label>
- ${i<4?`<label class="fl">O que a leva ao degrau ${i+2}?<input data-i="${i}" data-k="prox" value="${esc(esc2.d[i].prox)}" placeholder="ex.: no fim do guia, oferta com desconto de 24 h"></label>`:""}</div>`).join("");
- for(const inp of $("esc-form").querySelectorAll("input"))inp.addEventListener("input",()=>{esc2.d[inp.dataset.i][inp.dataset.k]=inp.value;eGuardar();escRes()});
- $("esc-meta").addEventListener("input",()=>{esc2.meta=$("esc-meta").value;eGuardar();escRes()});
- const texto=()=>esc2.d.map((d,i)=>`${i+1}. ${DEG[i].n}: ${d.nome||"(por definir)"} · ${d.preco||"?"} € · ${d.vendas||"?"} ${i===3?"alunas ativas":"vendas/mês"}\n   Promessa: ${d.promessa||"(por definir)"}${i<4?`\n   Leva ao degrau seguinte: ${d.prox||"(por definir)"}`:""}`).join("\n")+(esc2.meta?`\nMeta mensal: ${esc2.meta} €`:"");
- const cp=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast("Não deu para copiar")}};
- $("esc-copy").addEventListener("click",()=>cp("A minha escada de infoprodutos\n\n"+texto(),"Escada copiada"));
- $("esc-prompt").addEventListener("click",()=>cp("Quero que revejas a minha escada de infoprodutos. Para cada degrau diz-me se a promessa é clara, se o preço faz sentido para o que entrego e se há uma ponte para o degrau seguinte. Aponta os degraus que não se ligam e sugere 2 nomes e 1 promessa melhor para cada produto. Não inventes números de vendas: os que estão aqui são estimativas minhas. Faz-me no máximo 3 perguntas antes de responderes.\n\n"+texto(),"Pedido copiado: cola na conversa com o Claude"));
- $("esc-reset").addEventListener("click",()=>{if($("esc-reset").dataset.ok){esc2={meta:"",d:DEG.map(()=>({nome:"",preco:"",vendas:"",promessa:"",prox:""}))};eGuardar();show();toast("Escada limpa")}else{$("esc-reset").dataset.ok=1;$("esc-reset").textContent="Carrega outra vez para limpar";setTimeout(()=>{if($("esc-reset")){delete $("esc-reset").dataset.ok;$("esc-reset").textContent="Limpar tudo"}},3000)}});
- escRes()};
-const PONTES=[
- ["Oferta no fim do grátis","Na última página do guia ou no fim da aula grátis","Botão para o degrau 2 com um bónus se comprar em 24 ou 48 h"],
- ["Order bump","No checkout, antes de pagar","Na Stripe: produto extra opcional (cross-sell) ou uma caixa no teu checkout"],
- ["Upsell","Página de obrigada, logo depois de pagar","Oferta do degrau seguinte com desconto só nesta página"],
- ["Email de resultado","Quando a aluna conclui um módulo","Mensagem automática a partir da tabela progresso"],
- ["Convite ao clube","No fim do produto principal","«Queres continuar com conteúdo novo todos os meses?» com o 1.º mês em oferta ou desconto"],
- ["Conversa","Alunas ativas e com resultados no clube","Convite pessoal para uma chamada de mentoria"]];
+ for(const k of["nicho","pub","eixo"]){const el=$("e-"+k);el.value=esc3[k];el.addEventListener("input",()=>{esc3[k]=el.value;e3Guardar()})}
+ $("e-form").innerHTML=esc3.d.map((d,i)=>`<details class="deg"${i===0?" open":""}><summary><span>${i+1}</span><b>Degrau ${i+1}</b><small id="e-sum${i}"></small></summary>
+ ${ECAMPOS.map(([k,l,p])=>`<label class="fl">${esc(l)}${k==="nome"||k==="gancho"||k==="cta"?`<input data-i="${i}" data-k="${k}" value="${esc(d[k])}" placeholder="${esc(p)}">`:`<textarea data-i="${i}" data-k="${k}" placeholder="${esc(p)}">${esc(d[k])}</textarea>`}</label>`).join("")}</details>`).join("");
+ for(const inp of $("e-form").querySelectorAll("input,textarea"))inp.addEventListener("input",()=>{esc3.d[inp.dataset.i][inp.dataset.k]=inp.value;e3Guardar();eUpd()});
+ $("e-copy").addEventListener("click",()=>cp("A minha escada de público\n\n"+eTexto(),"Escada copiada"));
+ $("e-prompt").addEventListener("click",()=>cp(`És estratega de marketing e vendas. Ajuda-me a montar a ESCADA DE PÚBLICO do meu negócio: o meu público dividido em 5 degraus, do mais inicial ao mais avançado, medidos por um só critério. Se o critério estiver vazio, escolhe tu o que melhor separa este público (empresário: faturação; cliente final: fase do problema).
+
+Para cada degrau quero:
+1. Nome curto do degrau.
+2. O que a pessoa diz, na primeira pessoa, 2 a 3 frases, como fala de verdade.
+3. O que ela acha (acha que precisa / acha que o problema é) vs o que é de verdade (dor real / bloqueio).
+4. Ponto cego: o que jura que NÃO é o problema, e o que é na realidade.
+5. Compra sem atrito: 4 produtos ou serviços que eu podia vender a este degrau. E o que tem atrito alto, e porquê.
+6. Conteúdo: 3 ganchos em que a pessoa se reconhece em 2 segundos, 4 temas, 3 formatos, o que passa à frente e a chamada para ação certa.
+
+No fim, mostra o padrão: como a dor muda de natureza ao subir, o que acham que falta de fora e o que costuma ser de dentro. Junta um alerta ético ou legal do meu nicho, se houver.
+
+Mantém o que eu já escrevi e melhora-o. Completa o que está vazio. Português de Portugal, frases curtas, sem travessões, preços em euros. Nada genérico: usa situações e objeções reais deste público. Faz-me no máximo 3 perguntas antes de responderes, se te faltar alguma coisa importante.
+
+`+eTexto(),"Pedido copiado: cola na conversa com o Claude"));
+ $("e-reset").addEventListener("click",()=>{const b=$("e-reset");if(b.dataset.ok){esc3=eVazio();e3Guardar();show();toast("Escada limpa")}else{b.dataset.ok=1;b.textContent="Carrega outra vez para limpar";setTimeout(()=>{if($("e-reset")){delete $("e-reset").dataset.ok;$("e-reset").textContent="Limpar tudo"}},3000)}});
+ eUpd()};
+const qcForm=()=>{const a=$("qc-a"),b=$("qc-b"),o=$("qc-out");
+ const frase=()=>`Achas que precisas de ${a.value.trim()||a.placeholder}… mas ${b.value.trim()||b.placeholder}.`;
+ const upd=()=>{o.innerHTML=`<small>A tua frase</small>«${esc(frase())}»`};
+ a.addEventListener("input",upd);b.addEventListener("input",upd);upd();
+ $("qc-copy").addEventListener("click",()=>cp(frase(),"Frase copiada"))};
 /* ===== Módulo 4 ===== */
 const PG=[
  ["Entrar e conta",[
@@ -1162,9 +1277,10 @@ const MSG=[
 const UT=["Comprou no telemóvel sem pedir ajuda","Percebeu o que fazer na página de obrigada","Encontrou o email (e reparou se foi para o spam)","Entrou à primeira com o link","Encontrou a primeira aula em menos de 10 segundos","O vídeo deu no telemóvel, com som e em ecrã inteiro","Marcou a aula como concluída e encontrou a seguinte","Saiu e voltou a entrar sozinha","Sabia onde pedir ajuda","Encontrou a fatura"];
 const VCHK=["A promessa da página é uma coisa que consegues mesmo entregar","Os testemunhos e números são reais e tens autorização","O botão leva ao link de pagamento verdadeiro","Fizeste uma compra de teste do início ao fim","Termos, devoluções, privacidade e Livro de Reclamações estão no rodapé","A página foi vista no telemóvel"];
 const fill2=id=>{
- if(id==="escada")$("degt").innerHTML=DEG.map((g,i)=>`<tr><td><b>${i+1} · ${esc(g.n)}</b></td><td>${esc(g.serve)}</td><td>${esc(g.ex)}</td><td>${esc(g.preco)}</td></tr>`).join("");
+ if(id==="escada")$("eixos").innerHTML=EIXOS.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("");
+ if(id==="escada-degrau"){const t=x=>x.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("");$("partes").innerHTML=t(PARTES);$("partes2").innerHTML=t(PARTES2)}
  if(id==="escada-monta")escForm();
- if(id==="escada-ligar")$("pontes").innerHTML=PONTES.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("");
+ if(id==="escada-regra")qcForm();
  if(id==="vendas")$("vendas-check").innerHTML=VCHK.map(x=>`<li>${esc(x)}</li>`).join("");
  if(id==="paginas"){
   const all=PG.flatMap(s=>s[1].map(x=>x[0]));
