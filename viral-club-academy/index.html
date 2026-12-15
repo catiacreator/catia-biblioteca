@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cátia Creator</title>
-<meta name="claude:search" content="Plataforma-mãe da Cátia Creator com os cursos em cartões: Monta a tua escola online e Low ticket. Branco, roxo e rosa.">
+<meta name="claude:search" content="Plataforma-mãe da Cátia Creator com os cursos em cartões: Monta a tua escola online e Low ticket. Branco e vermelho.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
 /* ===== Claro: tema principal ===== */
 :root,[data-tema="claro"]{
-  --bg:#FFFFFF; --bg2:#FAF7FD; --card:#F5F1FA; --glass:#FAF7FD; --glass2:rgb(31 16 56 / .05); --glass3:rgb(31 16 56 / .09);
-  --edge:rgb(31 16 56 / .08); --edge2:rgb(31 16 56 / .16);
-  --ink:#1A1028; --text2:#43385A; --muted:#6B6180; --dim:#9A90AE;
-  --red:#6A2FD6; --glow:rgb(106 47 214 / .2); --rose:#E0418F;
-  --soft:#F1E6FF; --soft-ink:#1A1028; --pinksoft:#FFE3F0;
-  --active-bg:#6A2FD6; --active-ink:#FFFFFF; --ok:#1F8A4C;
-  --input:#FFFFFF; --code:#22123F;
+  --bg:#FFFFFF; --bg2:#FBF8F7; --card:#F7F4F2; --glass:#FBF8F7; --glass2:rgb(22 30 42 / .05); --glass3:rgb(22 30 42 / .09);
+  --edge:rgb(22 30 42 / .08); --edge2:rgb(22 30 42 / .16);
+  --ink:#161E2A; --text2:#3A4252; --muted:#5B6170; --dim:#9A9FAA;
+  --red:#BD1B1B; --glow:rgb(189 27 27 / .2); --rose:#9E1616;
+  --soft:#FBE3E0; --soft-ink:#161E2A; --pinksoft:#FFF0EA;
+  --active-bg:#BD1B1B; --active-ink:#FFFFFF; --ok:#1F8A4C;
+  --input:#FFFFFF; --code:#1A1416;
   color-scheme:light;
 }
-/* ===== Escuro: roxo-noite ===== */
+/* ===== Escuro: vermelho-noite ===== */
 [data-tema="escuro"]{
-  --bg:#130D1D; --bg2:#181024; --card:#211830; --glass:rgb(255 255 255 / .03); --glass2:rgb(255 255 255 / .06); --glass3:rgb(255 255 255 / .1);
+  --bg:#140C0D; --bg2:#1A1011; --card:#241617; --glass:rgb(255 255 255 / .03); --glass2:rgb(255 255 255 / .06); --glass3:rgb(255 255 255 / .1);
   --edge:rgb(255 255 255 / .08); --edge2:rgb(255 255 255 / .16);
-  --ink:#F4EEFC; --text2:#D3C9E3; --muted:#A397B8; --dim:#6F6385;
-  --red:#B48CFF; --glow:rgb(180 140 255 / .3); --rose:#FF7AB8;
-  --soft:#3A2463; --soft-ink:#F4EEFC; --pinksoft:#4A1E36;
-  --active-bg:#F4EEFC; --active-ink:#1A1028; --ok:#5BE49B;
-  --input:rgb(255 255 255 / .05); --code:#0C0714;
+  --ink:#F7EFEE; --text2:#E0CFCD; --muted:#B39A98; --dim:#7A6260;
+  --red:#FF5A52; --glow:rgb(255 90 82 / .3); --rose:#FF8A7A;
+  --soft:#4A1A1A; --soft-ink:#F7EFEE; --pinksoft:#3D1A17;
+  --active-bg:#F7EFEE; --active-ink:#161E2A; --ok:#5BE49B;
+  --input:rgb(255 255 255 / .05); --code:#0E0707;
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
@@ -51,15 +51,15 @@ a.course:hover{transform:translateY(-3px)}
 .cover b{font-size:13px;font-weight:600;background:rgb(255 255 255 / .22);border-radius:99px;padding:5px 12px;backdrop-filter:blur(6px)}
 .cover svg{position:absolute;right:14px;top:14px;width:120px;height:120px;opacity:.9}
 .c1{background:linear-gradient(135deg,var(--red),var(--rose))}
-.c2{background:linear-gradient(135deg,#E0418F,#FF9A62)}
-.c3{background:linear-gradient(135deg,#43385A,#6A2FD6)}
+.c2{background:linear-gradient(135deg,#E3201B,#FF5A1F)}
+.c3{background:linear-gradient(135deg,#161E2A,#BD1B1B)}
 .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .body h2{margin:0;font-size:22px;font-weight:600;line-height:1.2}
 .body p{margin:0;color:var(--text2);font-size:15px}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.meta span{font-size:13px;background:var(--bg);border:1px solid var(--edge2);border-radius:99px;padding:3px 10px;color:var(--muted)}
 .go{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--red)}
 .go i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
-[data-tema="escuro"] .go i{color:#1A1028}
+[data-tema="escuro"] .go i{color:#161E2A}
 .soon .go{color:var(--muted)}.soon .go i{background:var(--dim)}
 .order{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:0 0 40px}
 .order div{background:var(--card);border-radius:20px;padding:16px 18px;font-size:15px;color:var(--text2)}.order b{display:block;color:var(--ink)}

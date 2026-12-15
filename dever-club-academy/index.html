@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monta a tua escola online</title>
-<meta name="claude:search" content="Plataforma de curso em quatro módulos para montar uma escola online: estrutura técnica com Cloudflare, Supabase, Resend, Stripe e Vercel; escada de público com cinco degraus, o que cada degrau acha e o que compra sem atrito; página de vendas; e usabilidade e gestão, com lista de páginas esquecidas, backoffice de alunas e mensagens automáticas. Menu lateral, progresso, esquemas, ilustrações de ecrãs e código para copiar, em branco, roxo e rosa.">
+<meta name="claude:search" content="Plataforma de curso em quatro módulos para montar uma escola online: estrutura técnica com Cloudflare, Supabase, Resend, Stripe e Vercel; escada de público com cinco degraus, o que cada degrau acha e o que compra sem atrito; página de vendas; e usabilidade e gestão, com lista de páginas esquecidas, backoffice de alunas e mensagens automáticas. Menu lateral, progresso, esquemas, ilustrações de ecrãs e código para copiar, em branco e vermelho.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@400;600&family=Playfair+Display:wght@600&family=DM+Serif+Display&family=DM+Sans:wght@400;600&family=Fraunces:wght@600&family=Manrope:wght@400;600&family=Cormorant+Garamond:wght@600&family=Lato:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* ===== Claro: tema principal ===== */
 :root,[data-tema="claro"]{
-  --bg:#FFFFFF; --bg2:#FAF7FD; --card:#F5F1FA; --glass:#FAF7FD; --glass2:rgb(31 16 56 / .05); --glass3:rgb(31 16 56 / .09);
-  --edge:rgb(31 16 56 / .08); --edge2:rgb(31 16 56 / .16);
-  --ink:#1A1028; --text2:#43385A; --muted:#6B6180; --dim:#9A90AE;
-  --red:#6A2FD6; --glow:rgb(106 47 214 / .2); --rose:#E0418F;
-  --soft:#F1E6FF; --soft-ink:#1A1028; --pinksoft:#FFE3F0;
-  --active-bg:#6A2FD6; --active-ink:#FFFFFF; --ok:#1F8A4C;
-  --input:#FFFFFF; --code:#22123F;
+  --bg:#FFFFFF; --bg2:#FBF8F7; --card:#F7F4F2; --glass:#FBF8F7; --glass2:rgb(22 30 42 / .05); --glass3:rgb(22 30 42 / .09);
+  --edge:rgb(22 30 42 / .08); --edge2:rgb(22 30 42 / .16);
+  --ink:#161E2A; --text2:#3A4252; --muted:#5B6170; --dim:#9A9FAA;
+  --red:#BD1B1B; --glow:rgb(189 27 27 / .2); --rose:#9E1616;
+  --soft:#FBE3E0; --soft-ink:#161E2A; --pinksoft:#FFF0EA;
+  --active-bg:#BD1B1B; --active-ink:#FFFFFF; --ok:#1F8A4C;
+  --input:#FFFFFF; --code:#1A1416;
   color-scheme:light;
 }
-/* ===== Escuro: roxo-noite ===== */
+/* ===== Escuro: vermelho-noite ===== */
 [data-tema="escuro"]{
-  --bg:#130D1D; --bg2:#181024; --card:#211830; --glass:rgb(255 255 255 / .03); --glass2:rgb(255 255 255 / .06); --glass3:rgb(255 255 255 / .1);
+  --bg:#140C0D; --bg2:#1A1011; --card:#241617; --glass:rgb(255 255 255 / .03); --glass2:rgb(255 255 255 / .06); --glass3:rgb(255 255 255 / .1);
   --edge:rgb(255 255 255 / .08); --edge2:rgb(255 255 255 / .16);
-  --ink:#F4EEFC; --text2:#D3C9E3; --muted:#A397B8; --dim:#6F6385;
-  --red:#B48CFF; --glow:rgb(180 140 255 / .3); --rose:#FF7AB8;
-  --soft:#3A2463; --soft-ink:#F4EEFC; --pinksoft:#4A1E36;
-  --active-bg:#F4EEFC; --active-ink:#1A1028; --ok:#5BE49B;
-  --input:rgb(255 255 255 / .05); --code:#0C0714;
+  --ink:#F7EFEE; --text2:#E0CFCD; --muted:#B39A98; --dim:#7A6260;
+  --red:#FF5A52; --glow:rgb(255 90 82 / .3); --rose:#FF8A7A;
+  --soft:#4A1A1A; --soft-ink:#F7EFEE; --pinksoft:#3D1A17;
+  --active-bg:#F7EFEE; --active-ink:#161E2A; --ok:#5BE49B;
+  --input:rgb(255 255 255 / .05); --code:#0E0707;
   color-scheme:dark;
 }
 :root{
@@ -163,7 +163,7 @@ p{margin:0 0 12px}
 .btn:hover{background:var(--glass3)}
 .btn:active{transform:scale(.98)}
 .btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;box-shadow:0 8px 28px -8px var(--glow)}
-[data-tema="escuro"] .btn.primary{color:#1A1028}
+[data-tema="escuro"] .btn.primary{color:#161E2A}
 .btn.pink{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:600}
 .btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
 .btn.sm{min-height:44px;padding:8px 16px;font-size:14px}
@@ -227,7 +227,7 @@ p{margin:0 0 12px}
 .shot .pn b{font-size:15px}
 .shot .ph{height:10px;border-radius:6px;background:var(--glass3)}
 .shot .fake{display:inline-flex;align-self:start;justify-self:start;background:var(--red);color:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;box-shadow:0 0 0 4px color-mix(in srgb,var(--rose) 40%,transparent)}
-[data-tema="escuro"] .shot .fake{color:#1A1028}
+[data-tema="escuro"] .shot .fake{color:#161E2A}
 .shotcap{font-size:13px;color:var(--muted);margin:0 0 26px}
 @media(max-width:520px){.shot .bd{grid-template-columns:minmax(0,120px) minmax(0,1fr)}.shot ul{font-size:12px}}
 
@@ -279,7 +279,7 @@ footer.foot{font-size:13px;color:var(--dim);padding:0 16px 30px}
 .deg:last-child{border-left-color:var(--rose)}
 .deg h3{display:flex;gap:10px;align-items:center}
 .deg h3 span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-size:14px}
-[data-tema="escuro"] .deg h3 span{color:#1A1028}
+[data-tema="escuro"] .deg h3 span{color:#161E2A}
 .deg .row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .deg .hint{font-size:13.5px;color:var(--muted);margin:6px 0 0}
 .resrow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:12px;align-items:center;margin:0 0 10px;font-size:14.5px}
@@ -290,7 +290,7 @@ footer.foot{font-size:13px;color:var(--dim);padding:0 16px 30px}
 details.deg summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none;font-size:17px}
 details.deg summary::-webkit-details-marker{display:none}
 details.deg summary span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;flex:none}
-[data-tema="escuro"] details.deg summary span{color:#1A1028}
+[data-tema="escuro"] details.deg summary span{color:#161E2A}
 details.deg summary b{white-space:nowrap}
 #pv-form summary b{white-space:normal;min-width:0;flex:1}#pv-form summary small{display:none}
 details.deg summary small{color:var(--muted);font-size:14px;margin-left:auto;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -318,7 +318,7 @@ details.deg[open] summary{margin-bottom:6px}
 .ep-kind{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);border-radius:99px;padding:4px;margin-bottom:14px}
 .ep-kind button,.ep-tablist button{font:inherit;font-weight:600;font-size:14.5px;border:0;background:transparent;color:var(--red);border-radius:99px;padding:9px 16px;min-height:42px;cursor:pointer}
 .ep-kind button[aria-pressed=true],.ep-tablist button[aria-selected=true]{background:var(--red);color:#fff}
-[data-tema="escuro"] .ep-kind button[aria-pressed=true],[data-tema="escuro"] .ep-tablist button[aria-selected=true]{color:#1A1028}
+[data-tema="escuro"] .ep-kind button[aria-pressed=true],[data-tema="escuro"] .ep-tablist button[aria-selected=true]{color:#161E2A}
 .ep-f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .ep-ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--muted)}
 .ep-ex button{font:inherit;font-size:13.5px;font-weight:600;background:var(--soft);color:var(--red);border:0;border-radius:99px;padding:7px 13px;cursor:pointer}
@@ -331,7 +331,7 @@ details.deg[open] summary{margin-bottom:6px}
 .ep-step{cursor:pointer}.ep-step rect{fill:var(--bg);stroke:var(--edge2);stroke-width:2;transition:fill .25s}
 .ep-step text{fill:var(--ink);font-weight:700}.ep-step .sub{font-weight:500;fill:var(--muted)}
 .ep-step.on rect{fill:var(--red);stroke:var(--red)}.ep-step.on text,.ep-step.on .sub{fill:#fff}
-[data-tema="escuro"] .ep-step.on text,[data-tema="escuro"] .ep-step.on .sub{fill:#1A1028}
+[data-tema="escuro"] .ep-step.on text,[data-tema="escuro"] .ep-step.on .sub{fill:#161E2A}
 .ep-step:focus{outline:none}.ep-step:focus-visible rect{stroke:var(--rose);stroke-width:4}
 .ep-panel{background:var(--card);border-radius:var(--r);padding:clamp(18px,3vw,28px);margin:14px 0 24px}
 .ep-ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.ep-ph h3{font-size:22px;margin:8px 0 0}
@@ -425,7 +425,7 @@ pre.pd{white-space:pre-wrap;font:inherit;font-size:14.5px;background:var(--bg);b
 @media(max-width:760px){.wfwrap{grid-template-columns:minmax(0,1fr)}}
 .pvb{background:var(--card);border-radius:var(--r);padding:clamp(18px,3vw,26px);margin:0 0 18px}
 .pvh{display:flex;gap:12px;align-items:center;margin-bottom:10px}.pvh>span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
-[data-tema="escuro"] .pvh>span{color:#1A1028}
+[data-tema="escuro"] .pvh>span{color:#161E2A}
 .pvh b{display:block;font-size:20px}.pvh small{color:var(--rose);font-weight:600;font-size:13.5px}
 .pvf,.pve{border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15px}
 .pvf{background:var(--soft)}.pve{background:var(--pinksoft)}
@@ -1099,7 +1099,7 @@ Diz-me, em linguagem simples:
 </tbody></table></div>
 <p class="label">Paletas prontas · toca numa para copiar os códigos</p>
 <div class="pals" id="pals"></div>
-<div class="box yellow"><h3>O que é um código de cor?</h3><p>É o «nome» exato de uma cor, como <code>#6A2FD6</code>. Começa sempre por # e tem 6 letras ou números. Encontras o código no Canva (clica na cor) ou em sites como <a href="https://coolors.co" target="_blank" rel="noopener">coolors.co</a> e <a href="https://color.adobe.com" target="_blank" rel="noopener">color.adobe.com</a>. Se tiveres logótipo, as cores saem dele.</p></div>
+<div class="box yellow"><h3>O que é um código de cor?</h3><p>É o «nome» exato de uma cor, como <code>#BD1B1B</code>. Começa sempre por # e tem 6 letras ou números. Encontras o código no Canva (clica na cor) ou em sites como <a href="https://coolors.co" target="_blank" rel="noopener">coolors.co</a> e <a href="https://color.adobe.com" target="_blank" rel="noopener">color.adobe.com</a>. Se tiveres logótipo, as cores saem dele.</p></div>
 <p class="label">O que cada cor costuma transmitir</p>
 <div class="chips" id="cor-sig"></div>
 <p class="label">3 regras para não errar</p>
@@ -1793,7 +1793,7 @@ const MSG=[
  ["Aula nova / live","Quando publicas","Aviso na plataforma","Tabela avisos"]];
 const UT=["Comprou no telemóvel sem pedir ajuda","Percebeu o que fazer na página de obrigada","Encontrou o email (e reparou se foi para o spam)","Entrou à primeira com o link","Encontrou a primeira aula em menos de 10 segundos","O vídeo deu no telemóvel, com som e em ecrã inteiro","Marcou a aula como concluída e encontrou a seguinte","Saiu e voltou a entrar sozinha","Sabia onde pedir ajuda","Encontrou a fatura"];
 /* ===== Módulo 3: identidade visual ===== */
-const PALS=[["Roxo criativo",["#6A2FD6","#E0418F","#F1E6FF","#FFFFFF","#1A1028"]],["Rosa elegante",["#B5577B","#E8B4C8","#FFF5F8","#FFFFFF","#2B1A22"]],["Calma e natural",["#2F5D62","#A7C4BC","#EEF3F0","#FBFAF7","#1E2A2B"]],["Terra quente",["#B4653A","#E9C9A8","#F7EDE2","#FFFCF8","#3A2A20"]],["Forte e moderna",["#FF4D2E","#1A1A1A","#FFEDE8","#FFFFFF","#111111"]],["Confiança azul",["#1F4FD8","#8FB3FF","#EEF3FF","#FFFFFF","#0F1A33"]]];
+const PALS=[["Vermelho moderno",["#BD1B1B","#9E1616","#FBE3E0","#FFFFFF","#161E2A"]],["Rosa elegante",["#B5577B","#E8B4C8","#FFF5F8","#FFFFFF","#2B1A22"]],["Calma e natural",["#2F5D62","#A7C4BC","#EEF3F0","#FBFAF7","#1E2A2B"]],["Terra quente",["#B4653A","#E9C9A8","#F7EDE2","#FFFCF8","#3A2A20"]],["Forte e moderna",["#FF4D2E","#1A1A1A","#FFEDE8","#FFFFFF","#111111"]],["Confiança azul",["#1F4FD8","#8FB3FF","#EEF3FF","#FFFFFF","#0F1A33"]]];
 const PROLE=["Principal","Segunda","Fundo suave","Fundo","Texto"];
 const CORSIG=[["Roxo","criatividade, sonho"],["Rosa","carinho, feminino, leveza"],["Verde","natureza, saúde, calma"],["Azul","confiança, seriedade"],["Laranja","energia, alegria"],["Vermelho","urgência, paixão"],["Terra e bege","acolhimento, artesanal"],["Preto","luxo, elegância"]];
 const FPAIRS=[["Playfair Display","Inter","Elegante e clássico"],["DM Serif Display","DM Sans","Editorial e moderno"],["Fraunces","Manrope","Quente e artesanal"],["Cormorant Garamond","Lato","Luxo suave"],["Montserrat","Montserrat","Limpo, uma só fonte"],["Space Grotesk","Inter","Moderno e tecnológico"]];
