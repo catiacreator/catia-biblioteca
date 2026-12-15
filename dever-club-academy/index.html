@@ -441,7 +441,7 @@ pre.pd{white-space:pre-wrap;font:inherit;font-size:14.5px;background:var(--bg);b
     <div class="side-head">
       <button type="button" class="railbtn" id="menubtn" aria-controls="drawer" aria-expanded="false" aria-label="Abrir o menu completo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <div class="side-full">
-        <div class="side-top"><span class="side-back">Viral Club Academy · Plataforma</span><button type="button" class="closenav" id="closenav" aria-label="Fechar o menu">✕</button></div>
+        <div class="side-top"><span class="side-back">Cátia Creator · Plataforma</span><button type="button" class="closenav" id="closenav" aria-label="Fechar o menu">✕</button></div>
         <a class="side-title" href="#inicio">Monta a tua <em>escola online</em></a>
         <div class="side-prog">
           <div class="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gbarwrap"><i id="gbar"></i></div>
@@ -456,7 +456,7 @@ pre.pd{white-space:pre-wrap;font:inherit;font-size:14.5px;background:var(--bg);b
   <div class="scrim" id="scrim"></div>
   <div class="content">
     <main id="main" tabindex="-1"><div class="wrap" id="view"><p>A carregar a aula…</p></div></main>
-    <footer class="foot">Viral Club Academy · plataforma para alunas · @catiacreator. Os ecrãs desenhados são ilustrações dos menus, não capturas reais; os nomes dos menus podem mudar ligeiramente.</footer>
+    <footer class="foot">Cátia Creator · plataforma para alunas · @catiacreator. Os ecrãs desenhados são ilustrações dos menus, não capturas reais; os nomes dos menus podem mudar ligeiramente.</footer>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -465,7 +465,7 @@ pre.pd{white-space:pre-wrap;font:inherit;font-size:14.5px;background:var(--bg);b
 
 <template id="t-inicio">
 <div class="cover">
-  <span class="hello"><span class="live"></span>Viral Club Academy · do zero</span>
+  <span class="hello"><span class="live"></span>Cátia Creator · do zero</span>
   <h1>Do produto à tua <em>escola online</em>, passo a passo</h1>
   <p class="sub">Escolhes o teu público e o produto, crias o produto e a página de vendas com o Claude e, no fim, pões tudo no ar. Não precisas de saber nada de tecnologia: cada aula diz-te exatamente o que fazer.</p>
   <div class="resume"><span class="av">V</span><div class="rt"><small id="rsmall">Começa aqui</small><b id="rtitle">O Claude do zero</b></div><a class="btn primary" id="rbtn" href="#claude">Continuar →</a></div>
@@ -1347,7 +1347,7 @@ Para cada foto diz: onde a vou usar, o enquadramento, a pose, a luz, o fundo e a
 
 <!-- ================== MÓDULO 3 · PÁGINA DE VENDAS ================== -->
 <template id="t-vendas">
-<p class="lead">Esta é a estrutura da página de vendas da Cátia, a mesma das páginas da Viral Club Academy. <strong>São 13 blocos, sempre por esta ordem.</strong> Cada um responde a uma pergunta que a pessoa faz na cabeça antes de comprar.</p>
+<p class="lead">Esta é a estrutura da página de vendas da Cátia, a mesma da página de vendas do Clube Viral. <strong>São 13 blocos, sempre por esta ordem.</strong> Cada um responde a uma pergunta que a pessoa faz na cabeça antes de comprar.</p>
 <div class="wfwrap"><div class="wf" id="wf"></div>
 <div class="wfside"><p class="vsh">Como estudar este módulo</p><ol class="steps"><li>Vê nas 4 aulas seguintes para que serve cada bloco, com a fórmula e o exemplo.</li><li>Na última aula, escreves os teus 13 blocos num formulário.</li><li>Levas tudo para o Claude, que desenha a página com o teu kit de marca.</li></ol>
 <div class="box yellow"><p><b>Porquê tão comprida?</b> Porque quem não compra no topo continua a descer à procura de respostas. Cada bloco tira uma dúvida. Quem já decidiu tem botões ao longo da página.</p></div></div></div>
@@ -1894,7 +1894,7 @@ const show=()=>{
  const i=Math.max(0,LESSONS.findIndex(l=>l.id===id));const L=LESSONS[i];
  const tpl=$("t-"+L.id);
  const prev=LESSONS[i-1],next=LESSONS[i+1];
- const head=L.id==="inicio"?"":`<div class="band"><div class="bandtop"><b>${L.g==="m1b"?"Módulo 5 · Passo "+esc(L.ic):esc(gname[L.g])}</b><span>Viral Club Academy</span></div><h1>${esc(L.t)}</h1><span class="meta">${esc(L.d)}</span></div>`;
+ const head=L.id==="inicio"?"":`<div class="band"><div class="bandtop"><b>${L.g==="m1b"?"Módulo 5 · Passo "+esc(L.ic):esc(gname[L.g])}</b><span>Cátia Creator</span></div><h1>${esc(L.t)}</h1><span class="meta">${esc(L.d)}</span></div>`;
  const fim=`<div class="finish"><p>${feito.includes(L.id)?"Já marcaste esta aula como concluída.":"Fizeste tudo desta aula? Marca-a para a barra de progresso avançar."}</p><button type="button" class="btn ${feito.includes(L.id)?"ok":"pink"}" id="feito">${feito.includes(L.id)?"✓ Concluída":"Marcar como concluída"}</button></div>
  <nav class="pager" aria-label="Aula anterior e seguinte">${prev?`<a class="pg" href="#${prev.id}"><span class="rb">←</span><span><small>Anterior</small>${esc(prev.t)}</span></a>`:"<span></span>"}${next?`<a class="pg next" href="#${next.id}"><span><small>Seguinte</small>${esc(next.t)}</span><span class="rb">→</span></a>`:""}</nav>`;
  const v=$("view");v.innerHTML=head;v.appendChild(tpl.content.cloneNode(true));v.insertAdjacentHTML("beforeend",fim);
@@ -1902,7 +1902,7 @@ const show=()=>{
  for(const b of v.querySelectorAll(".copy"))b.addEventListener("click",async()=>{const t=b.parentElement.querySelector("code").textContent;try{await navigator.clipboard.writeText(t);b.textContent="Copiado";toast("Código copiado")}catch(e){b.textContent="Seleciona e copia"}setTimeout(()=>b.textContent="Copiar",1800)});
  $("feito").addEventListener("click",()=>{if(feito.includes(L.id))feito=feito.filter(x=>x!==L.id);else{feito.push(L.id);toast("Aula concluída")}guardar();show()});
  document.body.classList.remove("side-open");$("menubtn").setAttribute("aria-expanded","false");
- document.title=L.id==="inicio"?"Monta a tua escola online":L.t+" · Viral Club Academy";
+ document.title=L.id==="inicio"?"Monta a tua escola online":L.t+" · Cátia Creator";
 };
 let primeira=true;
 addEventListener("hashchange",()=>{show();scrollTo(0,0);$("main").focus({preventScroll:true})});
