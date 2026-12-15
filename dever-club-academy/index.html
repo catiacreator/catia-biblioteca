@@ -312,6 +312,51 @@ details.deg[open] summary{margin-bottom:6px}
 .blind b{color:var(--rose)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.chips span{border:1px solid var(--edge2);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500;background:var(--bg)}
 @media(max-width:640px){.vs{grid-template-columns:minmax(0,1fr)}.vsm span{transform:rotate(90deg)}}
+.ep-gen{background:var(--card);border-radius:var(--r);padding:clamp(18px,3vw,28px);margin:0 0 24px}
+.ep-gen h3{margin:4px 0 6px}
+.ep-kind{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);border-radius:99px;padding:4px;margin-bottom:14px}
+.ep-kind button,.ep-tablist button{font:inherit;font-weight:600;font-size:14.5px;border:0;background:transparent;color:var(--red);border-radius:99px;padding:9px 16px;min-height:42px;cursor:pointer}
+.ep-kind button[aria-pressed=true],.ep-tablist button[aria-selected=true]{background:var(--red);color:#fff}
+[data-tema="escuro"] .ep-kind button[aria-pressed=true],[data-tema="escuro"] .ep-tablist button[aria-selected=true]{color:#1A1028}
+.ep-f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.ep-ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--muted)}
+.ep-ex button{font:inherit;font-size:13.5px;font-weight:600;background:var(--soft);color:var(--red);border:0;border-radius:99px;padding:7px 13px;cursor:pointer}
+.ep-msg{margin:10px 0 0;font-weight:600;min-height:1.3em;color:var(--red);font-size:14.5px}.ep-msg.err{color:var(--rose)}
+.ep-h{margin:0 0 10px}
+.ep-tablist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.ep-tablist button{border:1px solid var(--red)}
+.ep-lead{font-size:17px;color:var(--text2);margin:8px 0}
+.ep-stairs{background:var(--card);border-radius:var(--r);padding:14px;margin:10px 0 6px}
+.ep-stairs svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.ep-step{cursor:pointer}.ep-step rect{fill:var(--bg);stroke:var(--edge2);stroke-width:2;transition:fill .25s}
+.ep-step text{fill:var(--ink);font-weight:700}.ep-step .sub{font-weight:500;fill:var(--muted)}
+.ep-step.on rect{fill:var(--red);stroke:var(--red)}.ep-step.on text,.ep-step.on .sub{fill:#fff}
+[data-tema="escuro"] .ep-step.on text,[data-tema="escuro"] .ep-step.on .sub{fill:#1A1028}
+.ep-step:focus{outline:none}.ep-step:focus-visible rect{stroke:var(--rose);stroke-width:4}
+.ep-panel{background:var(--card);border-radius:var(--r);padding:clamp(18px,3vw,28px);margin:14px 0 24px}
+.ep-ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.ep-ph h3{font-size:22px;margin:8px 0 0}
+.ep-arr{display:flex;gap:8px}.ep-arr button{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge2);background:var(--bg);color:var(--red);font-size:18px;cursor:pointer}
+.ep-hook{background:var(--pinksoft);border-radius:14px;padding:11px 15px;font-weight:500;margin:0 0 8px}
+.ep-prods{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.ep-prod{display:inline-flex;border:1px solid var(--red);border-radius:99px;overflow:hidden}
+.ep-prod button{font:inherit;font-size:14px;font-weight:600;border:0;background:var(--bg);color:var(--red);padding:8px 14px;min-height:40px;cursor:pointer}
+.ep-pb[aria-expanded=true]{background:var(--red);color:#fff}
+.ep-add{border-left:1px solid var(--red)!important;background:var(--soft)!important;font-size:13px!important}
+.ep-add.on{background:var(--rose)!important;color:#fff!important}
+.ep-pdet{background:var(--bg);border:1px solid var(--red);border-radius:16px;padding:16px 18px;margin:4px 0 12px}
+.ep-pdet h4{margin:0 0 4px;font-size:19px}.ep-pr{font-size:16.5px;font-weight:500;margin:6px 0 10px}
+.ep-pdet .lb{display:block;font-size:11.5px;font-weight:600;color:var(--red);margin-top:10px;text-transform:uppercase;letter-spacing:.05em}
+.ep-pdet ul{margin:6px 0 10px;padding-left:20px}
+.ep-padrao{background:var(--card);border-radius:var(--r);padding:clamp(18px,3vw,28px);margin:0 0 24px}
+.ep-padrao ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.ep-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.ep-ball{flex:1 1 170px;aspect-ratio:1/1;max-width:200px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:18px}
+.ep-ball strong{display:block;font-size:clamp(16px,2vw,20px);line-height:1.15}.ep-ball span{display:block;font-size:12.5px;margin-top:6px}
+.ep-ball.b1{background:var(--soft)}.ep-ball.b2{background:color-mix(in srgb,var(--red) 30%,var(--card))}.ep-ball.b3{background:linear-gradient(135deg,var(--red),var(--rose));color:#fff}
+.ep-a{font-size:26px;font-weight:700;color:var(--rose)}
+.ep-tray{position:sticky;bottom:12px;z-index:5;background:var(--bg);border:1px solid color-mix(in srgb,var(--rose) 45%,transparent);box-shadow:0 10px 30px rgba(26,16,40,.15);border-radius:var(--r);padding:16px 18px;margin:0 0 24px}
+.ep-picks{display:flex;flex-wrap:wrap;gap:6px}.ep-picks span{background:var(--pinksoft);border-radius:99px;padding:5px 6px 5px 12px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.ep-picks small{font-weight:400;color:var(--muted)}.ep-picks button{border:0;background:transparent;font-size:17px;cursor:pointer;color:var(--rose);width:26px;height:26px}
+@media(max-width:640px){.ep-a{transform:rotate(90deg);width:100%;text-align:center}.ep-ball{max-width:180px;margin:0 auto}}
 .chk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:16px;padding:14px 16px;margin:0 0 8px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--rose);margin:2px 0 0}
 .chk b{display:block;font-size:15.5px}
@@ -912,16 +957,37 @@ const { data } = await supabase.storage.from("videos")
 </template>
 
 <template id="t-escada-monta">
-<p class="lead">Preenche primeiro o nicho, o público e o critério. Depois abre um degrau de cada vez. <strong>Não precisas de tudo à primeira:</strong> a fala e o «acha vs real» já mudam a forma como escreves. O que escreves fica guardado neste browser.</p>
-<div class="box yellow">
-<div class="row2"><label class="fl">Nicho<input id="e-nicho" placeholder="ex.: nutricionista"></label>
-<label class="fl">Público<input id="e-pub" placeholder="ex.: mulheres que querem emagrecer depois dos 40"></label>
-<label class="fl">Critério dos degraus<input id="e-eixo" placeholder="ex.: fase do problema"></label></div>
+<p class="lead">Esta é a ferramenta da escada. <strong>Escreve o nicho e o público: a IA divide esse público em 5 degraus e mostra o que cada um diz, acha e compra.</strong> Em cada degrau, toca num produto para ver a promessa e junta os que queres criar. No fim, copia o pedido e cola-o numa conversa com o Claude.</p>
+<div class="ep">
+<form class="ep-gen" id="ep-form" autocomplete="off">
+ <div class="ep-kind" role="group" aria-label="Tipo de escada"><button type="button" data-k="venda" aria-pressed="true">Escada de venda</button><button type="button" data-k="conteudo" aria-pressed="false">Escada de conteúdo</button></div>
+ <h3 id="ep-gt">Monta a escada de venda do teu público</h3>
+ <div class="ep-f">
+  <label class="fl">Nicho<input id="ep-nicho" placeholder="ex.: nutricionista" required></label>
+  <label class="fl">Público que queres atingir<input id="ep-pub" placeholder="ex.: mulheres que querem emagrecer depois dos 40" required></label>
+  <label class="fl">Segundo público (opcional)<input id="ep-pub2" placeholder="ex.: atletas amadores"></label>
+ </div>
+ <div class="ep-ex"><span>Exemplos:</span>
+  <button type="button" data-n="Fisioterapeuta" data-p="Pessoas com dor crónica nas costas, cliente final">Fisio, dor nas costas</button>
+  <button type="button" data-n="Nutricionista" data-p="Mulheres que querem emagrecer depois dos 40">Nutri, 40+</button>
+  <button type="button" data-n="Cabeleireira" data-p="Noivas que vão casar no próximo ano">Cabeleireira, noivas</button>
+  <button type="button" data-n="Criadora de conteúdo" data-p="Pessoas que querem crescer no Instagram e ganhar dinheiro com conteúdo">Instagram</button>
+ </div>
+ <div class="btnrow" style="margin:16px 0 0"><button class="btn primary" type="submit" id="ep-go">Gerar escada</button><button class="btn" type="button" id="ep-manual">Copiar pedido ao Claude</button></div>
+ <p class="ep-msg" id="ep-msg" aria-live="polite"></p>
+</form>
+<div id="ep-out" hidden>
+ <div id="ep-tabs"></div>
+ <p class="ep-lead" id="ep-lead"></p>
+ <p class="note" id="ep-eixo"></p>
+ <div class="ep-stairs"><svg id="ep-st" viewBox="0 0 1000 380" aria-label="Degraus"></svg></div>
+ <p class="note">Toca num degrau para o abrir.</p>
+ <section class="ep-panel" id="ep-panel" aria-live="polite"></section>
+ <div class="ep-padrao" id="ep-padrao"></div>
 </div>
-<div class="bar" style="margin:0 0 6px"><i id="e-bar"></i></div><p class="note" id="e-txt"></p>
-<div id="e-form"></div>
-<div class="btnrow" style="margin-top:20px"><button class="btn primary" type="button" id="e-copy">Copiar a minha escada</button><button class="btn" type="button" id="e-prompt">Copiar pedido ao Claude</button><button class="btn" type="button" id="e-reset">Limpar tudo</button></div>
-<p class="note">O pedido ao Claude leva o que escreveste e pede-lhe para completar os degraus vazios e corrigir os cheios, nas duas versões (venda e conteúdo), com falas reais do teu público. Funciona mesmo que só tenhas preenchido o nicho e o público.</p>
+<div class="ep-tray" id="ep-tray" hidden></div>
+</div>
+<div class="box bordo" style="margin-top:24px"><h3>Depois da escada</h3><p>Lê a aula seguinte, «Vender sem atrito»: é aí que transformas a escada em promessa, quebra de crença e ganchos.</p></div>
 </template>
 
 <template id="t-escada-regra">
@@ -1094,7 +1160,7 @@ const LESSONS=[
  {id:"custos",g:"m1c",ic:"€",t:"Custos por mês",d:"Quanto custa manter a escola"},
  {id:"escada",g:"m2",ic:"A",t:"O que é a escada",d:"O teu público em 5 degraus"},
  {id:"escada-degrau",g:"m2",ic:"B",t:"Anatomia de um degrau",d:"Acha vs real, ponto cego, compra"},
- {id:"escada-monta",g:"m2",ic:"C",t:"Monta a tua escada",d:"Preenche e pede ajuda ao Claude"},
+ {id:"escada-monta",g:"m2",ic:"C",t:"Monta a tua escada",d:"A ferramenta: gera e escolhe produtos"},
  {id:"escada-regra",g:"m2",ic:"D",t:"Vender sem atrito",d:"Promessa, quebra de crença, gancho"},
  {id:"vendas",g:"m3",ic:"PV",t:"Estrutura da página",d:"Em preparação",soon:true},
  {id:"paginas",g:"m4",ic:"P",t:"Páginas esquecidas",d:"Registo, senha, faturas, RGPD…"},
@@ -1178,40 +1244,150 @@ const PARTES2=[
  ["Formatos","Os que funcionam com ela.","reel a falar para a câmara, antes e depois"],
  ["Passa à frente","O tipo de conteúdo que ignora e porquê.","exercícios longos: ainda não acha que precisa"],
  ["Chamada para ação","O passo certo para este degrau.","«Comenta COSTAS e envio-te o guia de 10 minutos»"]];
-const ECAMPOS=[["nome","Nome do degrau","ex.: dor que ainda não é nada"],["fala","O que a pessoa diz","«…»"],["acha","O que ela acha (precisa / problema)","acha que precisa de… acha que o problema é…"],["real","O que é de verdade (dor real / bloqueio)","a dor real é… o bloqueio é…"],["cego","Ponto cego","«não é…» na realidade é…"],["compra","Compra sem atrito","3 ou 4 coisas, separadas por vírgulas"],["atrito","Atrito alto","o que ainda não compra e porquê"],["gancho","Gancho de conteúdo","a primeira frase do vídeo"],["cta","Chamada para ação","o que pedes a este degrau"]];
-const E2KEY="vca-escada-publico";
-const eVazio=()=>({nicho:"",pub:"",eixo:"",d:[0,1,2,3,4].map(()=>Object.fromEntries(ECAMPOS.map(c=>[c[0],""])))});
-let esc3=eVazio();
-try{const g=JSON.parse(localStorage.getItem(E2KEY)||"null");if(g&&Array.isArray(g.d)&&g.d.length===5)esc3=g}catch(e){}
-const e3Guardar=()=>{try{localStorage.setItem(E2KEY,JSON.stringify(esc3))}catch(e){}};
 const cp=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast("Não deu para copiar")}};
-const eUpd=()=>{const tot=5*ECAMPOS.length,n=esc3.d.reduce((a,d)=>a+ECAMPOS.filter(c=>String(d[c[0]]).trim()).length,0);
- $("e-bar").style.width=n/tot*100+"%";$("e-txt").textContent=n+" de "+tot+" campos preenchidos";
- esc3.d.forEach((d,i)=>{const s=$("e-sum"+i);if(s)s.textContent=d.nome||"por preencher"})};
-const eTexto=()=>`Nicho: ${esc3.nicho||"(por definir)"}\nPúblico: ${esc3.pub||"(por definir)"}\nCritério dos degraus: ${esc3.eixo||"(por definir)"}\n\n`+esc3.d.map((d,i)=>`Degrau ${i+1}: ${d.nome||"(por definir)"}\n`+ECAMPOS.slice(1).map(c=>`   ${c[1]}: ${d[c[0]]||"(vazio)"}`).join("\n")).join("\n\n");
-const escForm=()=>{
- for(const k of["nicho","pub","eixo"]){const el=$("e-"+k);el.value=esc3[k];el.addEventListener("input",()=>{esc3[k]=el.value;e3Guardar()})}
- $("e-form").innerHTML=esc3.d.map((d,i)=>`<details class="deg"${i===0?" open":""}><summary><span>${i+1}</span><b>Degrau ${i+1}</b><small id="e-sum${i}"></small></summary>
- ${ECAMPOS.map(([k,l,p])=>`<label class="fl">${esc(l)}${k==="nome"||k==="gancho"||k==="cta"?`<input data-i="${i}" data-k="${k}" value="${esc(d[k])}" placeholder="${esc(p)}">`:`<textarea data-i="${i}" data-k="${k}" placeholder="${esc(p)}">${esc(d[k])}</textarea>`}</label>`).join("")}</details>`).join("");
- for(const inp of $("e-form").querySelectorAll("input,textarea"))inp.addEventListener("input",()=>{esc3.d[inp.dataset.i][inp.dataset.k]=inp.value;e3Guardar();eUpd()});
- $("e-copy").addEventListener("click",()=>cp("A minha escada de público\n\n"+eTexto(),"Escada copiada"));
- $("e-prompt").addEventListener("click",()=>cp(`És estratega de marketing e vendas. Ajuda-me a montar a ESCADA DE PÚBLICO do meu negócio: o meu público dividido em 5 degraus, do mais inicial ao mais avançado, medidos por um só critério. Se o critério estiver vazio, escolhe tu o que melhor separa este público (empresário: faturação; cliente final: fase do problema).
+/* ===== Módulo 2: a ferramenta da escada ===== */
+const EPKEY="vca-escada-app";
+let EP={kind:"venda",D:{},mode:null,cur:0,picks:[],PC:{}};
+try{const g=JSON.parse(localStorage.getItem(EPKEY)||"null");if(g&&g.D)EP=Object.assign(EP,g)}catch(e){}
+const epSave=()=>{try{localStorage.setItem(EPKEY,JSON.stringify(EP))}catch(e){}};
+let SAMPLE=null,sampleTried=false;
+(window.claude?claude.use("sample"):Promise.resolve(null)).then(s=>{SAMPLE=s;sampleTried=true;if($("ep-go"))epAvail()}).catch(()=>{sampleTried=true;if($("ep-go"))epAvail()});
+const EPVOZ=`Escreve em português de Portugal, com palavras que também se percebem no Brasil (tela, telefone). Tom direto e próximo, como a Cátia Creator a falar com um aluno: frases curtas, nada de texto corrido. Nunca uses travessão. Nada genérico: usa situações, falas e objeções reais deste público. Preços em euros.`;
+const epKT={venda:"Monta a escada de venda do teu público",conteudo:"Monta a escada de conteúdo do teu público"};
+const epPair=v=>Array.isArray(v)?v.slice(0,3).map(x=>Array.isArray(x)?[String(x[0]??""),String(x[1]??"")]:[String(x?.titulo??""),String(x?.texto??"")]):[];
+const epArr=(v,k)=>Array.isArray(v)?v.slice(0,k).map(x=>String(x)):[];
+function epClean(r,nicho,pub,k){
+ if(!r||!Array.isArray(r.degraus)||r.degraus.length<3)throw new Error("formato");
+ const T=r.degraus.slice(0,6).map(d=>({n:String(d.nome??""),s:String(d.sub??""),h:String(d.titulo??""),say:String(d.fala??""),acha:epPair(d.acha),real:epPair(d.real),nao:String(d.ponto_cego??""),buy:epArr(d.compra,6),atr:String(d.atrito??""),ganchos:epArr(d.ganchos,4),temas:epArr(d.temas,6),formatos:epArr(d.formatos,5),ignora:String(d.passa_reto??""),cta:String(d.cta??"")}));
+ const p=r.padrao||{},c=k==="conteudo";
+ return{kind:k,nicho,pub,label:`${nicho}: ${pub}`.slice(0,60),lead:String(r.resumo??""),eixo:String(r.eixo??""),
+  padrao:{h:String(p.titulo??"O padrão deste público"),b:epPair(p.fases).slice(0,3),fora:epArr(p.fora,5),dentro:epArr(p.dentro,5),alerta:String(p.alerta??""),fl:c?"O que acha que quer ver":"O que a pessoa acha",fp:c?"Em todos os degraus, acha que quer:":"Em todos os degraus, acha que falta algo de fora:",dl:c?"O que a faz parar de verdade":"O que costuma ser",dp:c?"Na realidade, o que a prende ao vídeo:":"Quase sempre é algo de dentro:"},T}}
+function epPrompt(nicho,pub,kind){
+ const base=`Nicho: ${nicho}
+Público que quer atingir: ${pub}
+Escolhe tu o critério que melhor separa este público em fases (ex.: gravidade do problema, nível de consciência, quanto já tentou resolver, faturação, maturidade). Se o público for empresário, usa a faturação; se for cliente final, usa a fase do problema.
+`;
+ return kind==="venda"?`És estratega de marketing e vendas da equipa da Cátia Creator, que ensina criadores e pequenos negócios a crescer e vender no Instagram com a ajuda da IA.
+Monta a ESCADA DE PÚBLICO deste negócio.
+${base}
+Gera 5 degraus, do mais inicial ao mais avançado. Em cada degrau, mostra a diferença entre o que a pessoa ACHA que é o problema e o que é DE VERDADE, o ponto cego (o que jura que NÃO é o problema) e o que compra sem atrito versus o que tem atrito alto. As compras devem ser produtos ou serviços que este negócio podia vender a este público.
 
-Para cada degrau quero:
-1. Nome curto do degrau.
-2. O que a pessoa diz, na primeira pessoa, 2 a 3 frases, como fala de verdade.
-3. O que ela acha (acha que precisa / acha que o problema é) vs o que é de verdade (dor real / bloqueio).
-4. Ponto cego: o que jura que NÃO é o problema, e o que é na realidade.
-5. Compra sem atrito: 4 produtos ou serviços que eu podia vender a este degrau. E o que tem atrito alto, e porquê.
-6. Conteúdo: 3 ganchos em que a pessoa se reconhece em 2 segundos, 4 temas, 3 formatos, o que passa à frente e a chamada para ação certa.
+${EPVOZ} A "fala" é na primeira pessoa, como o cliente fala de verdade.
 
-No fim, mostra o padrão: como a dor muda de natureza ao subir, o que acham que falta de fora e o que costuma ser de dentro. Junta um alerta ético ou legal do meu nicho, se houver.
+Responde SÓ com JSON válido neste formato:
+{"eixo":"critério dos degraus, curto","resumo":"1 frase a explicar quem é este público e como a escada sobe",
+"degraus":[{"nome":"rótulo curtíssimo do degrau, no máximo 11 caracteres","sub":"complemento curto, no máximo 20 caracteres","titulo":"título do degrau","fala":"o que diz, 2 a 3 frases","acha":[["Acha que precisa","..."],["Acha que o problema é","..."]],"real":[["Dor real","..."],["Bloqueio","..."]],"ponto_cego":"frase entre aspas do que jura que não é, seguida do que é na realidade","compra":["4 itens curtos que compra sem atrito"],"atrito":"o que tem atrito alto neste degrau e porquê, 1 frase"}],
+"padrao":{"titulo":"O padrão de ...","fases":[["\\"frase curta\\"","degraus a que se aplica"],["...","..."],["...","..."]],"fora":["4 coisas de fora que acha que faltam"],"dentro":["4 coisas de dentro que costumam ser o problema"],"alerta":"cuidado ético, legal ou de comunicação neste nicho (ex.: regras da ordem profissional), ou string vazia"}}`:`És estratega de conteúdo orgânico de Instagram (reels, carrosséis e stories) da equipa da Cátia Creator, que ensina criadores e pequenos negócios a crescer no Instagram com a ajuda da IA.
+Monta a ESCADA DE PÚBLICO DE CONTEÚDO deste negócio: o que faz cada degrau deste público parar o dedo, ver até ao fim e seguir.
+${base}
+Gera 5 degraus, do mais inicial ao mais avançado. Em cada degrau, mostra o que a pessoa ACHA que é o problema e o que é DE VERDADE, o ponto cego, 3 ganchos prontos (primeira frase do vídeo ou capa do carrossel) que fazem esta pessoa parar, os temas que vê, os formatos que funcionam com ela, o que passa à frente e a chamada para ação certa para este degrau.
 
-Mantém o que eu já escrevi e melhora-o. Completa o que está vazio. Português de Portugal, frases curtas, sem travessões, preços em euros. Nada genérico: usa situações e objeções reais deste público. Faz-me no máximo 3 perguntas antes de responderes, se te faltar alguma coisa importante.
+${EPVOZ} A "fala" é na primeira pessoa, como a pessoa fala de verdade. Ganchos curtos, de identificação ("Se…", "Quando…"), em que a pessoa se reconhece em 2 segundos. Nada de listas tipo "5 dicas".
 
-`+eTexto(),"Pedido copiado: cola na conversa com o Claude"));
- $("e-reset").addEventListener("click",()=>{const b=$("e-reset");if(b.dataset.ok){esc3=eVazio();e3Guardar();show();toast("Escada limpa")}else{b.dataset.ok=1;b.textContent="Carrega outra vez para limpar";setTimeout(()=>{if($("e-reset")){delete $("e-reset").dataset.ok;$("e-reset").textContent="Limpar tudo"}},3000)}});
- eUpd()};
+Responde SÓ com JSON válido neste formato:
+{"eixo":"critério dos degraus, curto","resumo":"1 frase a explicar quem é este público e como a escada sobe",
+"degraus":[{"nome":"rótulo curtíssimo do degrau, no máximo 11 caracteres","sub":"complemento curto, no máximo 20 caracteres","titulo":"título do degrau","fala":"o que diz ou pesquisa, 2 a 3 frases","acha":[["Acha que precisa","..."],["Acha que o problema é","..."]],"real":[["Dor real","..."],["O que precisa de ouvir","..."]],"ponto_cego":"frase entre aspas do que jura que não é, seguida do que é na realidade","ganchos":["3 ganchos prontos"],"temas":["4 temas curtos"],"formatos":["3 formatos curtos, ex.: reel a falar para a câmara, carrossel passo a passo, antes e depois, bastidores"],"passa_reto":"o tipo de conteúdo que ignora neste degrau e porquê, 1 frase","cta":"a chamada para ação certa para este degrau, 1 frase"}],
+"padrao":{"titulo":"O padrão de ...","fases":[["\\"frase curta\\"","degraus a que se aplica"],["...","..."],["...","..."]],"fora":["4 coisas que acha que quer ver"],"dentro":["4 coisas que a fazem parar e ver de verdade"],"alerta":"cuidado ético, legal ou de comunicação no conteúdo deste nicho, ou string vazia"}}`}
+function epAvail(){const go=$("ep-go"),msg=$("ep-msg");if(!go)return;
+ if(SAMPLE){go.disabled=false;if(msg.dataset.off){msg.textContent="";delete msg.dataset.off}}
+ else if(sampleTried){go.disabled=true;msg.className="ep-msg err";msg.dataset.off=1;msg.textContent="A geração com IA só funciona com a plataforma aberta no claude.ai. Fora daí, usa «Copiar pedido ao Claude» e cola-o numa conversa."}}
+function epSetKind(k){EP.kind=k;document.querySelectorAll(".ep-kind button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("ep-gt").textContent=epKT[k];epSave();
+ const ok=EP.mode&&EP.D[EP.mode]&&EP.D[EP.mode].kind===k;$("ep-out").hidden=!ok;if(ok)epMode(EP.mode)}
+function epTabs(){const ks=Object.keys(EP.D),el=$("ep-tabs"),D=EP.D[EP.mode];
+ if(ks.length<2){el.innerHTML=`<h3 class="ep-h">${esc(D.label)}</h3>`;return}
+ el.innerHTML=`<h3 class="ep-h">${esc(D.nicho)}</h3><div class="ep-tablist" role="tablist">${ks.map(k=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===EP.mode}">${esc(EP.D[k].pub)}</button>`).join("")}</div>`;
+ el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>epMode(b.dataset.k))}
+function epStairs(){const T=EP.D[EP.mode].T,W=1000,H=380,sw=W/T.length;
+ $("ep-st").innerHTML=T.map((t,i)=>{const h=90+i*(260/Math.max(1,T.length-1)),x=i*sw,y=H-h,n=t.n,fs=n.length>12?24:n.length>9?28:34,ss=t.s.length>20?14:17;
+ return`<g class="ep-step" data-i="${i}" role="button" tabindex="0" aria-label="${esc(t.h)}"><rect x="${x+4}" y="${y}" width="${sw-8}" height="${h-2}" rx="16"/><text x="${x+sw/2}" y="${y+46}" text-anchor="middle" font-size="${fs}">${esc(n)}</text><text class="sub" x="${x+sw/2}" y="${y+74}" text-anchor="middle" font-size="${ss}">${esc(t.s)}</text></g>`}).join("");
+ const st=$("ep-st");st.onclick=e=>{const g=e.target.closest(".ep-step");if(g)epShow(+g.dataset.i)};
+ st.onkeydown=e=>{const g=e.target.closest(".ep-step");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();epShow(+g.dataset.i)}}}
+const epBub=a=>a.map(([b,t])=>`<div class="bub"><b>${esc(b)}</b>${esc(t)}</div>`).join("");
+const epKey=(m,i,name)=>m+"|"+i+"|"+name;
+const epPicked=(i,name)=>EP.picks.some(p=>p.m===EP.mode&&p.i===i&&p.name===name);
+function epShow(i){const D=EP.D[EP.mode],T=D.T,L=T.length;EP.cur=((i%L)+L)%L;epSave();const t=T[EP.cur],c=EP.cur;
+ $("ep-st").querySelectorAll(".ep-step").forEach((g,k)=>{g.classList.toggle("on",k===c);g.setAttribute("aria-pressed",k===c)});
+ const P=$("ep-panel");
+ P.innerHTML=`<div class="ep-ph"><div><span class="tagp">${esc(D.label)} · degrau ${c+1} de ${L}</span><h3>${esc(t.h)}</h3></div><div class="ep-arr"><button type="button" id="ep-pv" aria-label="Degrau anterior">←</button><button type="button" id="ep-nx" aria-label="Degrau seguinte">→</button></div></div>
+ <div class="say"><small>O que a pessoa diz</small>«${esc(t.say)}»</div>
+ <div class="vs"><div><p class="vsh">O que ela acha</p>${epBub(t.acha)}</div><div class="vsm"><span>vs</span></div><div class="real"><p class="vsh">O que é de verdade</p>${epBub(t.real)}</div></div>
+ <div class="blind"><b>Ponto cego, o que jura que NÃO é:</b> ${esc(t.nao)}</div>
+ ${D.kind==="conteudo"?`<p class="vsh" style="margin-top:20px">Ganchos que param o dedo</p>${t.ganchos.map(g=>`<div class="ep-hook">«${esc(g)}»</div>`).join("")}
+ <p class="vsh" style="margin-top:18px">Temas que vê</p><div class="chips">${t.temas.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+ <p class="vsh">Formatos que funcionam</p><div class="chips">${t.formatos.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+ <p class="note"><b>Passa à frente:</b> ${esc(t.ignora)}</p><div class="blind"><b>Chamada para ação deste degrau:</b> ${esc(t.cta)}</div>
+ <div class="btnrow" style="margin:16px 0 0"><button class="btn" type="button" id="ep-cc">Copiar o conteúdo deste degrau</button></div>`
+ :`<p class="vsh" style="margin-top:20px">Compra sem atrito</p><p class="note" style="margin:0 0 8px">Toca num produto para ver a promessa e o que a pessoa recebe. Usa «+ Juntar» para o pores na lista de produtos a criar.</p>
+ <div class="ep-prods">${t.buy.map((b,k)=>`<div class="ep-prod"><button type="button" class="ep-pb" data-b="${k}" aria-expanded="false">${esc(b)}</button><button type="button" class="ep-add${epPicked(c,b)?" on":""}" data-b="${k}">${epPicked(c,b)?"✓ Na lista":"+ Juntar"}</button></div>`).join("")}</div>
+ <div id="ep-pdet" aria-live="polite"></div><p class="note"><b>Atrito alto:</b> ${esc(t.atr)}</p>`}`;
+ $("ep-pv").onclick=()=>epShow(c-1);$("ep-nx").onclick=()=>epShow(c+1);
+ P.querySelectorAll(".ep-pb").forEach(b=>b.onclick=()=>epProd(t,+b.dataset.b,b));
+ P.querySelectorAll(".ep-add").forEach(b=>b.onclick=()=>{const name=t.buy[+b.dataset.b];
+  if(epPicked(c,name))EP.picks=EP.picks.filter(p=>!(p.m===EP.mode&&p.i===c&&p.name===name));
+  else EP.picks.push({m:EP.mode,i:c,name});epSave();epShow(c);epTray()});
+ if($("ep-cc"))$("ep-cc").onclick=()=>cp(`Escada de conteúdo · ${D.label}\nDegrau ${c+1}: ${t.h}\nO que diz: «${t.say}»\n\nGanchos:\n${t.ganchos.map(g=>"- "+g).join("\n")}\nTemas: ${t.temas.join(", ")}\nFormatos: ${t.formatos.join(", ")}\nPassa à frente: ${t.ignora}\nCTA: ${t.cta}`,"Conteúdo do degrau copiado")}
+function epDraw(name,p){$("ep-pdet").innerHTML=`<div class="ep-pdet"><h4>${esc(name)}</h4><div class="ep-pr">«${esc(p.promessa)}»</div><span class="lb">O que a pessoa recebe</span><ul>${(Array.isArray(p.entregavel)?p.entregavel:[]).slice(0,8).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="chips">${p.formato?`<span>${esc(p.formato)}</span>`:""}${p.preco?`<span>${esc(p.preco)}</span>`:""}</div>${p.por_que?`<span class="lb">Porque vende sem atrito neste degrau</span><p style="margin:4px 0 0">${esc(p.por_que)}</p>`:""}<p class="note" style="margin-top:12px">Sugestão para dar direção, não é a oferta final.</p></div>`}
+async function epProd(t,i,btn){const name=t.buy[i],key=epKey(EP.mode,EP.cur,name),box=$("ep-pdet");
+ $("ep-panel").querySelectorAll(".ep-pb").forEach(b=>b.setAttribute("aria-expanded",b===btn));
+ if(EP.PC[key]){epDraw(name,EP.PC[key]);return}
+ if(!SAMPLE){box.innerHTML=`<div class="ep-pdet"><p style="margin:0">A sugestão de promessa só funciona com a plataforma aberta no claude.ai. Podes juntar o produto à lista na mesma.</p></div>`;return}
+ box.innerHTML=`<div class="ep-pdet"><p style="margin:0">A preparar a promessa e o que a pessoa recebe…</p></div>`;
+ const D=EP.D[EP.mode];
+ const prompt=`És estratega de ofertas da equipa da Cátia Creator, que ensina criadores e pequenos negócios a crescer e vender no Instagram com a ajuda da IA.
+Nicho: ${D.nicho}
+Público que quer atingir: ${D.pub}
+Degrau da escada: ${t.h} (${t.n}, ${t.s}). O que o cliente diz: "${t.say}"
+Dor real: ${t.real.map(x=>x.join(": ")).join(" / ")}
+Produto que este degrau compra sem atrito: ${name}
+
+Sugere, só para dar direção, a promessa e o que a pessoa recebe neste produto. A promessa fala na língua do que o cliente ACHA que precisa; o entregável resolve o que ele precisa de verdade. Promessa específica, sem prometer cura nem resultado garantido.
+${EPVOZ}
+Responde SÓ com JSON: {"promessa":"1 frase de promessa","entregavel":["4 a 6 itens concretos do que a pessoa recebe"],"formato":"formato e duração, curto","preco":"faixa de preço sugerida em euros, curta","por_que":"1 frase: porque vende sem atrito neste degrau"}`;
+ try{const p=await SAMPLE.json(prompt,{modelTier:"default"});EP.PC[key]=p;epSave();if(btn.isConnected&&btn.getAttribute("aria-expanded")==="true")epDraw(name,p);epTray()}
+ catch(err){if($("ep-pdet"))$("ep-pdet").innerHTML=`<div class="ep-pdet"><p style="margin:0">${err&&err.code==="rate_limited"?"Demasiados pedidos seguidos. Espera um minuto e toca outra vez.":"Não foi possível preparar agora. Toca outra vez."}</p></div>`}}
+function epPadrao(){const p=EP.D[EP.mode].padrao;
+ $("ep-padrao").innerHTML=`<h3>${esc(p.h)}</h3><p class="note">A dor muda de natureza à medida que o degrau sobe.</p>
+ <div class="ep-flow">${p.b.map(([s,l],i)=>`${i?'<div class="ep-a">→</div>':""}<div class="ep-ball b${i+1}"><div><strong>${esc(s)}</strong><span>${esc(l)}</span></div></div>`).join("")}</div>
+ <div class="errs"><div class="erro"><b>${esc(p.fl)}</b><p>${esc(p.fp)}</p><ul>${p.fora.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="erro" style="border-left-color:var(--red)"><b>${esc(p.dl)}</b><p>${esc(p.dp)}</p><ul>${p.dentro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+ ${p.alerta?`<div class="box yellow"><p><b>Atenção com este público:</b> ${esc(p.alerta)}</p></div>`:""}`}
+function epMode(m){EP.mode=m;epSave();const D=EP.D[m];$("ep-out").hidden=false;epTabs();$("ep-lead").textContent=D.lead;$("ep-eixo").innerHTML=`<b>Degraus medidos por:</b> ${esc(D.eixo)}`;epStairs();epPadrao();epShow(Math.min(EP.cur,D.T.length-1))}
+function epPedido(){const by={};for(const p of EP.picks){const D=EP.D[p.m];if(!D)continue;(by[p.m]=by[p.m]||{D,items:[]}).items.push(p)}
+ return`Quero criar estes produtos para o meu negócio. Para cada um, cria:
+1. Nome (3 opções) e a promessa numa frase, na língua do que o cliente ACHA que precisa.
+2. O que a pessoa recebe, a resolver o que ela precisa DE VERDADE: estrutura completa (módulos e aulas, ou entregáveis), com o objetivo de cada parte.
+3. Formato, duração e preço em euros, com a razão.
+4. Os textos: página de vendas (com «A confirmar» onde faltem provas; não inventes testemunhos nem números), email de boas-vindas e a mensagem automática de DM.
+5. O próximo degrau: o que oferecer a quem terminar este produto.
+${EPVOZ}
+Se tiveres a skill montar-escola-online, usa-a depois para montar e pôr à venda.
+Faz-me no máximo 3 perguntas antes de começares.
+
+`+Object.values(by).map(({D,items})=>`Nicho: ${D.nicho}\nPúblico: ${D.pub}\nCritério dos degraus: ${D.eixo}\n\n`+items.map(p=>{const t=D.T[p.i],x=EP.PC[epKey(p.m,p.i,p.name)];
+ return`PRODUTO: ${p.name}\nDegrau ${p.i+1}: ${t.h}\nO que o cliente diz: «${t.say}»\nO que acha: ${t.acha.map(a=>a.join(": ")).join(" / ")}\nO que é de verdade: ${t.real.map(a=>a.join(": ")).join(" / ")}\nPonto cego: ${t.nao}`+(x?`\nSugestão inicial: «${x.promessa}» · ${x.formato||""} · ${x.preco||""}\nRecebe: ${(x.entregavel||[]).join("; ")}`:"")}).join("\n\n")).join("\n\n")}
+function epTray(){const el=$("ep-tray");if(!el)return;
+ if(!EP.picks.length){el.hidden=true;return}el.hidden=false;
+ el.innerHTML=`<p class="vsh">Produtos a criar (${EP.picks.length})</p><div class="ep-picks">${EP.picks.map((p,k)=>`<span>${esc(p.name)}<small> · degrau ${p.i+1}</small><button type="button" data-k="${k}" aria-label="Tirar">×</button></span>`).join("")}</div>
+ <div class="btnrow" style="margin:12px 0 0"><button class="btn primary" type="button" id="ep-send">Copiar pedido ao Claude para criar estes produtos</button><button class="btn" type="button" id="ep-clear">Limpar a lista</button></div>
+ <p class="note" style="margin:8px 0 0">Cola o pedido numa conversa nova com o Claude. Ele cria a estrutura, a promessa, o preço e os textos de cada produto.</p>`;
+ el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{EP.picks.splice(+b.dataset.k,1);epSave();epTray();if(EP.mode&&EP.D[EP.mode]&&EP.D[EP.mode].kind==="venda")epShow(EP.cur)});
+ $("ep-send").onclick=()=>cp(epPedido(),"Pedido copiado: cola numa conversa com o Claude");
+ $("ep-clear").onclick=()=>{EP.picks=[];epSave();epTray();if(EP.mode&&EP.D[EP.mode]&&EP.D[EP.mode].kind==="venda")epShow(EP.cur)}}
+const epInit=()=>{
+ document.querySelectorAll(".ep-kind button").forEach(b=>b.onclick=()=>epSetKind(b.dataset.k));
+ document.querySelector(".ep-ex").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("ep-nicho").value=b.dataset.n;$("ep-pub").value=b.dataset.p};
+ const D0=EP.mode&&EP.D[EP.mode];if(D0){$("ep-nicho").value=D0.nicho;$("ep-pub").value=Object.values(EP.D)[0].pub;const v=Object.values(EP.D);if(v[1])$("ep-pub2").value=v[1].pub}
+ $("ep-manual").onclick=()=>{const n=$("ep-nicho").value.trim(),p=$("ep-pub").value.trim();if(!n||!p){$("ep-msg").className="ep-msg err";$("ep-msg").textContent="Escreve primeiro o nicho e o público.";return}
+  cp(epPrompt(n,p,EP.kind).replace(/Responde SÓ com JSON[\s\S]*$/,"Mostra os 5 degraus em blocos, com títulos claros, e no fim o padrão."),"Pedido copiado: cola numa conversa com o Claude")};
+ $("ep-form").onsubmit=async e=>{e.preventDefault();if(!SAMPLE)return;
+  const nicho=$("ep-nicho").value.trim(),p1=$("ep-pub").value.trim(),p2=$("ep-pub2").value.trim();if(!nicho||!p1)return;
+  const go=$("ep-go"),msg=$("ep-msg");go.disabled=true;go.textContent="A montar…";msg.className="ep-msg";msg.textContent=p2?"A montar as duas escadas, demora uns 40 segundos.":"A montar a escada, demora uns 30 segundos.";
+  try{const ps=p2?[p1,p2]:[p1];const rs=await Promise.all(ps.map(p=>SAMPLE.json(epPrompt(nicho,p,EP.kind),{modelTier:"complex"})));
+   EP.D={};EP.PC={};EP.cur=0;EP.picks=EP.picks.filter(()=>false);rs.forEach((r,i)=>{EP.D["p"+i]=epClean(r,nicho,ps[i],EP.kind)});epSave();
+   if(!$("ep-out"))return;epMode("p0");epTray();msg.textContent=p2?"Pronto. As duas escadas estão em baixo; troca de público nos separadores.":"Pronto. A escada está em baixo.";
+   $("ep-out").scrollIntoView({behavior:"smooth",block:"start"})}
+  catch(err){if(!$("ep-msg"))return;msg.className="ep-msg err";msg.textContent=err&&err.code==="rate_limited"?"Demasiadas gerações seguidas. Espera um minuto e tenta outra vez.":err&&err.code==="not_granted"?"A plataforma precisa da tua autorização para usar o Claude.":"Não foi possível montar desta vez. Tenta outra vez."}
+  finally{if($("ep-go")){$("ep-go").disabled=false;$("ep-go").textContent="Gerar escada"}}};
+ epSetKind(EP.kind);epAvail();epTray()};
 const qcForm=()=>{const a=$("qc-a"),b=$("qc-b"),o=$("qc-out");
  const frase=()=>`Achas que precisas de ${a.value.trim()||a.placeholder}… mas ${b.value.trim()||b.placeholder}.`;
  const upd=()=>{o.innerHTML=`<small>A tua frase</small>«${esc(frase())}»`};
@@ -1279,7 +1455,7 @@ const VCHK=["A promessa da página é uma coisa que consegues mesmo entregar","O
 const fill2=id=>{
  if(id==="escada")$("eixos").innerHTML=EIXOS.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("");
  if(id==="escada-degrau"){const t=x=>x.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("");$("partes").innerHTML=t(PARTES);$("partes2").innerHTML=t(PARTES2)}
- if(id==="escada-monta")escForm();
+ if(id==="escada-monta")epInit();
  if(id==="escada-regra")qcForm();
  if(id==="vendas")$("vendas-check").innerHTML=VCHK.map(x=>`<li>${esc(x)}</li>`).join("");
  if(id==="paginas"){
