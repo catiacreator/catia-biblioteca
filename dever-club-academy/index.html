@@ -357,6 +357,22 @@ details.deg[open] summary{margin-bottom:6px}
 .ep-picks{display:flex;flex-wrap:wrap;gap:6px}.ep-picks span{background:var(--pinksoft);border-radius:99px;padding:5px 6px 5px 12px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
 .ep-picks small{font-weight:400;color:var(--muted)}.ep-picks button{border:0;background:transparent;font-size:17px;cursor:pointer;color:var(--rose);width:26px;height:26px}
 @media(max-width:640px){.ep-a{transform:rotate(90deg);width:100%;text-align:center}.ep-ball{max-width:180px;margin:0 auto}}
+.mm svg{min-width:0}@media(max-width:1100px){.mm svg{min-width:880px}}
+.mmlink path{stroke:var(--edge2);stroke-width:2;fill:none}
+.mmflow path{stroke:var(--rose);stroke-width:3.5;fill:none}
+.mmx path{stroke:var(--red);stroke-width:2;stroke-dasharray:6 6;fill:none}.mmx text{fill:var(--red);font-weight:600;font-size:13px}
+.mmc{fill:var(--red)}
+.mmcard rect{fill:var(--bg);stroke:var(--edge2);stroke-width:1.5}
+.mmcard .n0{fill:var(--muted)}.mmcard .n1{fill:var(--red)}.mmcard .n2{fill:var(--rose)}
+.mmcard .nn{fill:#fff;font-weight:700;font-size:16px}
+.mmcard .t{font-size:18px}
+.mmcard .lk{fill:var(--red);font-size:15px;font-weight:600;cursor:pointer}.mmcard a:hover .lk{text-decoration:underline}
+.mmcard .m{font-size:12.5px}
+.fichaest{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border-radius:var(--r);padding:20px 22px;margin:0 0 24px}
+.fichaest .sw{display:flex}.fichaest .sw span{width:40px;height:64px;border:1px solid var(--edge2)}.fichaest .sw span:first-child{border-radius:12px 0 0 12px}.fichaest .sw span:last-child{border-radius:0 12px 12px 0}
+.fichaest b{display:block;font-size:18px}.fichaest small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+@media(max-width:560px){.fichaest{grid-template-columns:minmax(0,1fr)}}
+.ep-how{margin:12px 0 0;padding-left:20px;font-size:15px}.ep-how li{margin:0 0 6px}
 .chk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:16px;padding:14px 16px;margin:0 0 8px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--rose);margin:2px 0 0}
 .chk b{display:block;font-size:15.5px}
@@ -397,7 +413,7 @@ table.mini th,table.mini td{padding:6px 8px}
   <div class="scrim" id="scrim"></div>
   <div class="content">
     <main id="main" tabindex="-1"><div class="wrap" id="view"><p>A carregar a aula…</p></div></main>
-    <footer class="foot">Viral Club Academy · mapa técnico para alunas · @catiacreator. Os ecrãs desenhados são ilustrações dos menus, não capturas reais; os nomes dos menus podem mudar ligeiramente.</footer>
+    <footer class="foot">Viral Club Academy · plataforma para alunas · @catiacreator. Os ecrãs desenhados são ilustrações dos menus, não capturas reais; os nomes dos menus podem mudar ligeiramente.</footer>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -406,11 +422,24 @@ table.mini th,table.mini td{padding:6px 8px}
 
 <template id="t-inicio">
 <div class="cover">
-  <span class="hello"><span class="live"></span>Dever · estrutura técnica</span>
-  <h1>Monta a tua <em>escola online</em>, do zero ao backoffice</h1>
-  <p class="sub">O Cloudflare guarda o domínio, a Vercel serve o site, o Supabase guarda as alunas e os vídeos, a Stripe recebe o dinheiro e o Resend envia os emails. Segue as aulas por ordem: cada uma usa o que montaste na anterior.</p>
-  <div class="resume"><span class="av">V</span><div class="rt"><small id="rsmall">Começa aqui</small><b id="rtitle">O percurso da compra</b></div><a class="btn primary" id="rbtn" href="#percurso">Continuar →</a></div>
+  <span class="hello"><span class="live"></span>Viral Club Academy · do zero</span>
+  <h1>Do produto à tua <em>escola online</em>, passo a passo</h1>
+  <p class="sub">Escolhes o teu público e o produto, crias o produto e a página de vendas com o Claude e, no fim, pões tudo no ar. Não precisas de saber nada de tecnologia: cada aula diz-te exatamente o que fazer.</p>
+  <div class="resume"><span class="av">V</span><div class="rt"><small id="rsmall">Começa aqui</small><b id="rtitle">O Claude do zero</b></div><a class="btn primary" id="rbtn" href="#claude">Continuar →</a></div>
 </div>
+<p class="label">O caminho, por esta ordem</p>
+<div class="svc">
+<a href="#claude"><span class="lg" style="background:var(--dim)">0</span><span><b>Começar</b><small>O Claude do zero e o mapa do percurso</small></span><span class="go">›</span></a>
+<a href="#escada"><span class="lg" style="background:var(--red)">1</span><span><b>Escada de público</b><small>Quem é o teu público e que produto criar</small></span><span class="go">›</span></a>
+<a href="#produto"><span class="lg" style="background:var(--rose)">2</span><span><b>Produto e estilo</b><small>O Claude cria o produto e a tua identidade visual</small></span><span class="go">›</span></a>
+<a href="#vendas"><span class="lg" style="background:var(--red)">3</span><span><b>Página de vendas</b><small>O texto e a página, prontos a pôr no ar</small></span><span class="go">›</span></a>
+<a href="#estrutura"><span class="lg" style="background:var(--rose)">4</span><span><b>Montagem técnica</b><small>Domínio, pagamentos, emails e área de alunas</small></span><span class="go">›</span></a>
+<a href="#paginas"><span class="lg" style="background:var(--red)">5</span><span><b>Usabilidade e gestão</b><small>Páginas esquecidas, backoffice e mensagens</small></span><span class="go">›</span></a>
+</div>
+<div class="btnrow"><a class="btn primary" href="#mapa">Ver o mapa numa página</a><a class="btn" href="#claude">Nunca usei o Claude</a></div>
+</template>
+<template id="t-estrutura">
+<p class="lead">Chegou a hora de pôr tudo no ar. <strong>Este é o mapa técnico da escola: cinco serviços que, juntos, recebem o pagamento, dão o acesso e enviam os emails.</strong> Se escolheste uma plataforma pronta (como a Hotmart), a skill montar-escola-online guia-te por esse caminho em vez deste.</p>
 <figure class="fig"><div class="sc">
 <svg class="sv" viewBox="0 0 1000 500" role="img" aria-label="Diagrama: a aluna abre o domínio no Cloudflare, que aponta para a Vercel; a Vercel lê o Supabase; a aluna paga na Stripe, que avisa a Vercel por webhook; a Vercel grava a compra no Supabase, que envia o email de entrada pelo Resend; o GitHub publica o código na Vercel.">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
@@ -444,15 +473,9 @@ table.mini th,table.mini td{padding:6px 8px}
 <div><b>1 percurso</b>Compra na Stripe → aviso ao site → registo no Supabase → email para entrar.</div>
 <div><b>Ordem certa</b>Domínio, base de dados, emails, pagamentos, site e, só no fim, o webhook e o teste.</div>
 </div>
-<p class="label">Os 4 módulos</p>
-<div class="svc">
-<a href="#percurso"><span class="lg" style="background:var(--red)">1</span><span><b>Estrutura técnica</b><small>Domínio, base de dados, emails, pagamentos e site</small></span><span class="go">›</span></a>
-<a href="#escada"><span class="lg" style="background:var(--rose)">2</span><span><b>Escada de público</b><small>O que cada degrau diz, acha e compra</small></span><span class="go">›</span></a>
-<a href="#vendas"><span class="lg" style="background:var(--dim)">3</span><span><b>Página de vendas</b><small>Em preparação</small></span><span class="go">›</span></a>
-<a href="#paginas"><span class="lg" style="background:var(--red)">4</span><span><b>Usabilidade e gestão</b><small>Páginas esquecidas, backoffice e mensagens</small></span><span class="go">›</span></a>
-</div>
-<div class="btnrow"><a class="btn primary" href="#percurso">Começar a aula 1 →</a><a class="btn" href="#chaves">Ver a tabela de chaves</a><a class="btn" href="#erros">Erros comuns</a></div>
+<div class="btnrow"><a class="btn primary" href="#percurso">Ver o percurso da compra →</a></div>
 </template>
+
 
 <template id="t-percurso">
 <p class="lead">Antes de mexer em qualquer painel, percebe o caminho que uma aluna faz desde que abre o site até ver a primeira aula. <strong>Tudo o que vais montar serve este percurso.</strong></p>
@@ -891,6 +914,105 @@ const { data } = await supabase.storage.from("videos")
 <div class="box bordo"><h3>Ordem de montagem resumida</h3><p>Domínio no Cloudflare → projeto e tabelas no Supabase → domínio verificado no Resend e SMTP no Supabase → produtos na Stripe → site na Vercel com as chaves → registos DNS → webhook → compra de teste → modo real.</p></div>
 </template>
 
+<!-- ================== COMEÇAR ================== -->
+<template id="t-claude">
+<p class="lead">O Claude é um assistente com quem falas por escrito, como numa conversa de WhatsApp. <strong>Nesta escola é ele que escreve o teu produto, a tua página e faz as configurações contigo.</strong> Tu só tens de saber estas 6 coisas.</p>
+<ol class="steps">
+<li><b>Criar a conta.</b> Abre <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> e entra com o teu email ou com o Google. Há uma app para telemóvel e para computador, mas o site chega. Algumas funções desta escola (skills e Claude no Chrome) podem pedir um plano pago: vê os planos em <a href="https://claude.ai/upgrade" target="_blank" rel="noopener">claude.ai/upgrade</a>.</li>
+<li><b>Começar uma conversa.</b> Carrega em «Nova conversa». Escreves na caixa de baixo e carregas em Enter ou na seta. Escreve como falarias com uma pessoa: não há palavras mágicas.</li>
+<li><b>Colar o que a plataforma copiou.</b> Quando um botão desta plataforma diz «copiado», vai à conversa, clica na caixa e carrega <code>Cmd + V</code> (Mac) ou <code>Ctrl + V</code> (Windows). No telemóvel, toca e segura na caixa e escolhe «Colar». Depois envia.</li>
+<li><b>Enviar imagens.</b> Carrega no clipe ou no «+» ao lado da caixa e escolhe a imagem, ou arrasta-a para a conversa. Serve para mostrares ao Claude o estilo de que gostas.</li>
+<li><b>Instalar uma skill.</b> Uma skill é um manual que ensina o Claude a fazer uma tarefa sempre da mesma forma. Recebes da Cátia um ficheiro <code>.zip</code>. No Claude, abre as Definições, procura «Skills» (pode estar em «Capacidades») e carrega o ficheiro. Liga o interruptor. Não precisas de abrir o .zip.</li>
+<li><b>Ligar o Claude ao Chrome</b> (só no Módulo 4). Instala a extensão Claude in Chrome a partir da Chrome Web Store e entra com a mesma conta. Assim o Claude consegue clicar nos sites por ti, enquanto tu vês.</li>
+</ol>
+<p class="label">As skills desta escola</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Quando usas</th><th>O que dizes ao Claude</th></tr></thead><tbody>
+<tr><td><b>criar-produto</b></td><td>Módulos 2 e 3</td><td>«Quero criar o meu produto» (ou colas a lista da tua escada)</td></tr>
+<tr><td><b>montar-escola-online</b></td><td>Módulo 4</td><td>«Monta a minha escola»</td></tr>
+</tbody></table></div>
+<div class="box bordo"><h3>Duas regras de segurança</h3><p>Nunca escrevas palavras-passe nem chaves secretas na conversa. Quando for preciso, o Claude abre o site certo e pede-te para colares tu lá. E lê sempre o que ele te mostra antes de dizer «sim».</p></div>
+<div class="box yellow"><h3>Se ficares perdida</h3><p>Escreve ao Claude exatamente isso: «Estou perdida. Em que passo estamos e o que faço agora?» Ele explica de novo, com calma.</p></div>
+<div class="btnrow"><a class="btn primary" href="#mapa">Ver o mapa do percurso →</a></div>
+</template>
+
+<template id="t-mapa">
+<p class="lead">Tudo o que vais fazer, numa página. <strong>Segue os números: cada passo usa o que fizeste no anterior.</strong> Toca numa aula para a abrir.</p>
+<figure class="fig mm"><div class="sc">
+<svg class="sv" viewBox="0 0 1200 780" role="img" aria-label="Mapa do percurso com seis passos à volta da tua escola online: 0 começar, 1 escada de público, 2 produto e estilo, 3 página de vendas, 4 montagem técnica, 5 usabilidade e gestão. A escada dá a promessa à página de vendas e o próximo degrau às mensagens.">
+<defs><marker id="mma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
+<g class="mmlink">
+<path d="M600 390L180 205"/><path d="M600 390L600 215"/><path d="M600 390L1020 205"/><path d="M600 390L1020 565"/><path d="M600 390L600 565"/><path d="M600 390L180 565"/>
+</g>
+<g class="mmflow">
+<path d="M330 120H442" marker-end="url(#mma)"/><path d="M750 120H862" marker-end="url(#mma)"/><path d="M1020 222V552" marker-end="url(#mma)"/><path d="M870 660H758" marker-end="url(#mma)"/><path d="M450 660H338" marker-end="url(#mma)"/>
+</g>
+<g class="mmx">
+<path d="M690 215C760 330 880 420 905 552" marker-end="url(#mma)"/><text x="808" y="330">promessa e ganchos</text>
+<path d="M520 215C430 330 300 420 262 552" marker-end="url(#mma)"/><text x="300" y="330">próximo degrau</text>
+</g>
+<ellipse class="mmc" cx="600" cy="390" rx="150" ry="70"/><text class="t w" x="600" y="384" text-anchor="middle" font-size="22">A tua escola online</text><text class="w" x="600" y="410" text-anchor="middle">6 passos, por esta ordem</text>
+<g class="mmcard"><rect x="30" y="40" width="300" height="180" rx="22"/><circle cx="68" cy="78" r="20" class="n0"/><text class="nn" x="68" y="84" text-anchor="middle">0</text><text class="t" x="100" y="84">Começar</text>
+<a href="#claude"><text class="lk" x="56" y="130">O Claude do zero ›</text></a><a href="#mapa"><text class="lk" x="56" y="162">Este mapa ›</text></a><text class="m" x="56" y="200">sai: conta pronta e skills instaladas</text></g>
+<g class="mmcard"><rect x="450" y="30" width="300" height="200" rx="22"/><circle cx="488" cy="68" r="20" class="n1"/><text class="nn" x="488" y="74" text-anchor="middle">1</text><text class="t" x="520" y="74">Escada de público</text>
+<a href="#escada"><text class="lk" x="476" y="112">O que é a escada ›</text></a><a href="#escada-degrau"><text class="lk" x="476" y="138">Anatomia de um degrau ›</text></a><a href="#escada-monta"><text class="lk" x="476" y="164">Monta a tua escada ›</text></a><a href="#escada-regra"><text class="lk" x="476" y="190">Vender sem atrito ›</text></a><text class="m" x="476" y="218">sai: o público e os produtos escolhidos</text></g>
+<g class="mmcard"><rect x="870" y="40" width="300" height="180" rx="22"/><circle cx="908" cy="78" r="20" class="n2"/><text class="nn" x="908" y="84" text-anchor="middle">2</text><text class="t" x="940" y="84">Produto e estilo</text>
+<a href="#produto"><text class="lk" x="896" y="130">Criar o produto ›</text></a><a href="#estilo"><text class="lk" x="896" y="162">O teu estilo visual ›</text></a><text class="m" x="896" y="200">sai: produto pronto e ficha de estilo</text></g>
+<g class="mmcard"><rect x="870" y="560" width="300" height="180" rx="22"/><circle cx="908" cy="598" r="20" class="n1"/><text class="nn" x="908" y="604" text-anchor="middle">3</text><text class="t" x="940" y="604">Página de vendas</text>
+<a href="#vendas"><text class="lk" x="896" y="650">Criar a página ›</text></a><text class="m" x="896" y="720">sai: a página com o teu estilo</text></g>
+<g class="mmcard"><rect x="450" y="560" width="300" height="200" rx="22"/><circle cx="488" cy="598" r="20" class="n2"/><text class="nn" x="488" y="604" text-anchor="middle">4</text><text class="t" x="520" y="604">Montagem técnica</text>
+<a href="#estrutura"><text class="lk" x="476" y="642">Como tudo se liga ›</text></a><a href="#contas"><text class="lk" x="476" y="668">Contas e serviços ›</text></a><a href="#testes"><text class="lk" x="476" y="694">Testar e lançar ›</text></a><a href="#chaves"><text class="lk" x="476" y="720">Chaves, erros e custos ›</text></a><text class="m" x="476" y="748">sai: a escola no ar, a vender</text></g>
+<g class="mmcard"><rect x="30" y="560" width="300" height="200" rx="22"/><circle cx="68" cy="598" r="20" class="n1"/><text class="nn" x="68" y="604" text-anchor="middle">5</text><text class="t" x="100" y="604">Usabilidade e gestão</text>
+<a href="#paginas"><text class="lk" x="56" y="642">Páginas esquecidas ›</text></a><a href="#backoffice"><text class="lk" x="56" y="668">Backoffice de alunas ›</text></a><a href="#mensagens"><text class="lk" x="56" y="694">Mensagens e avisos ›</text></a><a href="#usab-teste"><text class="lk" x="56" y="720">Teste com uma pessoa real ›</text></a><text class="m" x="56" y="748">sai: alunas que não se perdem</text></g>
+</svg></div><figcaption>Setas cheias: a ordem. Setas tracejadas: o que a escada dá a outros passos (a promessa e os ganchos vão para a página; o próximo degrau vai para as mensagens).</figcaption></figure>
+<p class="label">Em lista, para o telemóvel</p>
+<ol class="steps" id="mapa-lista" style="counter-reset:s -1"></ol>
+</template>
+
+<!-- ================== MÓDULO 2 · PRODUTO E ESTILO ================== -->
+<template id="t-produto">
+<p class="lead">Já escolheste os produtos na tua escada. <strong>Agora o Claude cria o produto contigo, numa conversa.</strong> Tu respondes às perguntas dele e aprovas. Ele escreve.</p>
+<p class="label">Faz assim</p>
+<ol class="steps">
+<li><b>Confirma que tens a skill criar-produto instalada.</b> Se não tens, vê o passo 5 de <a href="#claude">O Claude do zero</a>.</li>
+<li><b>Vai à aula <a href="#escada-monta">Monta a tua escada</a></b>, junta os produtos que queres criar e carrega em «Levar para o Claude».</li>
+<li><b>Abre o Claude numa conversa nova</b>, cola (<code>Cmd + V</code> ou <code>Ctrl + V</code>) e envia.</li>
+<li><b>Responde às perguntas.</b> O Claude pergunta-te poucas coisas de cada vez: o formato, o que já tens gravado, quanto tempo tens, o preço que pensaste.</li>
+<li><b>Aprova ou pede mudanças</b> como falarias com uma pessoa: «a aula 3 está longa, divide em duas», «quero um preço mais baixo».</li>
+</ol>
+<div class="btnrow"><a class="btn primary" href="#escada-monta">Ir buscar os meus produtos</a><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude ↗</a></div>
+<p class="label">O que recebes no fim</p>
+<div class="errs">
+<div class="erro"><b>Nome e promessa</b><p>3 nomes à escolha e a promessa numa frase, na língua do teu público.</p></div>
+<div class="erro"><b>O que a pessoa recebe</b><p>A estrutura completa: módulos e aulas, ou as partes do guia, ou as sessões da mentoria.</p></div>
+<div class="erro"><b>Preço e formato</b><p>Uma sugestão de preço com a razão, a duração e o formato.</p></div>
+<div class="erro"><b>Os conteúdos</b><p>O guião de cada aula, o texto do ebook ou os modelos, para gravares ou publicares.</p></div>
+</div>
+<div class="box yellow"><h3>Ainda não fizeste a escada?</h3><p>Podes dizer só «quero criar um produto» ao Claude. A skill faz-te as perguntas da escada primeiro. Mas o resultado é melhor se vieres da aula da escada.</p></div>
+<div class="box bordo"><h3>O que o Claude nunca inventa</h3><p>Testemunhos, números de alunas, resultados ou certificados. Onde faltar uma prova tua, escreve «A confirmar» para lá pores a verdadeira.</p></div>
+<div class="btnrow"><a class="btn primary" href="#estilo">A seguir: o teu estilo visual →</a></div>
+</template>
+
+<template id="t-estilo">
+<p class="lead">Antes da página, o Claude precisa de saber como é a tua marca. <strong>Não precisas de saber nomes de cores nem de fontes: mostra-lhe imagens e diz o que sentes.</strong></p>
+<p class="label">Prepara isto antes (marca o que já tens)</p>
+<div id="est-list"></div>
+<p class="label">Na conversa</p>
+<ol class="steps">
+<li>Na mesma conversa do produto, escreve: <b>«Agora vamos definir o meu estilo visual.»</b></li>
+<li>Carrega no clipe e envia as imagens: logótipo, prints de páginas e perfis de que gostas, fotos tuas.</li>
+<li>Diz em palavras o que queres e o que não queres. Exemplo: «calmo e elegante, tons de rosa-velho e bege, nada de néon».</li>
+<li>O Claude devolve a tua <b>ficha de estilo</b>: cores com os códigos, duas fontes, o aspeto dos botões e um exemplo. Aprovas ou pedes ajustes.</li>
+<li>Não sabes por onde começar? Diz «escolhe tu» e ele propõe 3 estilos para escolheres.</li>
+</ol>
+<p class="label">Exemplo de ficha de estilo</p>
+<div class="fichaest">
+<div class="sw"><span style="background:#6A2FD6"></span><span style="background:#E0418F"></span><span style="background:#F1E6FF"></span><span style="background:#1A1028"></span><span style="background:#FFFFFF"></span></div>
+<div class="fx"><b>Títulos: Montserrat, 500</b><small>Texto: Montserrat, 400 · botões redondos · muito espaço em branco</small><small>Palavras: próxima, clara, confiante · Não quero: néon, letras finas, fundo escuro</small></div>
+</div>
+<div class="box yellow"><h3>Guarda a ficha</h3><p>Copia a ficha para as tuas notas. Serve para a página de vendas, para a área de alunas e para os teus posts. Se mudares de ideias, é só pedires ao Claude uma ficha nova.</p></div>
+<div class="btnrow"><a class="btn primary" href="#vendas">A seguir: a página de vendas →</a></div>
+</template>
+
 <!-- ================== MÓDULO 2 · ESCADA ================== -->
 <template id="t-escada">
 <p class="lead">A escada não é uma lista de produtos por preço. <strong>É o teu público dividido em 5 degraus, do mais cru ao mais avançado.</strong> Em cada degrau a pessoa diz coisas diferentes, acha que o problema é outro e compra coisas diferentes.</p>
@@ -957,7 +1079,7 @@ const { data } = await supabase.storage.from("videos")
 </template>
 
 <template id="t-escada-monta">
-<p class="lead">Esta é a ferramenta da escada. <strong>Escreve o nicho e o público: a IA divide esse público em 5 degraus e mostra o que cada um diz, acha e compra.</strong> Em cada degrau, toca num produto para ver a promessa e junta os que queres criar. No fim, copia o pedido e cola-o numa conversa com o Claude.</p>
+<p class="lead">Esta é a ferramenta da escada. <strong>Escreve o nicho e o público: a IA divide esse público em 5 degraus e mostra o que cada um diz, acha e compra.</strong> Em cada degrau, toca num produto para ver a promessa e junta os que queres criar. No fim, carrega em «Levar para o Claude» e segue os 4 passos que aparecem.</p>
 <div class="ep">
 <form class="ep-gen" id="ep-form" autocomplete="off">
  <div class="ep-kind" role="group" aria-label="Tipo de escada"><button type="button" data-k="venda" aria-pressed="true">Escada de venda</button><button type="button" data-k="conteudo" aria-pressed="false">Escada de conteúdo</button></div>
@@ -973,7 +1095,7 @@ const { data } = await supabase.storage.from("videos")
   <button type="button" data-n="Cabeleireira" data-p="Noivas que vão casar no próximo ano">Cabeleireira, noivas</button>
   <button type="button" data-n="Criadora de conteúdo" data-p="Pessoas que querem crescer no Instagram e ganhar dinheiro com conteúdo">Instagram</button>
  </div>
- <div class="btnrow" style="margin:16px 0 0"><button class="btn primary" type="submit" id="ep-go">Gerar escada</button><button class="btn" type="button" id="ep-manual">Copiar pedido ao Claude</button></div>
+ <div class="btnrow" style="margin:16px 0 0"><button class="btn primary" type="submit" id="ep-go">Gerar escada</button></div>
  <p class="ep-msg" id="ep-msg" aria-live="polite"></p>
 </form>
 <div id="ep-out" hidden>
@@ -1023,14 +1145,26 @@ const { data } = await supabase.storage.from("videos")
 <div class="erro" style="border-left-color:var(--red)"><b>O de cima dá vendas</b><p>Menos gente, mas mais perto de comprar. Mistura os dois todas as semanas.</p></div>
 </div>
 <div class="box bordo"><h3>Teste do gancho</h3><p>Lê o gancho e pergunta: «a pessoa deste degrau reconhece-se em 2 segundos?» Se for preciso explicar, não para o dedo.</p></div>
-<div class="btnrow"><a class="btn primary" href="#vendas">Seguir para a página de vendas →</a></div>
+<div class="btnrow"><a class="btn primary" href="#produto">A seguir: criar o produto →</a></div>
 </template>
 
 <!-- ================== MÓDULO 3 · PÁGINA DE VENDAS ================== -->
 <template id="t-vendas">
-<div class="box yellow"><h3>Em preparação</h3><p>Este módulo vai ter a estrutura da página de vendas, secção a secção, com o que escrever em cada uma e um pedido ao Claude para a montar com a tua marca.</p></div>
-<p class="label">Enquanto não chega: antes de pôr qualquer página à venda</p>
+<p class="lead">A página de vendas é feita pelo Claude, com o teu produto e o teu estilo. <strong>Tu revês o texto e vês a página pronta antes de ir para o ar.</strong></p>
+<p class="label">Faz assim</p>
+<ol class="steps">
+<li>Na mesma conversa do produto e do estilo, escreve: <b>«Agora cria a página de vendas.»</b></li>
+<li>O Claude pergunta-te o que só tu sabes: a tua história curta, provas reais (prints, testemunhos com autorização), garantia e o link de pagamento, se já o tiveres.</li>
+<li>Ele escreve o texto secção a secção e pergunta se está bem. Muda o que quiseres.</li>
+<li>No fim, mostra-te a página desenhada com a tua ficha de estilo. Vê-a também no telemóvel.</li>
+<li>Guarda o ficheiro da página. No Módulo 4 pões a página no ar, na tua plataforma ou no teu site.</li>
+</ol>
+<p class="label">As partes da página</p>
+<ol class="steps" id="vendas-sec"></ol>
+<div class="box yellow"><h3>A estrutura detalhada vem a caminho</h3><p>Esta aula vai ganhar a estrutura completa, secção a secção, com exemplos. As partes acima já te dão a ordem certa.</p></div>
+<p class="label">Antes de pôr a página à venda</p>
 <ul class="ticks" id="vendas-check"></ul>
+<div class="btnrow"><a class="btn primary" href="#estrutura">A seguir: a montagem técnica →</a></div>
 </template>
 
 <!-- ================== MÓDULO 4 · USABILIDADE E GESTÃO ================== -->
@@ -1144,7 +1278,17 @@ insert into public.admins (user_id)
 <script>
 {
 const LESSONS=[
- {id:"inicio",g:"m1a",ic:"◆",t:"Visão geral",d:"O mapa completo da escola"},
+ {id:"inicio",g:"c0",ic:"◆",t:"Início",d:"O caminho todo, por ordem"},
+ {id:"claude",g:"c0",ic:"C",t:"O Claude do zero",d:"Conta, conversa, colar, skills"},
+ {id:"mapa",g:"c0",ic:"✦",t:"Mapa do percurso",d:"Tudo numa página, ligado"},
+ {id:"escada",g:"m2",ic:"A",t:"O que é a escada",d:"O teu público em 5 degraus"},
+ {id:"escada-degrau",g:"m2",ic:"B",t:"Anatomia de um degrau",d:"Acha vs real, ponto cego, compra"},
+ {id:"escada-monta",g:"m2",ic:"C",t:"Monta a tua escada",d:"A ferramenta: gera e escolhe produtos"},
+ {id:"escada-regra",g:"m2",ic:"D",t:"Vender sem atrito",d:"Promessa, quebra de crença, gancho"},
+ {id:"produto",g:"m2p",ic:"P",t:"Criar o produto",d:"Com a skill criar-produto"},
+ {id:"estilo",g:"m2p",ic:"E",t:"O teu estilo visual",d:"Cores, fontes e imagens"},
+ {id:"vendas",g:"m3",ic:"PV",t:"Criar a página",d:"Texto e página com o teu estilo"},
+ {id:"estrutura",g:"m1a",ic:"◆",t:"Como tudo se liga",d:"O mapa técnico da escola"},
  {id:"percurso",g:"m1a",ic:"→",t:"Percurso da compra",d:"Da página ao primeiro vídeo"},
  {id:"contas",g:"m1a",ic:"✓",t:"Contas a criar",d:"6 serviços e o caderno de chaves"},
  {id:"cloudflare",g:"m1b",ic:"1",t:"Cloudflare",d:"Domínio, DNS e email · 20 min"},
@@ -1158,11 +1302,6 @@ const LESSONS=[
  {id:"chaves",g:"m1c",ic:"#",t:"Tabela de chaves",d:"Onde se tira e onde se cola"},
  {id:"erros",g:"m1c",ic:"!",t:"Erros comuns",d:"11 problemas e a solução"},
  {id:"custos",g:"m1c",ic:"€",t:"Custos por mês",d:"Quanto custa manter a escola"},
- {id:"escada",g:"m2",ic:"A",t:"O que é a escada",d:"O teu público em 5 degraus"},
- {id:"escada-degrau",g:"m2",ic:"B",t:"Anatomia de um degrau",d:"Acha vs real, ponto cego, compra"},
- {id:"escada-monta",g:"m2",ic:"C",t:"Monta a tua escada",d:"A ferramenta: gera e escolhe produtos"},
- {id:"escada-regra",g:"m2",ic:"D",t:"Vender sem atrito",d:"Promessa, quebra de crença, gancho"},
- {id:"vendas",g:"m3",ic:"PV",t:"Estrutura da página",d:"Em preparação",soon:true},
  {id:"paginas",g:"m4",ic:"P",t:"Páginas esquecidas",d:"Registo, senha, faturas, RGPD…"},
  {id:"backoffice",g:"m4",ic:"BO",t:"Backoffice de alunas",d:"Gerir, ajudar e dar acesso"},
  {id:"mensagens",g:"m4",ic:"✉",t:"Mensagens e avisos",d:"Emails automáticos e em massa"},
@@ -1183,7 +1322,7 @@ $("temabtn").addEventListener("click",()=>{tema=tema==="escuro"?"claro":"escuro"
 
 /* menu */
 const groups=[...new Set(LESSONS.map(l=>l.g))];
-const gname={m1a:"Módulo 1 · Começar",m1b:"Módulo 1 · Montagem",m1c:"Módulo 1 · Consulta",m2:"Módulo 2 · Escada de público",m3:"Módulo 3 · Página de vendas",m4:"Módulo 4 · Usabilidade e gestão"};
+const gname={c0:"Começar",m2:"Módulo 1 · Escada de público",m2p:"Módulo 2 · Produto e estilo",m3:"Módulo 3 · Página de vendas",m1a:"Módulo 4 · Montagem técnica",m1b:"Módulo 4 · Passo a passo",m1c:"Módulo 4 · Consulta",m4:"Módulo 5 · Usabilidade e gestão"};
 const drawNav=cur=>{$("navbody").innerHTML=groups.map(g=>`<p class="nav-g">${gname[g]}</p><ul class="navlist">${LESSONS.filter(l=>l.g===g).map(l=>`<li><a href="#${l.id}" class="${feito.includes(l.id)?"done":""}" ${l.id===cur?'aria-current="page"':""}><span class="ic">${feito.includes(l.id)?"✓":esc(l.ic)}</span><span class="tx"><b>${esc(l.t)}${l.soon?'<span class="lock">em breve</span>':""}</b><small>${esc(l.d)}</small></span><span class="arr">›</span></a></li>`).join("")}</ul>`).join("");
  const pct=Math.round(feito.length/LESSONS.length*100);
  $("gbar").style.width=pct+"%";$("gbarwrap").setAttribute("aria-valuenow",pct);$("gtxt").textContent=pct+"% concluído";$("railpct").textContent=pct+"%";$("gcount").textContent=feito.length+" de "+LESSONS.length+" aulas"};
@@ -1290,7 +1429,7 @@ Responde SÓ com JSON válido neste formato:
 "padrao":{"titulo":"O padrão de ...","fases":[["\\"frase curta\\"","degraus a que se aplica"],["...","..."],["...","..."]],"fora":["4 coisas que acha que quer ver"],"dentro":["4 coisas que a fazem parar e ver de verdade"],"alerta":"cuidado ético, legal ou de comunicação no conteúdo deste nicho, ou string vazia"}}`}
 function epAvail(){const go=$("ep-go"),msg=$("ep-msg");if(!go)return;
  if(SAMPLE){go.disabled=false;if(msg.dataset.off){msg.textContent="";delete msg.dataset.off}}
- else if(sampleTried){go.disabled=true;msg.className="ep-msg err";msg.dataset.off=1;msg.textContent="A geração com IA só funciona com a plataforma aberta no claude.ai. Fora daí, usa «Copiar pedido ao Claude» e cola-o numa conversa."}}
+ else if(sampleTried){go.disabled=true;msg.className="ep-msg err";msg.dataset.off=1;msg.textContent="Para gerar a escada, abre esta plataforma dentro do claude.ai (com a tua conta). Fora daí, este botão não funciona."}}
 function epSetKind(k){EP.kind=k;document.querySelectorAll(".ep-kind button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("ep-gt").textContent=epKT[k];epSave();
  const ok=EP.mode&&EP.D[EP.mode]&&EP.D[EP.mode].kind===k;$("ep-out").hidden=!ok;if(ok)epMode(EP.mode)}
 function epTabs(){const ks=Object.keys(EP.D),el=$("ep-tabs"),D=EP.D[EP.mode];
@@ -1316,7 +1455,7 @@ function epShow(i){const D=EP.D[EP.mode],T=D.T,L=T.length;EP.cur=((i%L)+L)%L;epS
  <p class="vsh" style="margin-top:18px">Temas que vê</p><div class="chips">${t.temas.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
  <p class="vsh">Formatos que funcionam</p><div class="chips">${t.formatos.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
  <p class="note"><b>Passa à frente:</b> ${esc(t.ignora)}</p><div class="blind"><b>Chamada para ação deste degrau:</b> ${esc(t.cta)}</div>
- <div class="btnrow" style="margin:16px 0 0"><button class="btn" type="button" id="ep-cc">Copiar o conteúdo deste degrau</button></div>`
+ `
  :`<p class="vsh" style="margin-top:20px">Compra sem atrito</p><p class="note" style="margin:0 0 8px">Toca num produto para ver a promessa e o que a pessoa recebe. Usa «+ Juntar» para o pores na lista de produtos a criar.</p>
  <div class="ep-prods">${t.buy.map((b,k)=>`<div class="ep-prod"><button type="button" class="ep-pb" data-b="${k}" aria-expanded="false">${esc(b)}</button><button type="button" class="ep-add${epPicked(c,b)?" on":""}" data-b="${k}">${epPicked(c,b)?"✓ Na lista":"+ Juntar"}</button></div>`).join("")}</div>
  <div id="ep-pdet" aria-live="polite"></div><p class="note"><b>Atrito alto:</b> ${esc(t.atr)}</p>`}`;
@@ -1352,32 +1491,22 @@ function epPadrao(){const p=EP.D[EP.mode].padrao;
  ${p.alerta?`<div class="box yellow"><p><b>Atenção com este público:</b> ${esc(p.alerta)}</p></div>`:""}`}
 function epMode(m){EP.mode=m;epSave();const D=EP.D[m];$("ep-out").hidden=false;epTabs();$("ep-lead").textContent=D.lead;$("ep-eixo").innerHTML=`<b>Degraus medidos por:</b> ${esc(D.eixo)}`;epStairs();epPadrao();epShow(Math.min(EP.cur,D.T.length-1))}
 function epPedido(){const by={};for(const p of EP.picks){const D=EP.D[p.m];if(!D)continue;(by[p.m]=by[p.m]||{D,items:[]}).items.push(p)}
- return`Quero criar estes produtos para o meu negócio. Para cada um, cria:
-1. Nome (3 opções) e a promessa numa frase, na língua do que o cliente ACHA que precisa.
-2. O que a pessoa recebe, a resolver o que ela precisa DE VERDADE: estrutura completa (módulos e aulas, ou entregáveis), com o objetivo de cada parte.
-3. Formato, duração e preço em euros, com a razão.
-4. Os textos: página de vendas (com «A confirmar» onde faltem provas; não inventes testemunhos nem números), email de boas-vindas e a mensagem automática de DM.
-5. O próximo degrau: o que oferecer a quem terminar este produto.
-${EPVOZ}
-Se tiveres a skill montar-escola-online, usa-a depois para montar e pôr à venda.
-Faz-me no máximo 3 perguntas antes de começares.
+ return`Usa a skill criar-produto. Quero criar estes produtos da minha escada de público. Começa pelo primeiro e faz-me poucas perguntas de cada vez.
 
 `+Object.values(by).map(({D,items})=>`Nicho: ${D.nicho}\nPúblico: ${D.pub}\nCritério dos degraus: ${D.eixo}\n\n`+items.map(p=>{const t=D.T[p.i],x=EP.PC[epKey(p.m,p.i,p.name)];
  return`PRODUTO: ${p.name}\nDegrau ${p.i+1}: ${t.h}\nO que o cliente diz: «${t.say}»\nO que acha: ${t.acha.map(a=>a.join(": ")).join(" / ")}\nO que é de verdade: ${t.real.map(a=>a.join(": ")).join(" / ")}\nPonto cego: ${t.nao}`+(x?`\nSugestão inicial: «${x.promessa}» · ${x.formato||""} · ${x.preco||""}\nRecebe: ${(x.entregavel||[]).join("; ")}`:"")}).join("\n\n")).join("\n\n")}
 function epTray(){const el=$("ep-tray");if(!el)return;
  if(!EP.picks.length){el.hidden=true;return}el.hidden=false;
  el.innerHTML=`<p class="vsh">Produtos a criar (${EP.picks.length})</p><div class="ep-picks">${EP.picks.map((p,k)=>`<span>${esc(p.name)}<small> · degrau ${p.i+1}</small><button type="button" data-k="${k}" aria-label="Tirar">×</button></span>`).join("")}</div>
- <div class="btnrow" style="margin:12px 0 0"><button class="btn primary" type="button" id="ep-send">Copiar pedido ao Claude para criar estes produtos</button><button class="btn" type="button" id="ep-clear">Limpar a lista</button></div>
- <p class="note" style="margin:8px 0 0">Cola o pedido numa conversa nova com o Claude. Ele cria a estrutura, a promessa, o preço e os textos de cada produto.</p>`;
+ <div class="btnrow" style="margin:12px 0 0"><button class="btn primary" type="button" id="ep-send">Levar para o Claude</button><button class="btn" type="button" id="ep-clear">Limpar a lista</button></div>
+ <ol class="ep-how" id="ep-how" hidden><li>Já copiámos a tua lista.</li><li><a href="https://claude.ai/new" target="_blank" rel="noopener">Abre o Claude numa conversa nova ↗</a></li><li>Clica na caixa de escrever e cola: <code>Cmd + V</code> no Mac, <code>Ctrl + V</code> no Windows.</li><li>Envia. O Claude, com a skill criar-produto, cria cada produto contigo.</li></ol>`;
  el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{EP.picks.splice(+b.dataset.k,1);epSave();epTray();if(EP.mode&&EP.D[EP.mode]&&EP.D[EP.mode].kind==="venda")epShow(EP.cur)});
- $("ep-send").onclick=()=>cp(epPedido(),"Pedido copiado: cola numa conversa com o Claude");
+ $("ep-send").onclick=()=>{cp(epPedido(),"Lista copiada");$("ep-how").hidden=false};
  $("ep-clear").onclick=()=>{EP.picks=[];epSave();epTray();if(EP.mode&&EP.D[EP.mode]&&EP.D[EP.mode].kind==="venda")epShow(EP.cur)}}
 const epInit=()=>{
  document.querySelectorAll(".ep-kind button").forEach(b=>b.onclick=()=>epSetKind(b.dataset.k));
  document.querySelector(".ep-ex").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("ep-nicho").value=b.dataset.n;$("ep-pub").value=b.dataset.p};
  const D0=EP.mode&&EP.D[EP.mode];if(D0){$("ep-nicho").value=D0.nicho;$("ep-pub").value=Object.values(EP.D)[0].pub;const v=Object.values(EP.D);if(v[1])$("ep-pub2").value=v[1].pub}
- $("ep-manual").onclick=()=>{const n=$("ep-nicho").value.trim(),p=$("ep-pub").value.trim();if(!n||!p){$("ep-msg").className="ep-msg err";$("ep-msg").textContent="Escreve primeiro o nicho e o público.";return}
-  cp(epPrompt(n,p,EP.kind).replace(/Responde SÓ com JSON[\s\S]*$/,"Mostra os 5 degraus em blocos, com títulos claros, e no fim o padrão."),"Pedido copiado: cola numa conversa com o Claude")};
  $("ep-form").onsubmit=async e=>{e.preventDefault();if(!SAMPLE)return;
   const nicho=$("ep-nicho").value.trim(),p1=$("ep-pub").value.trim(),p2=$("ep-pub2").value.trim();if(!nicho||!p1)return;
   const go=$("ep-go"),msg=$("ep-msg");go.disabled=true;go.textContent="A montar…";msg.className="ep-msg";msg.textContent=p2?"A montar as duas escadas, demora uns 40 segundos.":"A montar a escada, demora uns 30 segundos.";
@@ -1451,12 +1580,19 @@ const MSG=[
  ["Novidades e lançamentos","Quando decides","Email em massa","Resend Broadcasts"],
  ["Aula nova / live","Quando publicas","Aviso na plataforma","Tabela avisos"]];
 const UT=["Comprou no telemóvel sem pedir ajuda","Percebeu o que fazer na página de obrigada","Encontrou o email (e reparou se foi para o spam)","Entrou à primeira com o link","Encontrou a primeira aula em menos de 10 segundos","O vídeo deu no telemóvel, com som e em ecrã inteiro","Marcou a aula como concluída e encontrou a seguinte","Saiu e voltou a entrar sozinha","Sabia onde pedir ajuda","Encontrou a fatura"];
+const EST=[["Logótipo","Se tiveres. Se não, o Claude escreve o nome com a fonte certa."],["3 a 5 imagens de referência","Prints de páginas, perfis ou marcas de que gostas do aspeto."],["Fotos tuas","Para a página de vendas: de cara, a trabalhar, com boa luz."],["Cores","Se souberes: códigos (#…) ou em palavras, como «rosa-velho e bege»."],["Fontes","Se já usas alguma no Canva ou no site. Se não, ele escolhe."],["3 palavras do teu estilo","Por exemplo: calma, elegante, direta."],["O que NÃO queres","Cores, letras ou estilos que não têm nada a ver contigo."]];
+const VSEC=[["Topo:","a promessa numa frase, para quem é e o botão."],["O problema:","o que a pessoa diz e sente, com as palavras dela."],["A virada:","o que ela acha que é o problema e o que é de verdade."],["A solução:","o teu produto e o resultado."],["O que recebe:","módulos, aulas, bónus, formato e acesso."],["Provas:","só reais: testemunhos, prints, números, com autorização."],["Sobre ti:","porque és tu a pessoa certa para a ajudar."],["Preço e botão:","o valor, as formas de pagamento e a garantia."],["Perguntas frequentes:","as dúvidas que te fazem no direct."],["Fecho:","a promessa outra vez e o botão final."]];
 const VCHK=["A promessa da página é uma coisa que consegues mesmo entregar","Os testemunhos e números são reais e tens autorização","O botão leva ao link de pagamento verdadeiro","Fizeste uma compra de teste do início ao fim","Termos, devoluções, privacidade e Livro de Reclamações estão no rodapé","A página foi vista no telemóvel"];
 const fill2=id=>{
  if(id==="escada")$("eixos").innerHTML=EIXOS.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("");
  if(id==="escada-degrau"){const t=x=>x.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("");$("partes").innerHTML=t(PARTES);$("partes2").innerHTML=t(PARTES2)}
  if(id==="escada-monta")epInit();
  if(id==="escada-regra")qcForm();
+ if(id==="mapa")$("mapa-lista").innerHTML=[["c0","Começar","Conta no Claude e skills instaladas."],["m2","Escada de público","Sabes quem é o teu público e escolhes os produtos."],["m2p","Produto e estilo","O Claude cria o produto e a tua ficha de estilo."],["m3","Página de vendas","A página escrita e desenhada com o teu estilo."],["m1a","Montagem técnica","Domínio, pagamentos, emails e acesso a funcionar."],["m4","Usabilidade e gestão","As alunas não se perdem e tu geres tudo num painel."]].map(([g,t,s])=>{const ls=LESSONS.filter(l=>l.g===g||(g==="m1a"&&(l.g==="m1b"||l.g==="m1c")));return`<li><b>${esc(t)}</b><br><span class="note">${esc(s)}</span><br>${ls.map(l=>`<a href="#${l.id}">${esc(l.t)}</a>`).join(" · ")}</li>`}).join("");
+ if(id==="estilo"){const EK="vca-estilo";let ok=[];try{ok=JSON.parse(localStorage.getItem(EK)||"[]")}catch(e){}
+  $("est-list").innerHTML=EST.map(([t,d])=>`<label class="chk"><input type="checkbox" data-p="${esc(t)}" ${ok.includes(t)?"checked":""}><span><b>${esc(t)}</b><small>${esc(d)}</small></span></label>`).join("");
+  for(const c of $("est-list").querySelectorAll("input"))c.addEventListener("change",()=>{ok=c.checked?[...ok,c.dataset.p]:ok.filter(x=>x!==c.dataset.p);try{localStorage.setItem(EK,JSON.stringify(ok))}catch(e){}})}
+ if(id==="vendas")$("vendas-sec").innerHTML=VSEC.map(([t,d])=>`<li><b>${esc(t)}</b> ${esc(d)}</li>`).join("");
  if(id==="vendas")$("vendas-check").innerHTML=VCHK.map(x=>`<li>${esc(x)}</li>`).join("");
  if(id==="paginas"){
   const all=PG.flatMap(s=>s[1].map(x=>x[0]));
@@ -1475,7 +1611,7 @@ const show=()=>{
  const i=Math.max(0,LESSONS.findIndex(l=>l.id===id));const L=LESSONS[i];
  const tpl=$("t-"+L.id);
  const prev=LESSONS[i-1],next=LESSONS[i+1];
- const head=L.id==="inicio"?"":`<div class="band"><div class="bandtop"><b>${L.g==="m1b"?"Módulo 1 · Aula "+esc(L.ic):esc(gname[L.g])}</b><span>Viral Club Academy</span></div><h1>${esc(L.t)}</h1><span class="meta">${esc(L.d)}</span></div>`;
+ const head=L.id==="inicio"?"":`<div class="band"><div class="bandtop"><b>${L.g==="m1b"?"Módulo 4 · Passo "+esc(L.ic):esc(gname[L.g])}</b><span>Viral Club Academy</span></div><h1>${esc(L.t)}</h1><span class="meta">${esc(L.d)}</span></div>`;
  const fim=`<div class="finish"><p>${feito.includes(L.id)?"Já marcaste esta aula como concluída.":"Fizeste tudo desta aula? Marca-a para a barra de progresso avançar."}</p><button type="button" class="btn ${feito.includes(L.id)?"ok":"pink"}" id="feito">${feito.includes(L.id)?"✓ Concluída":"Marcar como concluída"}</button></div>
  <nav class="pager" aria-label="Aula anterior e seguinte">${prev?`<a class="pg" href="#${prev.id}"><span class="rb">←</span><span><small>Anterior</small>${esc(prev.t)}</span></a>`:"<span></span>"}${next?`<a class="pg next" href="#${next.id}"><span><small>Seguinte</small>${esc(next.t)}</span><span class="rb">→</span></a>`:""}</nav>`;
  const v=$("view");v.innerHTML=head;v.appendChild(tpl.content.cloneNode(true));v.insertAdjacentHTML("beforeend",fim);

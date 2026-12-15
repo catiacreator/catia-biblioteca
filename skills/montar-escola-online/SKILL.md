@@ -67,7 +67,7 @@ Para cada camada (domínio, pagamentos, área de alunos, emails de acesso, email
 
 ## 4 · Fase 3 · Montar o produto
 
-Segue `referencias/produto.md`: escada de público (5 degraus), a oferta (promessa, o que recebe, formato, preço), a estrutura (módulos e aulas, ou entregáveis) e os textos da página de vendas e dos emails. Entrega tudo num documento e pede aprovação antes da fase 4: o que for configurado depois usa estes nomes, preços e textos.
+Se a skill `criar-produto` estiver instalada, usa-a: cria o produto, a ficha de estilo e a página de vendas. Se a pessoa já a usou, pede-lhe a ficha do produto e a página e passa à fase 4. Sem essa skill, segue `referencias/produto.md`. Seja como for, pede aprovação antes da fase 4: o que for configurado depois usa estes nomes, preços e textos.
 
 ## 5 · Fase 4 · Montagem técnica
 
