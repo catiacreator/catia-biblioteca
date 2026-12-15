@@ -52,15 +52,15 @@ Guarda tudo numa **Ficha do produto** (secção «Ficheiro de trabalho»).
 
 ## Parte 2 · O estilo visual
 
-Segue `referencias/estilo.md`. Em resumo: pede imagens (logótipo, 3 a 5 referências, fotos dela) e 3 palavras do estilo; descreve o que vês nas imagens e confirma; devolve a **Ficha de estilo** (5 cores com códigos e para que serve cada uma, 2 fontes do Google Fonts, botões, cantos, espaço, tom das fotos, o que evitar) e uma pequena amostra visual. Se ela disser «escolhe tu», propõe 3 estilos com nome e amostra e deixa-a escolher.
+Segue `referencias/estilo.md`. Em resumo: pede imagens (logótipo, 3 a 5 referências, fotos dela) e 3 palavras do estilo; descreve o que vês nas imagens e confirma; devolve a **Ficha de estilo** (5 cores com códigos e para que serve cada uma, 2 fontes do Google Fonts, botões, cantos, espaço, tom das fotos, o que evitar) e uma pequena amostra visual. Se ela disser «escolhe tu», propõe 3 estilos com nome e amostra e deixa-a escolher. Se ela colar o «kit de marca» da plataforma, confirma-o e mostra a amostra sem repetir perguntas. Se não tiver logótipo, propõe 3 em SVG.
 
 ## Parte 3 · A página de vendas
 
-Segue `referencias/pagina-vendas.md`. Em resumo: pergunta o que só ela sabe (história curta, provas reais, garantia, link de pagamento ou «ainda não tenho», fotos), escreve o texto secção a secção e mostra-o para aprovar, e depois desenha a página num só ficheiro HTML com a Ficha de estilo. Mostra-a e pede-lhe para a ver no telemóvel. Ajusta até ela aprovar.
+Segue `referencias/pagina-vendas.md`. Em resumo: pergunta o que só ela sabe (história curta, provas reais, garantia, link de pagamento ou «ainda não tenho», fotos), escreve o texto pelos 13 blocos da estrutura da Cátia (se ela colar o texto da plataforma, parte dele) e mostra-o para aprovar, e depois desenha a página num só ficheiro HTML com a Ficha de estilo. Mostra-a e pede-lhe para a ver no telemóvel. Ajusta até ela aprovar.
 
 No fim, diz-lhe:
 - onde está o ficheiro da página e como o guardar;
-- que no Módulo 4 da plataforma a página vai para o ar (com a skill `montar-escola-online`, que trata do domínio, do pagamento e do acesso);
+- que no Módulo 5 da plataforma a página vai para o ar (com a skill `montar-escola-online`, que trata do domínio, do pagamento e do acesso);
 - o que ainda está «A confirmar».
 
 ## Ficheiro de trabalho
