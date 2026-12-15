@@ -1,138 +1,117 @@
 ---
 name: montar-escola-online
-description: Monta, com a aluna ao lado, toda a estrutura técnica de uma escola online como a Viral Club Academy (Cloudflare, Supabase, Resend, Stripe, GitHub e Vercel), a navegar nos painéis pelo Claude in Chrome. O Claude abre as páginas, preenche os campos que não são secretos, cola o SQL e os registos DNS e confirma cada passo. A aluna faz os logins, os códigos 2FA, os pagamentos e cola as chaves secretas. Use SEMPRE que a pessoa disser "monta a minha escola", "configura a plataforma", "configura o Stripe/Supabase/Resend/Cloudflare/Vercel comigo", "faz o dever da Club Academy comigo", "liga o webhook", "configura o domínio da escola" ou "continua a montagem".
+description: Leva a pessoa do zero ao infoproduto a vender e ligado ao Instagram, com o Claude a fazer as configurações no Chrome dela pelo Claude in Chrome. Começa por uma entrevista (o que quer fazer, o produto, o público), ajuda a escolher as ferramentas (Cloudflare ou outro domínio, Stripe ou Hotmart, site próprio ou plataforma pronta, Resend ou outro email), monta o produto (escada de público, estrutura, página de vendas) e depois configura tudo e faz as ligações ao perfil e à plataforma. A pessoa faz os logins, 2FA, pagamentos e cola as chaves secretas. Use SEMPRE que a pessoa disser "monta a minha escola", "quero vender o meu curso/produto", "configura a plataforma", "configura o Stripe/Hotmart/Supabase/Cloudflare comigo", "faz o dever da Club Academy comigo", "liga isto ao meu Instagram", "faz as ligações", "liga o webhook" ou "continua a montagem".
 ---
 
-# Montar a escola online com o Claude in Chrome
+# Do produto à escola online, com o Claude in Chrome
 
-Esta skill transforma o «Mapa técnico da Viral Club Academy» numa sessão guiada. O Claude conduz os painéis no Chrome da aluna e ela faz só o que tem de ser dela.
+A pessoa explica o que quer. O Claude pergunta, ajuda a decidir, monta o produto e depois faz as configurações no Chrome dela, uma de cada vez. Ela só faz o que tem de ser dela: logins, códigos, pagamentos, documentos e chaves secretas.
 
-## 0 · Antes de tocar no browser
+O trabalho tem 6 fases. Não saltes fases, mas a pessoa pode entrar a meio («já tenho o produto, quero só ligar ao Instagram»): nesse caso faz só as perguntas da fase 1 que faltam e segue.
 
-1. Lê a skill `anthropic-skills:chrome-browser` e carrega as ferramentas `mcp__claude-in-chrome__*` (se estiverem desligadas, pede à pessoa que ligue o Claude in Chrome).
-2. Faz estas perguntas numa só mensagem e espera pela resposta:
-   - Nome da escola e domínio (já tem ou vai comprar?).
-   - Email de destino para o `ola@dominio` (o Gmail dela).
-   - Cursos à venda: nome, preço, vitalício ou mensal.
-   - Já tem contas em Cloudflare, GitHub, Vercel, Supabase, Stripe e Resend? Quais faltam?
-   - O código do site já existe num repositório GitHub? Qual?
-3. Cria ou atualiza o ficheiro `estado-escola.md` na pasta de trabalho, com a tabela da secção 9. Volta a ele sempre que retomares («continua a montagem» começa por o ler).
+| Fase | O que sai | Referência |
+|---|---|---|
+| 1 Entrevista | ficha do projeto | este ficheiro |
+| 2 Ferramentas | uma ferramenta escolhida por camada | `referencias/escolhas.md` |
+| 3 Produto | escada, oferta, estrutura, textos da página | `referencias/produto.md` |
+| 4 Montagem | contas configuradas e compra de teste a funcionar | `referencias/stack-propria.md` ou `referencias/plataformas-prontas.md` |
+| 5 Ligações | perfil, link na bio, automações, pixel, emails | `referencias/ligacoes.md` |
+| 6 Teste e lançamento | compra real e checklist | este ficheiro |
+
+## 0 · Antes de começar
+
+1. Abre (ou cria) o ficheiro `estado-escola.md` na pasta de trabalho, com o modelo da secção 8. «Continua a montagem» começa sempre por lê-lo e dizer em que fase está.
+2. Nas fases 1 a 3 não precisas do browser. A partir da fase 4, lê a skill `anthropic-skills:chrome-browser` e carrega as ferramentas `mcp__claude-in-chrome__*`. Se não estiverem disponíveis, pede à pessoa para instalar e ligar a extensão Claude in Chrome, e continua quando ela disser que está.
 
 ## 1 · Regras que nunca se quebram
 
-- **Segredos não passam pelo chat.** Chaves `sk_…`, `whsec_…`, `service_role`, `re_…` e palavras-passe: o Claude abre a página onde a chave aparece e a página onde se cola, e pede à aluna para copiar e colar ela mesma. Nunca leias o valor do ecrã para o escrever noutro sítio, nem o guardes em ficheiros. No `estado-escola.md` fica só «guardada no caderno: sim/não».
-- **Logins, 2FA, CAPTCHA e verificação de identidade** (Stripe: NIF, IBAN, documento) são sempre da aluna. Quando aparecer um, para e diz exatamente o que ela tem de fazer.
-- **Pede confirmação antes de:** comprar o domínio, escolher um plano pago (Vercel Pro, Supabase Pro), apagar ou alterar um registo DNS que já existia, mudar a Stripe para modo real, e fazer a compra real de teste. Mostra o que vai acontecer e o custo, e espera pelo «sim».
-- **Não inventes valores.** IPs, CNAME, registos do Resend e IDs `price_…` copiam-se do ecrã do serviço, nunca da memória. Os valores deste ficheiro são exemplos para reconhecer o ecrã.
-- **Um passo de cada vez.** No fim de cada passo, tira um screenshot, confirma o resultado esperado (coluna «Prova» da secção 9) e só depois avança.
-- Se um menu tiver mudado de nome, procura-o pelo texto na página (`find`) antes de dizer que não existe.
+- **Segredos não passam pelo chat.** Chaves (`sk_…`, `whsec_…`, `service_role`, `re_…`, tokens de API da Hotmart ou de outra plataforma) e palavras-passe: abre a página onde a chave aparece e a página onde se cola, e pede à pessoa para copiar e colar ela mesma. Nunca leias o valor no ecrã para o escrever noutro sítio, nem o guardes em ficheiros. No estado fica só «guardada no caderno: sim/não».
+- **Logins, 2FA, CAPTCHA, verificação de identidade e dados bancários** (NIF, IBAN, documento) são sempre da pessoa. Quando aparecer um, para e diz exatamente o que ela tem de fazer.
+- **Pede confirmação antes de:** comprar um domínio, escolher um plano pago, publicar alguma coisa (página, produto, post, bio), alterar ou apagar uma coisa que já existia (registo DNS, bio, link, automação), mudar para modo real e fazer uma compra real. Mostra o que vai acontecer e o custo, e espera pelo «sim».
+- **Não inventes.** Menus, valores de DNS, IDs e preços dos planos copiam-se do ecrã do serviço, nunca da memória. Os menus nas referências são pistas para reconhecer o ecrã: se mudaram, procura pelo texto na página antes de dizer que não existe. Nos textos de venda, nunca inventes testemunhos, números ou resultados: escreve «A confirmar».
+- **Um passo de cada vez.** No fim de cada passo, tira um screenshot, confirma a «Prova» e só depois avança.
+- **Se o Chrome não deixar** fazer um passo num site, guia a pessoa a fazê-lo ela, ecrã a ecrã, e confirma pelo screenshot.
 
-## 2 · Cloudflare (20 min)
+## 2 · Fase 1 · Entrevista
 
-Abrir: `https://dash.cloudflare.com`
+Faz as perguntas em 3 blocos, um de cada vez, e espera pela resposta. Aceita respostas curtas. Se ela não souber, dá 2 ou 3 opções e uma recomendação.
 
-1. Domínio novo: **Domain Registration → Register Domains**, procura o nome. Mostra o preço e pede confirmação. A aluna paga.
-   Domínio existente: **Add a domain**, escreve o domínio, plano Free. Mostra os dois nameservers e diz-lhe para os trocar no fornecedor antigo (pode demorar até 24 h). Guarda no estado «nameservers pendentes».
-2. **Email → Email Routing → Enable**. Cria `ola@dominio` → Gmail dela. Diz-lhe para abrir o Gmail e carregar no link de verificação.
-3. Não cries ainda os registos A/CNAME do site: ficam para o passo 6.
+**Bloco A · O que queres fazer**
+- O que queres vender? (curso gravado, mentoria, comunidade ou clube mensal, ebook ou guia, templates, workshop ao vivo, serviço, produto físico)
+- Já existe alguma coisa? (conteúdo gravado, página, lista de emails, alunas)
+- Para quando queres estar a vender?
+- No fim, o que queres que esteja feito? (só a página e o pagamento, ou também a área de alunos, os emails e as ligações ao Instagram)
 
-Prova: o domínio aparece como «Active» e o Email Routing como «Enabled».
+**Bloco B · O produto e o público**
+- Nicho e público, numa frase cada.
+- O que a pessoa diz antes de te comprar? (a frase que ouves no direct)
+- Que resultado lhe prometes e em quanto tempo?
+- Preço pensado, ou ainda não sabes?
 
-## 3 · Supabase (40 min)
+**Bloco C · O que já tens**
+- Domínio? Em que sítio está?
+- Contas que já usas: plataforma de cursos, pagamentos, email marketing, site, automações de Instagram.
+- Vendes a partir de Portugal, do Brasil ou dos dois? Precisas de faturas certificadas?
+- Quanto tempo e jeito tens para a parte técnica: «quero o mais simples» ou «quero ter tudo meu»?
 
-Abrir: `https://supabase.com/dashboard/new`
+Escreve a ficha no `estado-escola.md` e mostra-lha num resumo de 6 linhas antes de avançar.
 
-1. Novo projeto: nome da escola, região Europa (Frankfurt). Pede à aluna que gere e guarde ela a palavra-passe da base de dados.
-2. **SQL Editor → New query**: cola o conteúdo de `referencias/sql.md` e carrega em **Run**. Confirma «Success. No rows returned».
-3. **Authentication → Sign In / Providers → Email**: ligado.
-4. **Authentication → URL Configuration**: Site URL `https://dominio`; Redirect URLs `https://dominio/**`, `https://*-<projeto>.vercel.app/**`, `http://localhost:3000/**`.
-5. **Authentication → Emails → Templates**: traduz «Magic Link» e «Invite user» para português com o nome da escola (escreve o texto, mostra-o à aluna antes de guardar).
-6. **Storage → New bucket** `videos`, privado.
-7. **Project Settings → API**: mostra à aluna onde estão o Project URL, a chave `anon`/publishable e a `service_role`/secret. Ela copia as três para o caderno.
+## 3 · Fase 2 · Escolher as ferramentas
 
-Prova: tabelas `compras` e `progresso` no Table Editor com o cadeado RLS ativo; bucket `videos` privado.
+Lê `referencias/escolhas.md`. Há duas grandes rotas:
 
-## 4 · Resend (20 min)
+- **Plataforma pronta** (Hotmart, Kajabi, Teachable, Thinkific, LearnWorlds, Memberkit, Kiwify…): pagamento, área de alunos e emails de acesso já vêm feitos. Mais rápido, paga comissão ou mensalidade.
+- **Stack própria** (domínio + base de dados + email + pagamentos + site): tudo dela, mais trabalho, menos comissões. É a rota da Viral Club Academy.
 
-Abrir: `https://resend.com/domains`
+Para cada camada (domínio, pagamentos, área de alunos, emails de acesso, email marketing, página de vendas, automações de Instagram), mostra no máximo 3 opções com uma linha de prós e contras e a tua recomendação para o caso dela. Se ela já usa uma ferramenta que serve, fica com essa. Regista as escolhas no estado.
 
-1. **Add Domain**: o domínio da escola, região `eu-west-1` (Irlanda).
-2. Se aparecer «Sign in to Cloudflare» / adição automática, usa-a. Se não, abre o DNS do Cloudflare noutro separador e cria cada registo copiando os valores do ecrã do Resend (MX `send`, TXT `send`, TXT `resend._domainkey`, TXT `_dmarc` com `v=DMARC1; p=none;`).
-   - Nunca cries um segundo SPF na raiz do domínio. Se já houver um, mostra-o e pergunta.
-3. **Verify DNS Records**. Se não verificar logo, regista «Resend a verificar» no estado e continua com a Stripe; volta aqui depois.
-4. **API Keys → Create API Key**, Sending access, só este domínio. A aluna copia o `re_…` para o caderno (só aparece uma vez).
-5. Supabase → **Authentication → Emails → SMTP Settings → Enable custom SMTP**: preenche Sender email `ola@dominio`, Sender name, Host `smtp.resend.com`, Port `465`, Username `resend`. O campo Password é a aluna que cola.
-6. **Authentication → Rate Limits**: sobe os emails por hora para 100.
-7. Teste: a aluna pede um link mágico para o email dela; confirma em Resend → Emails que ficou «Delivered».
+## 4 · Fase 3 · Montar o produto
 
-Prova: domínio «Verified» no Resend e email de teste «Delivered».
+Segue `referencias/produto.md`: escada de público (5 degraus), a oferta (promessa, o que recebe, formato, preço), a estrutura (módulos e aulas, ou entregáveis) e os textos da página de vendas e dos emails. Entrega tudo num documento e pede aprovação antes da fase 4: o que for configurado depois usa estes nomes, preços e textos.
 
-## 5 · Stripe (30 min)
+## 5 · Fase 4 · Montagem técnica
 
-Abrir: `https://dashboard.stripe.com/test/products`
+- Rota plataforma pronta: `referencias/plataformas-prontas.md`.
+- Rota stack própria: `referencias/stack-propria.md` (com `sql.md`, `codigo.md`, `chaves.md` e `erros.md`).
+- Rota mista (por exemplo, domínio no Cloudflare + página própria + checkout Hotmart): usa as duas, camada a camada.
 
-1. Confirma que o interruptor **Test mode** está ligado. Fica ligado até ao passo 8.
-2. **Product catalog → Add product**, um por curso (nome, descrição, preço em EUR, One-off ou Recurring). Copia cada `price_…` para o estado (os IDs de preço não são secretos).
-3. **Settings → Payment methods**: liga Cartões, MB WAY, Multibanco e Klarna (o que estiver disponível na conta).
-4. **Settings → Branding**: logótipo e cores da escola. **Customer emails**: recibos ligados.
-5. A ativação da conta (NIF, morada, IBAN, documento) é da aluna; pode ficar para depois do teste.
-6. **Developers → API keys**: a aluna copia a `sk_test_…` para o caderno.
+Antes de cada serviço, diz o que vais fazer nele, quanto tempo demora e o que vais precisar dela.
 
-Prova: lista de produtos com preço; meios de pagamento ligados.
+## 6 · Fase 5 · Ligações
 
-## 6 · GitHub e Vercel (30 min)
+Quando a pessoa disser «agora quero ligar ao meu perfil / à minha plataforma», segue `referencias/ligacoes.md`. Pergunta primeiro o que quer ligar e mostra a lista: bio e link do Instagram, página de links, automação de DM por palavra-chave, pixel da Meta, Google Analytics, lista de emails, WhatsApp, e integrações entre plataformas (venda → email → área de alunos).
 
-1. Se o site ainda não existir, para aqui e diz-lho: esta skill configura serviços, não escreve o site. Ela pode usar o código de `referencias/codigo.md` como base num projeto Next.js.
-2. `https://vercel.com/new` → Import do repositório.
-3. **Settings → Environment Variables** (Production e Preview): cria os nomes da tabela em `referencias/chaves.md`. Os valores não secretos (URL do site, URL do Supabase, chave anon, `price_…`) o Claude escreve; os secretos a aluna cola.
-4. **Settings → Domains → Add**: domínio e `www`. Copia do ecrã da Vercel o registo A e o CNAME e cria-os no DNS do Cloudflare com o proxy **DNS only** (nuvem cinzenta). Escolhe o domínio principal e redireciona o outro.
-5. **Deployments → ⋯ → Redeploy**.
+## 7 · Fase 6 · Teste e lançamento
 
-Prova: «Valid Configuration» nos dois domínios e o site abre com cadeado.
+1. Compra de teste do início ao fim, no telemóvel: link da bio → página → pagamento → email de acesso → entra → vê o produto certo.
+2. Reembolso de teste e confirmação de que o acesso sai.
+3. Checklist legal (Portugal): termos com devoluções, política de privacidade, Livro de Reclamações Eletrónico no rodapé, dados da empresa ou do NIF. Diz-lhe para confirmar com o contabilista.
+4. Modo real, só com confirmação, e uma compra real de valor baixo, reembolsada a seguir.
 
-## 7 · Webhook
-
-Abrir: `https://dashboard.stripe.com/test/webhooks/create`
-
-1. URL `https://dominio/api/stripe/webhook`.
-2. Eventos: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded` (+ `customer.subscription.deleted` se houver clube mensal).
-3. A aluna revela o **Signing secret** e cola-o na Vercel como `STRIPE_WEBHOOK_SECRET`. Redeploy.
-
-Prova: endpoint «Enabled» na Stripe.
-
-## 8 · Compra de teste e modo real
-
-1. A aluna abre o site, clica em «Comprar» e paga com `4242 4242 4242 4242`, data futura, qualquer CVC.
-2. Verifica por esta ordem e mostra screenshot de cada um: webhook com resposta **200** → linha em Supabase **Table Editor → compras** → email de convite no Gmail → ao entrar vê o curso comprado e não os outros.
-3. Reembolso de teste no painel da Stripe → estado `reembolsado` → o curso desaparece.
-4. Se algo falhar, usa `referencias/erros.md` antes de mexer noutra coisa.
-5. Modo real, só com confirmação: desliga o Test mode, recria produtos (novos `price_…`) e o webhook (novo `whsec_…`), a aluna cola `sk_live_…` e `whsec_…` na Vercel (Production), Redeploy, e uma compra real de valor baixo com cupão de 100 % ou reembolsada a seguir.
-
-## 9 · Ficheiro de estado
+## 8 · Ficheiro de estado
 
 `estado-escola.md`, sempre atualizado:
 
+```
+# Estado da escola: <nome>
+## Ficha (fase 1)
+O que vende · público · promessa · preço · prazo · objetivo final
+## Ferramentas (fase 2)
+Domínio: · Pagamentos: · Área de alunos: · Emails de acesso: · Email marketing: · Página: · Automações:
+## Produto (fase 3)
+Escada aprovada: sim/não · Oferta aprovada: sim/não · Textos aprovados: sim/não
+## Montagem (fase 4)
 | Passo | Estado | Prova | Notas |
-|---|---|---|---|
-| 1 Cloudflare | por fazer / a meio / feito | domínio Active, Email Routing Enabled | |
-| 2 Supabase | | tabelas com RLS, bucket privado | |
-| 3 Resend | | Verified + email Delivered | |
-| 4 Stripe | | produtos + `price_…` | IDs de preço aqui |
-| 5 Vercel | | Valid Configuration | |
-| 6 Webhook | | endpoint Enabled | |
-| 7 Teste | | 200 → compras → email → acesso | |
-| 8 Modo real | | compra real reembolsada | |
-| Caderno de chaves | | só sim/não, nunca o valor | |
+## Ligações (fase 5)
+| Ligação | Estado | Prova |
+## Caderno de chaves
+só sim/não, nunca o valor
+## Próximo passo
+```
 
-## 10 · Como falar com a aluna
+## 9 · Como falar com a pessoa
 
-- Português de Portugal, frases curtas, um pedido de cada vez: «Agora é contigo: faz login no Supabase e diz-me "já está".»
+- Português de Portugal, frases curtas, sem jargão. Se tiveres de usar um termo técnico, explica-o numa linha da primeira vez.
+- Um pedido de cada vez: «Agora é contigo: faz login na Hotmart e diz-me "já está".»
 - Antes de cada clique importante, diz o que vais fazer numa linha; depois, o que aconteceu.
-- No fim de cada sessão: o que ficou feito, o que falta e qual é o próximo passo, e manda-a ver a aula correspondente no Mapa técnico.
-
-## Referências
-
-- `referencias/sql.md`: tabelas e RLS.
-- `referencias/codigo.md`: rotas `/api/checkout` e `/api/stripe/webhook`, e a verificação de acesso.
-- `referencias/chaves.md`: variáveis de ambiente e onde se tira cada uma.
-- `referencias/erros.md`: erros comuns e solução.
+- No fim de cada sessão: o que ficou feito, o que falta e o próximo passo.
