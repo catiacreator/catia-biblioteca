@@ -6,7 +6,7 @@
 <title>Monta a tua escola online</title>
 <meta name="claude:search" content="Plataforma de curso em quatro módulos para montar uma escola online: estrutura técnica com Cloudflare, Supabase, Resend, Stripe e Vercel; escada de público com cinco degraus, o que cada degrau acha e o que compra sem atrito; página de vendas; e usabilidade e gestão, com lista de páginas esquecidas, backoffice de alunas e mensagens automáticas. Menu lateral, progresso, esquemas, ilustrações de ecrãs e código para copiar, em branco, roxo e rosa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@400;600&family=Playfair+Display:wght@600&family=DM+Serif+Display&family=DM+Sans:wght@400;600&family=Fraunces:wght@600&family=Manrope:wght@400;600&family=Cormorant+Garamond:wght@600&family=Lato:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* ===== Claro: tema principal ===== */
 :root,[data-tema="claro"]{
@@ -292,6 +292,7 @@ details.deg summary::-webkit-details-marker{display:none}
 details.deg summary span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;flex:none}
 [data-tema="escuro"] details.deg summary span{color:#1A1028}
 details.deg summary b{white-space:nowrap}
+#pv-form summary b{white-space:normal;min-width:0;flex:1}#pv-form summary small{display:none}
 details.deg summary small{color:var(--muted);font-size:14px;margin-left:auto;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 details.deg summary:after{content:"+";font-size:22px;color:var(--rose);margin-left:8px}
 details.deg[open] summary:after{content:"−"}
@@ -387,6 +388,48 @@ table.mini th,table.mini td{padding:6px 8px}
 .shot.bo .bd{grid-template-columns:minmax(0,130px) minmax(0,1fr)}
 .lock{display:inline-block;font-size:11px;font-weight:700;background:var(--pinksoft);color:var(--rose);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+a.erro.lk{text-decoration:none;color:inherit}a.erro.lk:hover{background:var(--soft)}
+.pedido{background:var(--card);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);border-radius:var(--r);padding:18px 20px;margin:0 0 24px}
+.pedido .note{margin:0 0 10px}
+pre.pd{white-space:pre-wrap;font:inherit;font-size:14.5px;background:var(--bg);border-radius:14px;padding:14px 16px;margin:0 0 12px;border:1px dashed var(--edge2)}
+.pals{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));margin:0 0 24px}
+.pal{border:0;text-align:left;font:inherit;cursor:pointer;background:var(--card);border-radius:18px;padding:12px;color:var(--ink)}
+.pal .sw{display:flex;height:54px;border-radius:12px;overflow:hidden;margin-bottom:8px}.pal .sw span{flex:1}
+.pal b{display:block;font-size:15px}.pal small{color:var(--muted);font-size:12px}
+.fpairs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin:0 0 20px}
+.fp{border:0;text-align:left;cursor:pointer;background:var(--card);border-radius:18px;padding:16px 18px;color:var(--ink)}
+.fp .h{font-size:26px;line-height:1.15;display:block}.fp .x{font-size:15px;display:block;margin:6px 0}.fp small{color:var(--muted);font-family:Montserrat,sans-serif;font-size:12px}
+.logos{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));margin:0 0 24px}
+.logos>div{background:var(--card);border-radius:18px;padding:12px 14px}.logos svg{width:100%;height:auto;background:#fff;border-radius:12px}
+.logos b{display:block;margin-top:8px}.logos small{color:var(--muted);font-size:13px}
+.kit{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.kitf{background:var(--card);border-radius:var(--r);padding:18px 20px}
+.kitf select{font:inherit;font-size:16px;background:var(--input);color:var(--ink);border:1px solid var(--edge2);border-radius:14px;padding:11px 12px;min-height:46px;width:100%}
+.kitp{position:sticky;top:16px}
+.kp{border-radius:22px;padding:24px;border:1px solid var(--edge2)}.kpt{font-size:32px;font-weight:700;line-height:1.1}
+.kpbox{border-radius:16px;padding:16px}.kpbox b{font-size:20px}
+.kpbtn{display:inline-block;padding:10px 18px;font-weight:600}.kptag{display:inline-block;padding:6px 12px;font-size:13px;margin-left:6px}
+.kpsw{display:flex;gap:6px;margin-top:14px}.kpsw span{width:34px;height:34px;border-radius:50%;border:1px solid rgb(0 0 0 / .12)}
+.kcores{display:grid;gap:6px}.kc{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.kc input{width:46px;height:36px;border:0;background:none;padding:0;cursor:pointer}.kc small{display:block;font-weight:400;color:var(--muted)}
+.kpal{font:inherit;font-size:13px;border:1px solid var(--edge2);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 10px;margin:3px 2px;cursor:pointer}
+@media(max-width:860px){.kit{grid-template-columns:minmax(0,1fr)}.kitp{position:static}}
+.wfwrap{display:grid;gap:22px;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start;margin:0 0 24px}
+.wfph{background:var(--bg);border:8px solid var(--ink);border-radius:36px;padding:10px;display:grid;gap:6px}
+.wfb{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 8px;align-items:center;background:var(--card);border-radius:12px;padding:9px 10px;text-decoration:none;color:var(--ink)}
+.wfb.wband{background:linear-gradient(135deg,var(--red),var(--rose));color:#fff}.wfb.wband small{color:#ffffffcc}
+.wfb span{grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.wfb.wband span{background:#fff;color:var(--red)}
+.wfb b{font-size:14px}.wfb small{font-size:11.5px;color:var(--muted)}
+.wfb:hover{outline:2px solid var(--rose)}
+@media(max-width:760px){.wfwrap{grid-template-columns:minmax(0,1fr)}}
+.pvb{background:var(--card);border-radius:var(--r);padding:clamp(18px,3vw,26px);margin:0 0 18px}
+.pvh{display:flex;gap:12px;align-items:center;margin-bottom:10px}.pvh>span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+[data-tema="escuro"] .pvh>span{color:#1A1028}
+.pvh b{display:block;font-size:20px}.pvh small{color:var(--rose);font-weight:600;font-size:13.5px}
+.pvf,.pve{border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15px}
+.pvf{background:var(--soft)}.pve{background:var(--pinksoft)}
+.pvf small,.pve small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:3px}.pve small{color:var(--rose)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -431,10 +474,11 @@ table.mini th,table.mini td{padding:6px 8px}
 <div class="svc">
 <a href="#claude"><span class="lg" style="background:var(--dim)">0</span><span><b>Começar</b><small>O Claude do zero e o mapa do percurso</small></span><span class="go">›</span></a>
 <a href="#escada"><span class="lg" style="background:var(--red)">1</span><span><b>Escada de público</b><small>Quem é o teu público e que produto criar</small></span><span class="go">›</span></a>
-<a href="#produto"><span class="lg" style="background:var(--rose)">2</span><span><b>Produto e estilo</b><small>O Claude cria o produto e a tua identidade visual</small></span><span class="go">›</span></a>
-<a href="#vendas"><span class="lg" style="background:var(--red)">3</span><span><b>Página de vendas</b><small>O texto e a página, prontos a pôr no ar</small></span><span class="go">›</span></a>
-<a href="#estrutura"><span class="lg" style="background:var(--rose)">4</span><span><b>Montagem técnica</b><small>Domínio, pagamentos, emails e área de alunas</small></span><span class="go">›</span></a>
-<a href="#paginas"><span class="lg" style="background:var(--red)">5</span><span><b>Usabilidade e gestão</b><small>Páginas esquecidas, backoffice e mensagens</small></span><span class="go">›</span></a>
+<a href="#produto"><span class="lg" style="background:var(--rose)">2</span><span><b>Produto</b><small>O Claude cria o produto que escolheste</small></span><span class="go">›</span></a>
+<a href="#estilo"><span class="lg" style="background:var(--red)">3</span><span><b>Identidade visual</b><small>Referências, cores, fontes, logótipo e fotos</small></span><span class="go">›</span></a>
+<a href="#vendas"><span class="lg" style="background:var(--rose)">4</span><span><b>Página de vendas</b><small>A estrutura da Cátia, bloco a bloco</small></span><span class="go">›</span></a>
+<a href="#estrutura"><span class="lg" style="background:var(--red)">5</span><span><b>Montagem técnica</b><small>Domínio, pagamentos, emails e área de alunas</small></span><span class="go">›</span></a>
+<a href="#paginas"><span class="lg" style="background:var(--rose)">6</span><span><b>Usabilidade e gestão</b><small>Páginas esquecidas, backoffice e mensagens</small></span><span class="go">›</span></a>
 </div>
 <div class="btnrow"><a class="btn primary" href="#mapa">Ver o mapa numa página</a><a class="btn" href="#claude">Nunca usei o Claude</a></div>
 </template>
@@ -923,12 +967,12 @@ const { data } = await supabase.storage.from("videos")
 <li><b>Colar o que a plataforma copiou.</b> Quando um botão desta plataforma diz «copiado», vai à conversa, clica na caixa e carrega <code>Cmd + V</code> (Mac) ou <code>Ctrl + V</code> (Windows). No telemóvel, toca e segura na caixa e escolhe «Colar». Depois envia.</li>
 <li><b>Enviar imagens.</b> Carrega no clipe ou no «+» ao lado da caixa e escolhe a imagem, ou arrasta-a para a conversa. Serve para mostrares ao Claude o estilo de que gostas.</li>
 <li><b>Instalar uma skill.</b> Uma skill é um manual que ensina o Claude a fazer uma tarefa sempre da mesma forma. Recebes da Cátia um ficheiro <code>.zip</code>. No Claude, abre as Definições, procura «Skills» (pode estar em «Capacidades») e carrega o ficheiro. Liga o interruptor. Não precisas de abrir o .zip.</li>
-<li><b>Ligar o Claude ao Chrome</b> (só no Módulo 4). Instala a extensão Claude in Chrome a partir da Chrome Web Store e entra com a mesma conta. Assim o Claude consegue clicar nos sites por ti, enquanto tu vês.</li>
+<li><b>Ligar o Claude ao Chrome</b> (só no Módulo 5). Instala a extensão Claude in Chrome a partir da Chrome Web Store e entra com a mesma conta. Assim o Claude consegue clicar nos sites por ti, enquanto tu vês.</li>
 </ol>
 <p class="label">As skills desta escola</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Quando usas</th><th>O que dizes ao Claude</th></tr></thead><tbody>
-<tr><td><b>criar-produto</b></td><td>Módulos 2 e 3</td><td>«Quero criar o meu produto» (ou colas a lista da tua escada)</td></tr>
-<tr><td><b>montar-escola-online</b></td><td>Módulo 4</td><td>«Monta a minha escola»</td></tr>
+<tr><td><b>criar-produto</b></td><td>Módulos 2, 3 e 4</td><td>«Quero criar o meu produto» (ou colas a lista da tua escada)</td></tr>
+<tr><td><b>montar-escola-online</b></td><td>Módulo 5</td><td>«Monta a minha escola»</td></tr>
 </tbody></table></div>
 <div class="box bordo"><h3>Duas regras de segurança</h3><p>Nunca escrevas palavras-passe nem chaves secretas na conversa. Quando for preciso, o Claude abre o site certo e pede-te para colares tu lá. E lê sempre o que ele te mostra antes de dizer «sim».</p></div>
 <div class="box yellow"><h3>Se ficares perdida</h3><p>Escreve ao Claude exatamente isso: «Estou perdida. Em que passo estamos e o que faço agora?» Ele explica de novo, com calma.</p></div>
@@ -938,31 +982,27 @@ const { data } = await supabase.storage.from("videos")
 <template id="t-mapa">
 <p class="lead">Tudo o que vais fazer, numa página. <strong>Segue os números: cada passo usa o que fizeste no anterior.</strong> Toca numa aula para a abrir.</p>
 <figure class="fig mm"><div class="sc">
-<svg class="sv" viewBox="0 0 1200 780" role="img" aria-label="Mapa do percurso com seis passos à volta da tua escola online: 0 começar, 1 escada de público, 2 produto e estilo, 3 página de vendas, 4 montagem técnica, 5 usabilidade e gestão. A escada dá a promessa à página de vendas e o próximo degrau às mensagens.">
+<svg class="sv" viewBox="0 0 1200 900" role="img" aria-label="Mapa do percurso com sete passos à volta da tua escola online: 0 começar, 1 escada de público, 2 produto, 3 identidade visual, 4 página de vendas, 5 montagem técnica, 6 usabilidade e gestão. A escada dá a promessa à página de vendas e o próximo degrau às mensagens.">
 <defs><marker id="mma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
-<g class="mmlink">
-<path d="M600 390L180 205"/><path d="M600 390L600 215"/><path d="M600 390L1020 205"/><path d="M600 390L1020 565"/><path d="M600 390L600 565"/><path d="M600 390L180 565"/>
-</g>
-<g class="mmflow">
-<path d="M330 120H442" marker-end="url(#mma)"/><path d="M750 120H862" marker-end="url(#mma)"/><path d="M1020 222V552" marker-end="url(#mma)"/><path d="M870 660H758" marker-end="url(#mma)"/><path d="M450 660H338" marker-end="url(#mma)"/>
-</g>
-<g class="mmx">
-<path d="M690 215C760 330 880 420 905 552" marker-end="url(#mma)"/><text x="808" y="330">promessa e ganchos</text>
-<path d="M520 215C430 330 300 420 262 552" marker-end="url(#mma)"/><text x="300" y="330">próximo degrau</text>
-</g>
-<ellipse class="mmc" cx="600" cy="390" rx="150" ry="70"/><text class="t w" x="600" y="384" text-anchor="middle" font-size="22">A tua escola online</text><text class="w" x="600" y="410" text-anchor="middle">6 passos, por esta ordem</text>
-<g class="mmcard"><rect x="30" y="40" width="300" height="180" rx="22"/><circle cx="68" cy="78" r="20" class="n0"/><text class="nn" x="68" y="84" text-anchor="middle">0</text><text class="t" x="100" y="84">Começar</text>
-<a href="#claude"><text class="lk" x="56" y="130">O Claude do zero ›</text></a><a href="#mapa"><text class="lk" x="56" y="162">Este mapa ›</text></a><text class="m" x="56" y="200">sai: conta pronta e skills instaladas</text></g>
+<g class="mmlink"><path d="M600 450L180 130"/><path d="M600 450L600 130"/><path d="M600 450L1020 130"/><path d="M600 450L1020 450"/><path d="M600 450L1020 770"/><path d="M600 450L600 770"/><path d="M600 450L180 770"/></g>
+<g class="mmflow"><path d="M330 120H442" marker-end="url(#mma)"/><path d="M750 120H862" marker-end="url(#mma)"/><path d="M1020 230V312" marker-end="url(#mma)"/><path d="M1020 580V662" marker-end="url(#mma)"/><path d="M870 770H758" marker-end="url(#mma)"/><path d="M450 770H338" marker-end="url(#mma)"/></g>
+<g class="mmx"><path d="M690 230C730 420 800 560 900 662" marker-end="url(#mma)"/><text x="700" y="300">promessa e ganchos</text>
+<path d="M520 230C430 420 300 560 262 662" marker-end="url(#mma)"/><text x="330" y="330">próximo degrau</text></g>
+<g class="mmcard"><rect x="30" y="30" width="300" height="200" rx="22"/><circle cx="68" cy="68" r="20" class="n0"/><text class="nn" x="68" y="74" text-anchor="middle">0</text><text class="t" x="100" y="74">Começar</text>
+<a href="#claude"><text class="lk" x="56" y="112">O Claude do zero ›</text></a><a href="#mapa"><text class="lk" x="56" y="138">Este mapa ›</text></a><text class="m" x="56" y="216">sai: conta pronta e skills</text></g>
 <g class="mmcard"><rect x="450" y="30" width="300" height="200" rx="22"/><circle cx="488" cy="68" r="20" class="n1"/><text class="nn" x="488" y="74" text-anchor="middle">1</text><text class="t" x="520" y="74">Escada de público</text>
-<a href="#escada"><text class="lk" x="476" y="112">O que é a escada ›</text></a><a href="#escada-degrau"><text class="lk" x="476" y="138">Anatomia de um degrau ›</text></a><a href="#escada-monta"><text class="lk" x="476" y="164">Monta a tua escada ›</text></a><a href="#escada-regra"><text class="lk" x="476" y="190">Vender sem atrito ›</text></a><text class="m" x="476" y="218">sai: o público e os produtos escolhidos</text></g>
-<g class="mmcard"><rect x="870" y="40" width="300" height="180" rx="22"/><circle cx="908" cy="78" r="20" class="n2"/><text class="nn" x="908" y="84" text-anchor="middle">2</text><text class="t" x="940" y="84">Produto e estilo</text>
-<a href="#produto"><text class="lk" x="896" y="130">Criar o produto ›</text></a><a href="#estilo"><text class="lk" x="896" y="162">O teu estilo visual ›</text></a><text class="m" x="896" y="200">sai: produto pronto e ficha de estilo</text></g>
-<g class="mmcard"><rect x="870" y="560" width="300" height="180" rx="22"/><circle cx="908" cy="598" r="20" class="n1"/><text class="nn" x="908" y="604" text-anchor="middle">3</text><text class="t" x="940" y="604">Página de vendas</text>
-<a href="#vendas"><text class="lk" x="896" y="650">Criar a página ›</text></a><text class="m" x="896" y="720">sai: a página com o teu estilo</text></g>
-<g class="mmcard"><rect x="450" y="560" width="300" height="200" rx="22"/><circle cx="488" cy="598" r="20" class="n2"/><text class="nn" x="488" y="604" text-anchor="middle">4</text><text class="t" x="520" y="604">Montagem técnica</text>
-<a href="#estrutura"><text class="lk" x="476" y="642">Como tudo se liga ›</text></a><a href="#contas"><text class="lk" x="476" y="668">Contas e serviços ›</text></a><a href="#testes"><text class="lk" x="476" y="694">Testar e lançar ›</text></a><a href="#chaves"><text class="lk" x="476" y="720">Chaves, erros e custos ›</text></a><text class="m" x="476" y="748">sai: a escola no ar, a vender</text></g>
-<g class="mmcard"><rect x="30" y="560" width="300" height="200" rx="22"/><circle cx="68" cy="598" r="20" class="n1"/><text class="nn" x="68" y="604" text-anchor="middle">5</text><text class="t" x="100" y="604">Usabilidade e gestão</text>
-<a href="#paginas"><text class="lk" x="56" y="642">Páginas esquecidas ›</text></a><a href="#backoffice"><text class="lk" x="56" y="668">Backoffice de alunas ›</text></a><a href="#mensagens"><text class="lk" x="56" y="694">Mensagens e avisos ›</text></a><a href="#usab-teste"><text class="lk" x="56" y="720">Teste com uma pessoa real ›</text></a><text class="m" x="56" y="748">sai: alunas que não se perdem</text></g>
+<a href="#escada"><text class="lk" x="476" y="112">O que é a escada ›</text></a><a href="#escada-degrau"><text class="lk" x="476" y="138">Anatomia de um degrau ›</text></a><a href="#escada-monta"><text class="lk" x="476" y="164">Monta a tua escada ›</text></a><a href="#escada-regra"><text class="lk" x="476" y="190">Vender sem atrito ›</text></a><text class="m" x="476" y="216">sai: público e produtos escolhidos</text></g>
+<g class="mmcard"><rect x="870" y="30" width="300" height="200" rx="22"/><circle cx="908" cy="68" r="20" class="n2"/><text class="nn" x="908" y="74" text-anchor="middle">2</text><text class="t" x="940" y="74">Produto</text>
+<a href="#produto"><text class="lk" x="896" y="112">Criar o produto ›</text></a><text class="m" x="896" y="216">sai: o produto pronto</text></g>
+<g class="mmcard"><rect x="870" y="320" width="300" height="260" rx="22"/><circle cx="908" cy="358" r="20" class="n1"/><text class="nn" x="908" y="364" text-anchor="middle">3</text><text class="t" x="940" y="364">Identidade visual</text>
+<a href="#est-ref"><text class="lk" x="896" y="402">Imagens de referência ›</text></a><a href="#est-cores"><text class="lk" x="896" y="428">As tuas cores ›</text></a><a href="#est-fontes"><text class="lk" x="896" y="454">As tuas fontes ›</text></a><a href="#est-logo"><text class="lk" x="896" y="480">O teu logótipo ›</text></a><a href="#est-fotos"><text class="lk" x="896" y="506">As tuas fotos ›</text></a><a href="#est-kit"><text class="lk" x="896" y="532">O teu kit de marca ›</text></a><text class="m" x="896" y="566">sai: o kit de marca</text></g>
+<g class="mmcard"><rect x="870" y="670" width="300" height="200" rx="22"/><circle cx="908" cy="708" r="20" class="n2"/><text class="nn" x="908" y="714" text-anchor="middle">4</text><text class="t" x="940" y="714">Página de vendas</text>
+<a href="#vendas"><text class="lk" x="896" y="752">A estrutura da Cátia ›</text></a><a href="#vp-topo"><text class="lk" x="896" y="778">Os 13 blocos, um a um ›</text></a><a href="#vp-montar"><text class="lk" x="896" y="804">Escrever a minha página ›</text></a><text class="m" x="896" y="856">sai: a página com o teu estilo</text></g>
+<g class="mmcard"><rect x="450" y="670" width="300" height="200" rx="22"/><circle cx="488" cy="708" r="20" class="n1"/><text class="nn" x="488" y="714" text-anchor="middle">5</text><text class="t" x="520" y="714">Montagem técnica</text>
+<a href="#estrutura"><text class="lk" x="476" y="752">Como tudo se liga ›</text></a><a href="#contas"><text class="lk" x="476" y="778">Contas e serviços ›</text></a><a href="#testes"><text class="lk" x="476" y="804">Testar e lançar ›</text></a><a href="#chaves"><text class="lk" x="476" y="830">Chaves, erros e custos ›</text></a><text class="m" x="476" y="856">sai: a escola no ar, a vender</text></g>
+<g class="mmcard"><rect x="30" y="670" width="300" height="200" rx="22"/><circle cx="68" cy="708" r="20" class="n2"/><text class="nn" x="68" y="714" text-anchor="middle">6</text><text class="t" x="100" y="714">Usabilidade e gestão</text>
+<a href="#paginas"><text class="lk" x="56" y="752">Páginas esquecidas ›</text></a><a href="#backoffice"><text class="lk" x="56" y="778">Backoffice de alunas ›</text></a><a href="#mensagens"><text class="lk" x="56" y="804">Mensagens e avisos ›</text></a><a href="#usab-teste"><text class="lk" x="56" y="830">Teste com uma pessoa real ›</text></a><text class="m" x="56" y="856">sai: alunas que não se perdem</text></g>
+<ellipse class="mmc" cx="600" cy="450" rx="150" ry="70"/><text class="t w" x="600" y="444" text-anchor="middle" font-size="22">A tua escola online</text><text class="w" x="600" y="470" text-anchor="middle">7 passos, por esta ordem</text>
 </svg></div><figcaption>Setas cheias: a ordem. Setas tracejadas: o que a escada dá a outros passos (a promessa e os ganchos vão para a página; o próximo degrau vai para as mensagens).</figcaption></figure>
 <p class="label">Em lista, para o telemóvel</p>
 <ol class="steps" id="mapa-lista" style="counter-reset:s -1"></ol>
@@ -993,25 +1033,182 @@ const { data } = await supabase.storage.from("videos")
 </template>
 
 <template id="t-estilo">
-<p class="lead">Antes da página, o Claude precisa de saber como é a tua marca. <strong>Não precisas de saber nomes de cores nem de fontes: mostra-lhe imagens e diz o que sentes.</strong></p>
-<p class="label">Prepara isto antes (marca o que já tens)</p>
-<div id="est-list"></div>
-<p class="label">Na conversa</p>
-<ol class="steps">
-<li>Na mesma conversa do produto, escreve: <b>«Agora vamos definir o meu estilo visual.»</b></li>
-<li>Carrega no clipe e envia as imagens: logótipo, prints de páginas e perfis de que gostas, fotos tuas.</li>
-<li>Diz em palavras o que queres e o que não queres. Exemplo: «calmo e elegante, tons de rosa-velho e bege, nada de néon».</li>
-<li>O Claude devolve a tua <b>ficha de estilo</b>: cores com os códigos, duas fontes, o aspeto dos botões e um exemplo. Aprovas ou pedes ajustes.</li>
-<li>Não sabes por onde começar? Diz «escolhe tu» e ele propõe 3 estilos para escolheres.</li>
-</ol>
-<p class="label">Exemplo de ficha de estilo</p>
-<div class="fichaest">
-<div class="sw"><span style="background:#6A2FD6"></span><span style="background:#E0418F"></span><span style="background:#F1E6FF"></span><span style="background:#1A1028"></span><span style="background:#FFFFFF"></span></div>
-<div class="fx"><b>Títulos: Montserrat, 500</b><small>Texto: Montserrat, 400 · botões redondos · muito espaço em branco</small><small>Palavras: próxima, clara, confiante · Não quero: néon, letras finas, fundo escuro</small></div>
+<p class="lead">A identidade visual é o aspeto da tua marca: cores, letras, logótipo e fotos. <strong>Neste módulo fazes uma pequena pesquisa, aula a aula, e no fim entregas ao Claude o teu kit de marca.</strong> Com ele, o Claude desenha a tua página, os teus materiais e o teu produto sempre com o mesmo aspeto.</p>
+<p class="label">O que vais juntar</p>
+<div class="errs">
+<a class="erro lk" href="#est-ref"><b>1 · Referências</b><p>3 a 5 imagens de coisas de que gostas do aspeto.</p></a>
+<a class="erro lk" href="#est-cores"><b>2 · Cores</b><p>5 cores, cada uma com a sua função.</p></a>
+<a class="erro lk" href="#est-fontes"><b>3 · Letras (fontes)</b><p>2 fontes: uma para títulos, outra para texto.</p></a>
+<a class="erro lk" href="#est-logo"><b>4 · Logótipo</b><p>O teu nome desenhado, ou um símbolo.</p></a>
+<a class="erro lk" href="#est-fotos"><b>5 · Fotos</b><p>A lista de fotos tuas e do produto.</p></a>
+<a class="erro lk" href="#est-kit"><b>6 · O teu kit</b><p>Juntas tudo numa ficha e entregas ao Claude.</p></a>
 </div>
-<div class="box yellow"><h3>Guarda a ficha</h3><p>Copia a ficha para as tuas notas. Serve para a página de vendas, para a área de alunas e para os teus posts. Se mudares de ideias, é só pedires ao Claude uma ficha nova.</p></div>
+<div class="box yellow"><h3>Como funcionam os «pedidos ao Claude» destas aulas</h3><p>Em algumas aulas há uma caixa com um texto pronto. É uma mensagem para enviares ao Claude. Carregas em «Copiar», abres uma conversa no Claude, colas e envias. Antes de enviar, troca o que está entre <code>[parênteses retos]</code> pelo teu caso. Se nunca fizeste isto, vê <a href="#claude">O Claude do zero</a>.</p></div>
+<div class="box bordo"><h3>Não precisas de ser designer</h3><p>Ninguém te pede para desenhar. Pedimos-te para escolher do que gostas e dizer porquê. O Claude faz o resto.</p></div>
+<div class="btnrow"><a class="btn primary" href="#est-ref">Começar pelas referências →</a></div>
+</template>
+
+<template id="t-est-ref">
+<p class="lead">Referências são imagens de coisas de que gostas do aspeto: uma página, um perfil, uma marca, uma embalagem. <strong>Não são para copiar. Servem para mostrar ao Claude o ambiente que queres.</strong></p>
+<p class="label">Onde procurar</p>
+<div class="errs">
+<div class="erro"><b>Pinterest</b><p>Pesquisa «[o teu nicho] branding», «paleta [palavra]», «landing page [nicho]». Guarda numa pasta.</p></div>
+<div class="erro"><b>Instagram</b><p>Perfis de marcas e criadoras de que gostas. Tira print à grelha do perfil.</p></div>
+<div class="erro"><b>Sites de marcas</b><p>Marcas de roupa, cosmética, cafés. Tira print ao topo da página.</p></div>
+<div class="erro"><b>Canva</b><p>Em «Modelos», pesquisa o teu nicho. Repara nas cores e nas letras dos que te chamam a atenção.</p></div>
+</div>
+<p class="label">Como escolher (faz isto para cada imagem)</p>
+<ol class="steps">
+<li><b>Junta 10 imagens</b> sem pensar muito. Só «gosto» ou «não gosto».</li>
+<li><b>Põe-nas lado a lado</b> e fica com as 3 a 5 que mais se parecem entre si.</li>
+<li><b>Para cada uma, escreve uma frase:</b> «gosto das cores suaves», «gosto do espaço em branco», «gosto da letra grande».</li>
+<li><b>Escreve 3 palavras</b> que resumem o que sentes ao vê-las: calma, elegante, divertida, forte, natural, luxuosa…</li>
+<li><b>Escreve o que NÃO queres:</b> «nada de néon», «nada de letras finas», «nada de fundo preto».</li>
+</ol>
+<p class="label">O que observar numa referência</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Olha para</th><th>Pergunta-te</th></tr></thead><tbody>
+<tr><td><b>Claro ou escuro</b></td><td>O fundo é branco, bege, escuro?</td></tr>
+<tr><td><b>Quantas cores</b></td><td>Uma cor forte e o resto neutro, ou muitas cores?</td></tr>
+<tr><td><b>As letras</b></td><td>Têm «pezinhos» (serifa, ar clássico) ou são lisas (ar moderno)? Finas ou grossas?</td></tr>
+<tr><td><b>O espaço</b></td><td>Muito espaço vazio (calmo, caro) ou tudo cheio (energia, promoção)?</td></tr>
+<tr><td><b>As fotos</b></td><td>Luz natural, quentes ou frias, pessoas ou objetos?</td></tr>
+</tbody></table></div>
+<div class="pedido"><p class="vsh">Pedido ao Claude · analisar as tuas referências</p><p class="note">Copia, abre uma conversa no Claude, envia as tuas 3 a 5 imagens pelo clipe e cola este texto na mesma mensagem.</p>
+<pre class="pd" id="pd-ref">Envio-te [3 a 5] imagens de referência para a identidade visual da minha marca.
+A minha marca: [nome], para [público], vendo [produto].
+3 palavras que quero transmitir: [palavra 1, palavra 2, palavra 3].
+Não quero: [o que não queres].
+
+Diz-me, em linguagem simples:
+1. O que estas imagens têm em comum (cores, letras, espaço, fotos).
+2. Que ambiente transmitem e se combina com o meu público.
+3. 3 sugestões para a minha marca, sem copiar nenhuma destas marcas.</pre>
+<button class="btn" type="button" data-cp="pd-ref">Copiar o pedido</button></div>
+<div class="btnrow"><a class="btn primary" href="#est-cores">A seguir: as cores →</a></div>
+</template>
+
+<template id="t-est-cores">
+<p class="lead">Uma marca precisa de 5 cores, cada uma com uma função. <strong>Uma cor principal forte para os botões, e o resto calmo para ler bem.</strong></p>
+<p class="label">As 5 funções</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Cor</th><th>Para quê</th><th>Dica</th></tr></thead><tbody>
+<tr><td><b>Principal</b></td><td>Botões, títulos em destaque, links</td><td>A mais forte. Só uma.</td></tr>
+<tr><td><b>Segunda</b></td><td>Detalhes, ícones, realces</td><td>Combina com a principal.</td></tr>
+<tr><td><b>Fundo suave</b></td><td>Caixas e secções alternadas</td><td>Uma versão muito clara da principal.</td></tr>
+<tr><td><b>Fundo</b></td><td>O fundo da página</td><td>Branco, bege ou creme.</td></tr>
+<tr><td><b>Texto</b></td><td>Todo o texto</td><td>Quase preto. Nunca cinzento claro.</td></tr>
+</tbody></table></div>
+<p class="label">Paletas prontas · toca numa para copiar os códigos</p>
+<div class="pals" id="pals"></div>
+<div class="box yellow"><h3>O que é um código de cor?</h3><p>É o «nome» exato de uma cor, como <code>#6A2FD6</code>. Começa sempre por # e tem 6 letras ou números. Encontras o código no Canva (clica na cor) ou em sites como <a href="https://coolors.co" target="_blank" rel="noopener">coolors.co</a> e <a href="https://color.adobe.com" target="_blank" rel="noopener">color.adobe.com</a>. Se tiveres logótipo, as cores saem dele.</p></div>
+<p class="label">O que cada cor costuma transmitir</p>
+<div class="chips" id="cor-sig"></div>
+<p class="label">3 regras para não errar</p>
+<ul class="ticks"><li>Texto escuro em fundo claro. Texto branco só em cima de cores escuras.</li><li>Uma só cor nos botões, em toda a página.</li><li>Se tiveres dúvidas entre duas, fica com a mais simples.</li></ul>
+<div class="pedido"><p class="vsh">Pedido ao Claude · criar a tua paleta</p><p class="note">Copia, cola numa conversa e troca o que está entre parênteses retos. Se já analisaste as referências na aula anterior, usa a mesma conversa.</p>
+<pre class="pd" id="pd-cor">Cria 3 paletas de cores para a minha marca.
+Marca: [nome]. Público: [quem é]. Produto: [o que vendo].
+3 palavras: [palavra 1, palavra 2, palavra 3]. Não quero: [cores ou estilos].
+Cores de que já gosto (se houver): [ex.: rosa-velho, bege, ou #códigos].
+
+Para cada paleta dá: um nome, 5 cores com o código # e a função de cada uma (principal, segunda, fundo suave, fundo, texto), e uma frase sobre o que transmite.
+Garante que o texto se lê bem em cima do fundo. Mostra-me as paletas como quadrados de cor, se conseguires.</pre>
+<button class="btn" type="button" data-cp="pd-cor">Copiar o pedido</button></div>
+<div class="btnrow"><a class="btn primary" href="#est-fontes">A seguir: as letras →</a></div>
+</template>
+
+<template id="t-est-fontes">
+<p class="lead">As fontes são o tipo de letra. <strong>Precisas só de duas:</strong> uma para títulos, com personalidade, e uma para o texto, fácil de ler. Todas as fontes abaixo são grátis (Google Fonts) e funcionam no Canva.</p>
+<p class="label">Os dois grandes tipos</p>
+<div class="errs">
+<div class="erro"><b style="font-family:'Playfair Display',serif;font-size:22px">Com serifa</b><p>Têm «pezinhos» nas pontas. Ar clássico, elegante, editorial. Boas para títulos.</p></div>
+<div class="erro" style="border-left-color:var(--red)"><b style="font-family:Inter,sans-serif;font-size:22px">Sem serifa</b><p>Lisas. Ar moderno, limpo, direto. Ótimas para texto e para quem quer simplicidade.</p></div>
+</div>
+<p class="label">Pares prontos · toca num para copiar</p>
+<div class="fpairs" id="fpairs"></div>
+<ul class="ticks"><li>No máximo 2 fontes na marca toda.</li><li>Texto nunca abaixo de 16 px no telemóvel.</li><li>Evita letras manuscritas no texto: só num título curto, se for mesmo a tua cara.</li></ul>
+<div class="pedido"><p class="vsh">Pedido ao Claude · escolher as fontes</p>
+<pre class="pd" id="pd-font">Sugere 3 pares de fontes do Google Fonts para a minha marca (uma para títulos e outra para texto).
+Marca: [nome]. 3 palavras: [palavra 1, palavra 2, palavra 3]. Paleta: [cola os códigos].
+Para cada par: os nomes, o peso a usar, porque combina comigo e um exemplo de título e de parágrafo escritos nessas fontes.</pre>
+<button class="btn" type="button" data-cp="pd-font">Copiar o pedido</button></div>
+<div class="btnrow"><a class="btn primary" href="#est-logo">A seguir: o logótipo →</a></div>
+</template>
+
+<template id="t-est-logo">
+<p class="lead">O logótipo é a assinatura da tua marca. <strong>Para começar, não precisas de um símbolo complicado:</strong> o teu nome bem escrito, na tua fonte e na tua cor, já é um logótipo.</p>
+<p class="label">Os 4 tipos de logótipo (exemplos inventados)</p>
+<div class="logos">
+<div><svg viewBox="0 0 220 120" aria-label="Exemplo de logótipo só com o nome: luma"><text x="110" y="74" text-anchor="middle" font-family="Fraunces,serif" font-size="52" font-weight="600" fill="#B5577B">luma</text></svg><b>Só o nome</b><small>O mais fácil e o mais usado. Ideal para começar.</small></div>
+<div><svg viewBox="0 0 220 120" aria-label="Exemplo de monograma: AC num círculo"><circle cx="110" cy="60" r="42" fill="#2F5D62"/><text x="110" y="74" text-anchor="middle" font-family="'DM Serif Display',serif" font-size="38" fill="#F4F1EA">AC</text></svg><b>Iniciais (monograma)</b><small>Bom para foto de perfil e marcas pessoais.</small></div>
+<div><svg viewBox="0 0 220 120" aria-label="Exemplo de símbolo com nome: folha e Horta da Ana"><path d="M38 78C38 48 62 34 86 34C86 62 66 78 38 78Z" fill="#7FA36B"/><path d="M42 74L76 44" stroke="#3A2A20" stroke-width="3"/><text x="98" y="56" font-family="Manrope,sans-serif" font-size="20" font-weight="700" fill="#3A2A20">Horta</text><text x="98" y="80" font-family="Manrope,sans-serif" font-size="20" font-weight="400" fill="#3A2A20">da Ana</text></svg><b>Símbolo + nome</b><small>Um desenho simples ao lado do nome.</small></div>
+<div><svg viewBox="0 0 220 120" aria-label="Exemplo de emblema circular: Doce Encanto, desde 2026"><circle cx="110" cy="60" r="50" fill="none" stroke="#B4653A" stroke-width="3"/><circle cx="110" cy="60" r="41" fill="none" stroke="#B4653A" stroke-width="1"/><text x="110" y="58" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="22" font-weight="700" fill="#B4653A">Doce Encanto</text><text x="110" y="78" text-anchor="middle" font-family="Lato,sans-serif" font-size="10" letter-spacing="3" fill="#B4653A">DESDE 2026</text></svg><b>Emblema</b><small>Tudo dentro de uma forma. Bom para comida e artesanato.</small></div>
+</div>
+<p class="label">Um bom logótipo</p>
+<ul class="ticks"><li>Lê-se em pequeno, na foto de perfil do Instagram.</li><li>Funciona a uma cor só (preto ou branco).</li><li>Tem 2 versões: para fundo claro e para fundo escuro.</li><li>Guarda-se em PNG com fundo transparente (e SVG, se puderes).</li></ul>
+<p class="label">3 formas de o fazer</p>
+<ol class="steps">
+<li><b>Com o Claude:</b> usa o pedido abaixo. Ele desenha opções em SVG (um formato que fica nítido em qualquer tamanho) que podes guardar e abrir no Canva.</li>
+<li><b>No Canva:</b> pesquisa «logótipo [nicho]» em Modelos, troca o nome, as cores e as fontes pelas tuas.</li>
+<li><b>Com um designer:</b> leva o teu kit de marca (aula 6). Poupas tempo e dinheiro.</li>
+</ol>
+<div class="pedido"><p class="vsh">Pedido ao Claude · desenhar o logótipo</p>
+<pre class="pd" id="pd-logo">Desenha 4 propostas de logótipo para a minha marca, em SVG, cada uma de um tipo: só o nome, iniciais, símbolo + nome e emblema.
+Nome da marca: [nome]. O que faço: [frase curta]. 3 palavras: [palavras].
+Cores: [cola os códigos]. Fontes: [título] e [texto] (Google Fonts).
+Mantém tudo simples, legível em pequeno e sem desenhos complicados. Mostra-mas lado a lado e diz-me qual recomendas para começar. Depois de eu escolher, dá-me a versão para fundo claro e para fundo escuro.</pre>
+<button class="btn" type="button" data-cp="pd-logo">Copiar o pedido</button></div>
+<div class="box bordo"><h3>Cuidado</h3><p>Não copies o logótipo de outra marca, nem uses símbolos de marcas conhecidas. Antes de imprimir ou registar, pesquisa o nome no Google e no Instagram para ver se já existe.</p></div>
+<div class="btnrow"><a class="btn primary" href="#est-fotos">A seguir: as fotos →</a></div>
+</template>
+
+<template id="t-est-fotos">
+<p class="lead">As pessoas compram a quem conhecem. <strong>Fotos tuas, reais, valem mais do que qualquer imagem bonita da internet.</strong> Chega o telemóvel e uma janela.</p>
+<p class="label">As fotos de que precisas</p>
+<div class="errs">
+<div class="erro"><b>De cara, a sorrir</b><p>Para o topo e para o «Sobre mim». Olhar para a câmara.</p></div>
+<div class="erro"><b>A trabalhar</b><p>Ao computador, a gravar, a explicar. Mostra que fazes.</p></div>
+<div class="erro"><b>O produto</b><p>Prints das aulas, páginas do guia, o produto num ecrã (mock-up).</p></div>
+<div class="erro"><b>Bastidores</b><p>A tua mesa, o teu caderno, as tuas ferramentas.</p></div>
+<div class="erro"><b>Resultados reais</b><p>Prints de mensagens de clientes, só com autorização.</p></div>
+</div>
+<p class="label">Como tirar com o telemóvel</p>
+<ul class="ticks">
+<li>De frente para uma janela, de dia. Nunca com a luz atrás de ti.</li>
+<li>Fundo simples e arrumado, de preferência numa das tuas cores.</li>
+<li>Câmara à altura dos olhos. Usa o temporizador ou pede a alguém.</li>
+<li>Tira na vertical e na horizontal: a página usa as duas.</li>
+<li>Veste uma das cores da tua paleta (ou neutro).</li>
+</ul>
+<div class="pedido"><p class="vsh">Pedido ao Claude · lista de fotos</p>
+<pre class="pd" id="pd-fotos">Faz-me uma lista de fotos para tirar com o telemóvel para a minha marca e para a página de vendas.
+Marca: [nome]. Produto: [o que vendo]. Paleta: [códigos]. 3 palavras: [palavras].
+Para cada foto diz: onde a vou usar, o enquadramento, a pose, a luz, o fundo e a roupa. No máximo 10 fotos, para tirar numa só manhã em casa.</pre>
+<button class="btn" type="button" data-cp="pd-fotos">Copiar o pedido</button></div>
+<div class="btnrow"><a class="btn primary" href="#est-kit">A seguir: o teu kit →</a></div>
+</template>
+
+<template id="t-est-kit">
+<p class="lead">Junta aqui o que escolheste nas aulas anteriores. <strong>Vês a tua marca a ganhar forma à direita.</strong> No fim, levas o kit para o Claude. Fica guardado neste browser.</p>
+<div class="kit">
+<div class="kitf">
+<label class="fl">Nome da marca<input id="k-nome" placeholder="ex.: Luma Estúdio"></label>
+<label class="fl">3 palavras<input id="k-pal" placeholder="ex.: calma, elegante, próxima"></label>
+<label class="fl">Não quero<input id="k-nao" placeholder="ex.: néon, letras finas"></label>
+<p class="vsh" style="margin:16px 0 6px">Cores</p>
+<div class="kcores" id="k-cores"></div>
+<div class="row2"><label class="fl">Fonte dos títulos<select id="k-ft"></select></label><label class="fl">Fonte do texto<select id="k-fx"></select></label></div>
+<label class="fl">Botões<select id="k-bt"><option value="99px">Redondos</option><option value="12px">Cantos suaves</option><option value="2px">Retos</option></select></label>
+<label class="fl">Logótipo<select id="k-logo"><option>Ainda não tenho</option><option>Tenho em ficheiro</option><option>Só o nome escrito na fonte dos títulos</option></select></label>
+<label class="fl">Fotos<select id="k-fotos"><option>Ainda não tenho</option><option>Tenho algumas</option><option>Tenho a lista completa</option></select></label>
+</div>
+<div class="kitp" id="k-prev"></div>
+</div>
+<div class="btnrow" style="margin-top:20px"><button class="btn primary" type="button" id="k-send">Levar o kit para o Claude</button><button class="btn" type="button" id="k-reset">Limpar</button></div>
+<ol class="ep-how" id="k-how" hidden><li>Já copiámos o teu kit.</li><li><a href="https://claude.ai/new" target="_blank" rel="noopener">Abre o Claude numa conversa nova ↗</a> (ou a conversa do teu produto).</li><li>Se tiveres logótipo, referências ou fotos, junta-as pelo clipe.</li><li>Cola (<code>Cmd + V</code> ou <code>Ctrl + V</code>) e envia. O Claude confirma o kit e mostra-te uma amostra.</li></ol>
 <div class="btnrow"><a class="btn primary" href="#vendas">A seguir: a página de vendas →</a></div>
 </template>
+
+<!-- ================== MÓDULO 4 · PÁGINA DE VENDAS ================== -->
 
 <!-- ================== MÓDULO 2 · ESCADA ================== -->
 <template id="t-escada">
@@ -1150,18 +1347,22 @@ const { data } = await supabase.storage.from("videos")
 
 <!-- ================== MÓDULO 3 · PÁGINA DE VENDAS ================== -->
 <template id="t-vendas">
-<p class="lead">A página de vendas é feita pelo Claude, com o teu produto e o teu estilo. <strong>Tu revês o texto e vês a página pronta antes de ir para o ar.</strong></p>
-<p class="label">Faz assim</p>
-<ol class="steps">
-<li>Na mesma conversa do produto e do estilo, escreve: <b>«Agora cria a página de vendas.»</b></li>
-<li>O Claude pergunta-te o que só tu sabes: a tua história curta, provas reais (prints, testemunhos com autorização), garantia e o link de pagamento, se já o tiveres.</li>
-<li>Ele escreve o texto secção a secção e pergunta se está bem. Muda o que quiseres.</li>
-<li>No fim, mostra-te a página desenhada com a tua ficha de estilo. Vê-a também no telemóvel.</li>
-<li>Guarda o ficheiro da página. No Módulo 4 pões a página no ar, na tua plataforma ou no teu site.</li>
-</ol>
-<p class="label">As partes da página</p>
-<ol class="steps" id="vendas-sec"></ol>
-<div class="box yellow"><h3>A estrutura detalhada vem a caminho</h3><p>Esta aula vai ganhar a estrutura completa, secção a secção, com exemplos. As partes acima já te dão a ordem certa.</p></div>
+<p class="lead">Esta é a estrutura da página de vendas da Cátia, a mesma das páginas da Viral Club Academy. <strong>São 13 blocos, sempre por esta ordem.</strong> Cada um responde a uma pergunta que a pessoa faz na cabeça antes de comprar.</p>
+<div class="wfwrap"><div class="wf" id="wf"></div>
+<div class="wfside"><p class="vsh">Como estudar este módulo</p><ol class="steps"><li>Vê nas 4 aulas seguintes para que serve cada bloco, com a fórmula e o exemplo.</li><li>Na última aula, escreves os teus 13 blocos num formulário.</li><li>Levas tudo para o Claude, que desenha a página com o teu kit de marca.</li></ol>
+<div class="box yellow"><p><b>Porquê tão comprida?</b> Porque quem não compra no topo continua a descer à procura de respostas. Cada bloco tira uma dúvida. Quem já decidiu tem botões ao longo da página.</p></div></div></div>
+<div class="btnrow"><a class="btn primary" href="#vp-topo">Começar pelo topo →</a></div>
+</template>
+<template id="t-vp-topo"><p class="lead">Os primeiros segundos decidem se a pessoa fica. <strong>O topo diz o que ela vai conseguir; a faixa mostra logo o que tem lá dentro.</strong></p><div id="vpb"></div><div class="btnrow"><a class="btn primary" href="#vp-problema">A seguir: o problema e o método →</a></div></template>
+<template id="t-vp-problema"><p class="lead">Agora a pessoa tem de se reconhecer. <strong>Mostras o antes e o depois, e depois o caminho entre os dois.</strong></p><div id="vpb"></div><div class="btnrow"><a class="btn primary" href="#vp-oferta">A seguir: para quem é e o que recebe →</a></div></template>
+<template id="t-vp-oferta"><p class="lead">A pessoa já quer. Agora pergunta: <strong>«é para mim?» e «o que é que eu recebo, exatamente?»</strong></p><div id="vpb"></div><div class="btnrow"><a class="btn primary" href="#vp-confianca">A seguir: comprar sem medo →</a></div></template>
+<template id="t-vp-confianca"><p class="lead">A última parte tira o medo de comprar. <strong>Como funciona depois de pagar, quem és tu, e as dúvidas que ainda faltam.</strong></p><div id="vpb"></div><div class="btnrow"><a class="btn primary" href="#vp-montar">Escrever a minha página →</a></div></template>
+<template id="t-vp-montar">
+<p class="lead">Escreve aqui os teus 13 blocos. <strong>Em cada um tens a fórmula e um exemplo; abre um bloco de cada vez.</strong> Não tens de acertar à primeira: o Claude revê e melhora. Fica guardado neste browser.</p>
+<div class="bar" style="margin:0 0 6px"><i id="pv-bar"></i></div><p class="note" id="pv-txt"></p>
+<div id="pv-form"></div>
+<div class="btnrow" style="margin-top:20px"><button class="btn primary" type="button" id="pv-send">Levar a minha página para o Claude</button><button class="btn" type="button" id="pv-reset">Limpar tudo</button></div>
+<ol class="ep-how" id="pv-how" hidden><li>Já copiámos os teus blocos.</li><li><a href="https://claude.ai/new" target="_blank" rel="noopener">Abre o Claude</a> na conversa do teu produto (ou numa nova).</li><li>Cola (<code>Cmd + V</code> ou <code>Ctrl + V</code>) e envia. Se tiveres o kit de marca, cola-o também.</li><li>O Claude revê os textos contigo e depois desenha a página. Vê-a no telemóvel antes de aprovar.</li></ol>
 <p class="label">Antes de pôr a página à venda</p>
 <ul class="ticks" id="vendas-check"></ul>
 <div class="btnrow"><a class="btn primary" href="#estrutura">A seguir: a montagem técnica →</a></div>
@@ -1286,8 +1487,19 @@ const LESSONS=[
  {id:"escada-monta",g:"m2",ic:"C",t:"Monta a tua escada",d:"A ferramenta: gera e escolhe produtos"},
  {id:"escada-regra",g:"m2",ic:"D",t:"Vender sem atrito",d:"Promessa, quebra de crença, gancho"},
  {id:"produto",g:"m2p",ic:"P",t:"Criar o produto",d:"Com a skill criar-produto"},
- {id:"estilo",g:"m2p",ic:"E",t:"O teu estilo visual",d:"Cores, fontes e imagens"},
- {id:"vendas",g:"m3",ic:"PV",t:"Criar a página",d:"Texto e página com o teu estilo"},
+ {id:"estilo",g:"m2e",ic:"3",t:"A tua identidade visual",d:"O que vais pesquisar e porquê"},
+ {id:"est-ref",g:"m2e",ic:"3.1",t:"Imagens de referência",d:"3 a 5 imagens que te inspiram"},
+ {id:"est-cores",g:"m2e",ic:"3.2",t:"As tuas cores",d:"Paleta de 5 cores e o que significam"},
+ {id:"est-fontes",g:"m2e",ic:"3.3",t:"As tuas fontes",d:"Uma para títulos, outra para texto"},
+ {id:"est-logo",g:"m2e",ic:"3.4",t:"O teu logótipo",d:"Exemplos e como o gerar"},
+ {id:"est-fotos",g:"m2e",ic:"3.5",t:"As tuas fotos",d:"Que fotos tirar e como"},
+ {id:"est-kit",g:"m2e",ic:"3.6",t:"O teu kit de marca",d:"Juntas tudo e entregas ao Claude"},
+ {id:"vendas",g:"m3",ic:"4",t:"A estrutura da Cátia",d:"Os 13 blocos, de cima a baixo"},
+ {id:"vp-topo",g:"m3",ic:"4.1",t:"O topo e a faixa",d:"Blocos 1 e 2: o que é e o que tem"},
+ {id:"vp-problema",g:"m3",ic:"4.2",t:"Problema e método",d:"Blocos 3 a 5: antes, depois e o caminho"},
+ {id:"vp-oferta",g:"m3",ic:"4.3",t:"Para quem e o que recebe",d:"Blocos 6 a 8: quem, formato e módulos"},
+ {id:"vp-confianca",g:"m3",ic:"4.4",t:"Confiança e fecho",d:"Blocos 9 a 13: comprar sem medo"},
+ {id:"vp-montar",g:"m3",ic:"4.5",t:"Escrever a minha página",d:"Preenches os 13 blocos e levas ao Claude"},
  {id:"estrutura",g:"m1a",ic:"◆",t:"Como tudo se liga",d:"O mapa técnico da escola"},
  {id:"percurso",g:"m1a",ic:"→",t:"Percurso da compra",d:"Da página ao primeiro vídeo"},
  {id:"contas",g:"m1a",ic:"✓",t:"Contas a criar",d:"6 serviços e o caderno de chaves"},
@@ -1322,7 +1534,7 @@ $("temabtn").addEventListener("click",()=>{tema=tema==="escuro"?"claro":"escuro"
 
 /* menu */
 const groups=[...new Set(LESSONS.map(l=>l.g))];
-const gname={c0:"Começar",m2:"Módulo 1 · Escada de público",m2p:"Módulo 2 · Produto e estilo",m3:"Módulo 3 · Página de vendas",m1a:"Módulo 4 · Montagem técnica",m1b:"Módulo 4 · Passo a passo",m1c:"Módulo 4 · Consulta",m4:"Módulo 5 · Usabilidade e gestão"};
+const gname={c0:"Começar",m2:"Módulo 1 · Escada de público",m2p:"Módulo 2 · Produto",m2e:"Módulo 3 · Identidade visual",m3:"Módulo 4 · Página de vendas",m1a:"Módulo 5 · Montagem técnica",m1b:"Módulo 5 · Passo a passo",m1c:"Módulo 5 · Consulta",m4:"Módulo 6 · Usabilidade e gestão"};
 const drawNav=cur=>{$("navbody").innerHTML=groups.map(g=>`<p class="nav-g">${gname[g]}</p><ul class="navlist">${LESSONS.filter(l=>l.g===g).map(l=>`<li><a href="#${l.id}" class="${feito.includes(l.id)?"done":""}" ${l.id===cur?'aria-current="page"':""}><span class="ic">${feito.includes(l.id)?"✓":esc(l.ic)}</span><span class="tx"><b>${esc(l.t)}${l.soon?'<span class="lock">em breve</span>':""}</b><small>${esc(l.d)}</small></span><span class="arr">›</span></a></li>`).join("")}</ul>`).join("");
  const pct=Math.round(feito.length/LESSONS.length*100);
  $("gbar").style.width=pct+"%";$("gbarwrap").setAttribute("aria-valuenow",pct);$("gtxt").textContent=pct+"% concluído";$("railpct").textContent=pct+"%";$("gcount").textContent=feito.length+" de "+LESSONS.length+" aulas"};
@@ -1580,20 +1792,91 @@ const MSG=[
  ["Novidades e lançamentos","Quando decides","Email em massa","Resend Broadcasts"],
  ["Aula nova / live","Quando publicas","Aviso na plataforma","Tabela avisos"]];
 const UT=["Comprou no telemóvel sem pedir ajuda","Percebeu o que fazer na página de obrigada","Encontrou o email (e reparou se foi para o spam)","Entrou à primeira com o link","Encontrou a primeira aula em menos de 10 segundos","O vídeo deu no telemóvel, com som e em ecrã inteiro","Marcou a aula como concluída e encontrou a seguinte","Saiu e voltou a entrar sozinha","Sabia onde pedir ajuda","Encontrou a fatura"];
-const EST=[["Logótipo","Se tiveres. Se não, o Claude escreve o nome com a fonte certa."],["3 a 5 imagens de referência","Prints de páginas, perfis ou marcas de que gostas do aspeto."],["Fotos tuas","Para a página de vendas: de cara, a trabalhar, com boa luz."],["Cores","Se souberes: códigos (#…) ou em palavras, como «rosa-velho e bege»."],["Fontes","Se já usas alguma no Canva ou no site. Se não, ele escolhe."],["3 palavras do teu estilo","Por exemplo: calma, elegante, direta."],["O que NÃO queres","Cores, letras ou estilos que não têm nada a ver contigo."]];
-const VSEC=[["Topo:","a promessa numa frase, para quem é e o botão."],["O problema:","o que a pessoa diz e sente, com as palavras dela."],["A virada:","o que ela acha que é o problema e o que é de verdade."],["A solução:","o teu produto e o resultado."],["O que recebe:","módulos, aulas, bónus, formato e acesso."],["Provas:","só reais: testemunhos, prints, números, com autorização."],["Sobre ti:","porque és tu a pessoa certa para a ajudar."],["Preço e botão:","o valor, as formas de pagamento e a garantia."],["Perguntas frequentes:","as dúvidas que te fazem no direct."],["Fecho:","a promessa outra vez e o botão final."]];
+/* ===== Módulo 3: identidade visual ===== */
+const PALS=[["Roxo criativo",["#6A2FD6","#E0418F","#F1E6FF","#FFFFFF","#1A1028"]],["Rosa elegante",["#B5577B","#E8B4C8","#FFF5F8","#FFFFFF","#2B1A22"]],["Calma e natural",["#2F5D62","#A7C4BC","#EEF3F0","#FBFAF7","#1E2A2B"]],["Terra quente",["#B4653A","#E9C9A8","#F7EDE2","#FFFCF8","#3A2A20"]],["Forte e moderna",["#FF4D2E","#1A1A1A","#FFEDE8","#FFFFFF","#111111"]],["Confiança azul",["#1F4FD8","#8FB3FF","#EEF3FF","#FFFFFF","#0F1A33"]]];
+const PROLE=["Principal","Segunda","Fundo suave","Fundo","Texto"];
+const CORSIG=[["Roxo","criatividade, sonho"],["Rosa","carinho, feminino, leveza"],["Verde","natureza, saúde, calma"],["Azul","confiança, seriedade"],["Laranja","energia, alegria"],["Vermelho","urgência, paixão"],["Terra e bege","acolhimento, artesanal"],["Preto","luxo, elegância"]];
+const FPAIRS=[["Playfair Display","Inter","Elegante e clássico"],["DM Serif Display","DM Sans","Editorial e moderno"],["Fraunces","Manrope","Quente e artesanal"],["Cormorant Garamond","Lato","Luxo suave"],["Montserrat","Montserrat","Limpo, uma só fonte"],["Space Grotesk","Inter","Moderno e tecnológico"]];
+const FONTS=["Montserrat","Inter","Playfair Display","DM Serif Display","DM Sans","Fraunces","Manrope","Cormorant Garamond","Lato","Space Grotesk"];
+const cpEl=id=>cp($(id).textContent,"Pedido copiado: cola numa conversa com o Claude");
+const wireCp=()=>document.querySelectorAll("#view [data-cp]").forEach(b=>b.onclick=()=>cpEl(b.dataset.cp));
+const KKEY="vca-kit";
+let KIT={nome:"",pal:"",nao:"",cores:[...PALS[0][1]],ft:"Montserrat",fx:"Montserrat",bt:"99px",logo:"Ainda não tenho",fotos:"Ainda não tenho"};
+try{const g=JSON.parse(localStorage.getItem(KKEY)||"null");if(g&&Array.isArray(g.cores))KIT=Object.assign(KIT,g)}catch(e){}
+const kSave=()=>{try{localStorage.setItem(KKEY,JSON.stringify(KIT))}catch(e){}};
+const okHex=h=>/^#[0-9a-fA-F]{6}$/.test(h)?h:"#000000";
+function kPrev(){const c=KIT.cores.map(okHex),n=KIT.nome||"A tua marca";
+ $("k-prev").innerHTML=`<div class="kp" style="background:${c[3]};color:${c[4]};font-family:'${KIT.fx}',sans-serif"><div class="kpt" style="font-family:'${KIT.ft}',serif;color:${c[0]}">${esc(n)}</div><p style="margin:6px 0 14px;opacity:.85">${esc(KIT.pal||"as tuas 3 palavras")}</p><div class="kpbox" style="background:${c[2]}"><b style="font-family:'${KIT.ft}',serif">Um título na tua fonte</b><p style="margin:6px 0 12px">E um parágrafo de texto, para veres se se lê bem no telemóvel.</p><span class="kpbtn" style="background:${c[0]};border-radius:${KIT.bt};color:#fff">Quero entrar →</span> <span class="kptag" style="background:${c[1]};border-radius:${KIT.bt}">detalhe</span></div><div class="kpsw">${c.map((x,i)=>`<span title="${PROLE[i]}" style="background:${x}"></span>`).join("")}</div></div>`}
+function kitInit(){
+ for(const k of["nome","pal","nao"]){const el=$("k-"+k);el.value=KIT[k];el.oninput=()=>{KIT[k]=el.value;kSave();kPrev()}}
+ $("k-cores").innerHTML=KIT.cores.map((c,i)=>`<label class="kc"><input type="color" data-i="${i}" value="${okHex(c)}"><span>${PROLE[i]}<small>${esc(c)}</small></span></label>`).join("")+`<p class="note" style="margin:6px 0 0">Ou começa por uma paleta: ${PALS.map((p,i)=>`<button type="button" class="kpal" data-p="${i}">${esc(p[0])}</button>`).join(" ")}</p>`;
+ $("k-cores").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{KIT.cores[+inp.dataset.i]=inp.value;inp.nextElementSibling.querySelector("small").textContent=inp.value;kSave();kPrev()});
+ $("k-cores").querySelectorAll(".kpal").forEach(b=>b.onclick=()=>{KIT.cores=[...PALS[+b.dataset.p][1]];kSave();kitInit()});
+ for(const k of["ft","fx"]){$("k-"+k).innerHTML=FONTS.map(f=>`<option${f===KIT[k]?" selected":""}>${f}</option>`).join("");$("k-"+k).onchange=e=>{KIT[k]=e.target.value;kSave();kPrev()}}
+ for(const k of["bt","logo","fotos"]){$("k-"+k).value=KIT[k];$("k-"+k).onchange=e=>{KIT[k]=e.target.value;kSave();kPrev()}}
+ $("k-send").onclick=()=>{cp(`Usa a skill criar-produto. Este é o meu kit de marca. Confirma-o comigo e mostra-me uma amostra.
+
+Marca: ${KIT.nome||"(por definir)"}
+3 palavras: ${KIT.pal||"(por definir)"}
+Não quero: ${KIT.nao||"(nada indicado)"}
+Cores: ${KIT.cores.map((c,i)=>PROLE[i]+" "+c).join(" · ")}
+Fonte dos títulos: ${KIT.ft} · Fonte do texto: ${KIT.fx} (Google Fonts)
+Botões: ${{"99px":"redondos","12px":"cantos suaves","2px":"retos"}[KIT.bt]}
+Logótipo: ${KIT.logo}
+Fotos: ${KIT.fotos}`,"Kit copiado");$("k-how").hidden=false};
+ $("k-reset").onclick=()=>{KIT={nome:"",pal:"",nao:"",cores:[...PALS[0][1]],ft:"Montserrat",fx:"Montserrat",bt:"99px",logo:"Ainda não tenho",fotos:"Ainda não tenho"};kSave();kitInit();toast("Kit limpo")};
+ kPrev()}
+
+/* ===== Módulo 4: página de vendas (estrutura da Cátia) ===== */
+const PV=[
+ {l:"vp-topo",t:"Topo",q:"O que é isto e o que eu ganho?",serve:"Em 3 segundos a pessoa percebe o que vais ensinar e o que ela vai conseguir. É o bloco mais importante da página.",tem:["Uma etiqueta com o nome do produto (ex.: «[Nome do curso] · o Curso»).","O título: a transformação, em linguagem simples.","Uma frase por baixo: como (o método) e o resultado.","Dois botões: comprar e «ver as aulas».","Uma linha com o formato (ex.: «Vídeos curtos · uma Prática e um quiz em cada aula»).","Uma imagem que mostre o resultado (marca como «exemplo ilustrativo» se não for real)."],formula:"Aprende a [resultado que ela quer] / Um [método] simples, [como], para [o que passa a conseguir].",ex:"«Aprende o que faz alguém parar no teu reel.» · «Um método simples, aula a aula, com reels reais como exemplo, para saberes o que publicar e como.»",erros:["Título com o nome do curso em vez do resultado.","Frases compridas ou palavras técnicas no topo.","Prometer números que não podes garantir."],f:[["etiqueta","Etiqueta (nome do produto)"],["titulo","Título (a transformação)"],["sub","Frase por baixo (método e resultado)"],["botao","Texto do botão"],["formato","Linha do formato"]]},
+ {l:"vp-topo",t:"Faixa do que tem lá dentro",q:"O que vem no produto?",serve:"Uma faixa a passar logo por baixo do topo, com o que a pessoa recebe em palavras curtas. Dá vontade de continuar a ler.",tem:["6 a 8 benefícios de 3 a 5 palavras cada."],formula:"[Coisa concreta] + [para quê], em poucas palavras.",ex:"«Gancho nos 3 primeiros segundos» · «Carrosséis que se guardam» · «Stories que levam ao Direct» · «Grupo de WhatsApp»",erros:["Palavras soltas sem sentido («Conteúdo», «Estratégia»)."],f:[["faixa","Benefícios (um por linha)",1]]},
+ {l:"vp-problema",t:"Antes e depois",q:"Isto é para alguém como eu?",serve:"A pessoa reconhece-se no «antes» e deseja o «depois». Usa as palavras dela: as falas da tua escada de público.",tem:["Um título «Do [frase do antes] a [o depois]».","4 frases do antes (o que ela vive hoje).","4 frases do depois (o que passa a saber fazer).","Uma nota honesta: o que depende dela."],formula:"Antes: «[o que ela diz no direct]» · Depois: «[o que passa a conseguir fazer]»",ex:"Título: «Do ‹publico e nada acontece› a saber o que fazer.» · Antes: «Começas a semana sem saber o que publicar.» · Depois: «Escolhes o formato certo para cada ideia.» · Nota: «É o que aprendes a fazer. Os resultados dependem do que publicas depois.»",erros:["Depois com promessas de dinheiro ou seguidores garantidos.","Antes escrito com palavras de especialista."],f:[["abtitulo","Título do antes e depois"],["antes","4 frases do antes (uma por linha)",1],["depois","4 frases do depois (uma por linha)",1],["nota","Nota honesta"]]},
+ {l:"vp-problema",t:"O método em 3 passos",q:"Como é que isto funciona?",serve:"Mostra que há um caminho simples e com ordem. Dá confiança: não é sorte, tem peças.",tem:["Título com os 3 passos: «A, B, C. Por esta ordem.»","Uma frase que tira a ideia de sorte.","Os 3 passos, cada um com nome e uma frase.","Um erro a parar de fazer."],formula:"[Passo 1], [passo 2], [passo 3]. Por esta ordem. / «[Resultado] não é sorte. Tem peças, e aprendes a montar cada uma.»",ex:"«Gancho, formato, legenda. Por esta ordem.» · Passos: «Escreves o gancho», «Escolhes o formato», «Confirmas a lista».",erros:["Mais de 3 passos.","Passos vagos («Mindset», «Estratégia»)."],f:[["mtitulo","Título com os 3 passos"],["mfrase","Frase (não é sorte, tem peças)"],["passos","3 passos: nome e frase (um por linha)",1],["erro","Erro a parar de fazer"]]},
+ {l:"vp-problema",t:"Faixa da promessa",q:"(primeiro empurrão para comprar)",serve:"Uma faixa de cor com o benefício resumido e um botão. Quem já decidiu compra aqui.",tem:["Título curto com o ganho: menos [dor], mais [desejo].","Uma frase de apoio.","Botão."],formula:"Menos [o que ela odeia]. Mais [o que ela quer].",ex:"«Menos tempo a adivinhar. Mais conteúdo que traz seguidores e vendas.» · Botão: «Quero o método →»",erros:["Repetir o título do topo palavra por palavra."],f:[["prom","Título da faixa"],["promfrase","Frase de apoio"]]},
+ {l:"vp-oferta",t:"Para quem é (e para quem não é)",q:"É mesmo para mim?",serve:"Quem é, sente-se escolhida. Quem não é, sai antes de comprar e pedir reembolso. Dá muita confiança.",tem:["5 frases «É para ti se…».","3 frases «Não é para ti se…»."],formula:"É para ti se [situação ou desejo]. / Não é para ti se [procura um atalho / não quer fazer a sua parte].",ex:"É: «Publicas sem saber bem porque é que um vídeo resulta e outro não.» · Não é: «Procuras um truque que faça tudo sozinho, sem publicares.»",erros:["«Não é para ti» a insultar a pessoa."],f:[["epara","É para ti se… (5, um por linha)",1],["naopara","Não é para ti se… (3, um por linha)",1]]},
+ {l:"vp-oferta",t:"O que tens",q:"Como é que vou aprender?",serve:"Explica o formato: o que a pessoa encontra quando entra. Tira o medo de «mais um curso que não acabo».",tem:["4 a 6 cartões: nome + uma frase cada (aulas, exercícios, exemplos, grupo, materiais…)."],formula:"[Nome do elemento]: [o que é] + [o que ela faz com isso].",ex:"«Uma Prática em cada aula: não ficas só a ver. Por baixo do vídeo tens um exercício guiado.»",erros:["Listar coisas sem dizer para que servem."],f:[["tens","Elemento: frase (um por linha)",1]]},
+ {l:"vp-oferta",t:"Módulos: o que vais conseguir fazer",q:"O que aprendo, ao certo?",serve:"A lista dos módulos, escrita como capacidades e não como temas.",tem:["Cada módulo: nome, número de aulas e o que passa a conseguir fazer.","Botão no fim."],formula:"[Nome do módulo] · [n] aulas: [o que consegue fazer no fim].",ex:"«Carrosséis · Módulo 4 · 3 aulas: criar carrosséis que as pessoas guardam e partilham, do tema ao carrossel publicado.»",erros:["Títulos de módulo que só tu percebes."],f:[["mods","Módulo · aulas: o que consegue fazer (um por linha)",1]]},
+ {l:"vp-confianca",t:"Como funciona depois de pagar",q:"E depois de pagar, o que acontece?",serve:"4 passos simples do pagamento à primeira aula. Tira o medo do desconhecido e poupa-te mensagens de suporte.",tem:["Título «Do pagamento à aula 1 em 4 passos.»","4 passos: pagas, recebes um email, crias a conta, entras."],formula:"Pagas [onde] → recebes [o quê] → [o que fazes] → entras e [primeiro passo].",ex:"«Pagas no Stripe, numa página segura. É um pagamento único.» · «Crias a tua conta com o mesmo email da compra.»",erros:["Esquecer de dizer que tipo de pagamento é (único ou mensal)."],f:[["passos4","4 passos (um por linha)",1]]},
+ {l:"vp-confianca",t:"Oferta final e preço",q:"Quanto custa e o que leva?",serve:"Um cartão com o resumo de tudo o que leva, o preço e o botão. É aqui que a decisão acontece.",tem:["Título de chamada («Começa hoje a…»).","Resumo do que inclui, numa lista.","Preço e tipo de pagamento.","Garantia, se houver.","Botão."],formula:"Começa hoje a [resultado]. / [Lista do que inclui] / [Preço] · pagamento [único/mensal] / [Botão]",ex:"«Começa hoje a perceber o que faz alguém parar.» · «Vídeos curtos, uma Prática e um quiz em cada aula e um grupo.»",erros:["Esconder o preço.","Contadores falsos ou «últimas vagas» inventadas."],f:[["oftitulo","Título da oferta"],["inclui","O que inclui (um por linha)",1],["preco","Preço e tipo de pagamento"],["garantia","Garantia (ou «sem garantia»)"]]},
+ {l:"vp-confianca",t:"Sobre ti",q:"Quem é esta pessoa?",serve:"Apresentas-te de forma curta e próxima: quem és e porque criaste isto. Com foto tua.",tem:["«Olá, sou a [nome].»","2 a 3 frases: o que fazes e porque criaste o produto.","O teu @ ou contacto."],formula:"Olá, sou a [nome]. [O que faço]. Criei [produto] para [porquê].",ex:"«Olá, sou a Cátia. Crio conteúdo para o Instagram. Fiz este curso para mostrar, passo a passo, aquilo que eu olho num reel antes de o gravar.»",erros:["Currículo comprido.","Números de seguidores ou faturação inventados."],f:[["sobre","Sobre ti (2 a 3 frases)",1]]},
+ {l:"vp-confianca",t:"Perguntas frequentes",q:"E se…?",serve:"Responde às últimas dúvidas. Usa as perguntas que te fazem no direct.",tem:["5 a 7 perguntas curtas, com resposta de 1 a 2 frases.","Sempre: quanto custa, quando tenho acesso, como é o acesso, o que preciso, e «comprei e não recebi o email»."],formula:"[Pergunta]? [Resposta curta e direta.]",ex:"«Comprei mas não recebi o email. E agora?» · «Vê primeiro na pasta de spam ou promoções. Se não estiver lá, manda-me mensagem com o email da compra.»",erros:["Respostas longas ou vagas."],f:[["faq","Pergunta? Resposta (uma por linha)",1]]},
+ {l:"vp-confianca",t:"Fecho e rodapé",q:"(última chamada)",serve:"Uma última faixa com uma frase que dá vontade, o resumo e o botão. No rodapé, os termos e as ligações obrigatórias.",tem:["Frase final («O teu próximo [x] pode [resultado].»)","Resumo numa linha e botão.","Rodapé: termos e condições, privacidade, Livro de Reclamações, os teus dados."],formula:"O teu próximo [passo] pode [resultado].",ex:"«O teu próximo reel pode fazer alguém parar.» · «Pagamento único e acesso logo a seguir.»",erros:["Rodapé sem termos nem Livro de Reclamações."],f:[["fecho","Frase final"],["fechoresumo","Resumo numa linha"]]}];
+const PVKEY="vca-pv";let PVD={};try{PVD=JSON.parse(localStorage.getItem(PVKEY)||"{}")||{}}catch(e){}
+const pvSave=()=>{try{localStorage.setItem(PVKEY,JSON.stringify(PVD))}catch(e){}};
+const pvCard=(b,i)=>`<div class="pvb"><div class="pvh"><span>${i+1}</span><div><b>${esc(b.t)}</b><small>Pergunta da pessoa: «${esc(b.q.replace(/^\(|\)$/g,""))}»</small></div></div>
+ <p>${esc(b.serve)}</p><p class="vsh">O que tem</p><ul class="ticks">${b.tem.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+ <div class="pvf"><small>Fórmula</small>${esc(b.formula)}</div><div class="pve"><small>Exemplo da página da Cátia</small>${esc(b.ex)}</div>
+ <p class="note"><b>Evita:</b> ${b.erros.map(esc).join(" ")}</p></div>`;
+function pvLesson(id){$("vpb").innerHTML=PV.map((b,i)=>b.l===id?pvCard(b,i):"").join("")}
+function pvWf(){$("wf").innerHTML=`<div class="wfph">${PV.map((b,i)=>`<a href="#${b.l}" class="wfb${[1,4,9,12].includes(i)?" wband":""}"><span>${i+1}</span><b>${esc(b.t)}</b><small>${esc(b.q)}</small></a>`).join("")}</div>`}
+const pvAllF=()=>PV.flatMap(b=>b.f.map(x=>x[0]));
+function pvUpd(){const all=pvAllF(),n=all.filter(k=>String(PVD[k]||"").trim()).length;$("pv-bar").style.width=n/all.length*100+"%";$("pv-txt").textContent=n+" de "+all.length+" campos escritos"}
+function pvForm(){
+ $("pv-form").innerHTML=PV.map((b,i)=>`<details class="deg"${i===0?" open":""}><summary><span>${i+1}</span><b>${esc(b.t)}</b><small></small></summary>
+ <div class="pvf"><small>Fórmula</small>${esc(b.formula)}</div><div class="pve"><small>Exemplo</small>${esc(b.ex)}</div>
+ ${b.f.map(([k,l,ml])=>`<label class="fl">${esc(l)}${ml?`<textarea data-k="${k}" rows="4">${esc(PVD[k]||"")}</textarea>`:`<input data-k="${k}" value="${esc(PVD[k]||"")}">`}</label>`).join("")}</details>`).join("");
+ $("pv-form").querySelectorAll("input,textarea").forEach(el=>el.oninput=()=>{PVD[el.dataset.k]=el.value;pvSave();pvUpd()});
+ $("pv-send").onclick=()=>{cp("Usa a skill criar-produto. Quero criar a minha página de vendas com a estrutura de 13 blocos da Cátia, por esta ordem. Revê os meus textos comigo, completa o que falta (sem inventar provas nem números: escreve «A confirmar») e depois desenha a página com o meu kit de marca.\n\n"+PV.map((b,i)=>`${i+1}. ${b.t.toUpperCase()}\n`+b.f.map(([k,l])=>`${l}: ${PVD[k]||"(vazio)"}`).join("\n")).join("\n\n"),"Página copiada");$("pv-how").hidden=false};
+ $("pv-reset").onclick=()=>{const b=$("pv-reset");if(b.dataset.ok){PVD={};pvSave();show();toast("Página limpa")}else{b.dataset.ok=1;b.textContent="Carrega outra vez para limpar";setTimeout(()=>{if($("pv-reset")){delete $("pv-reset").dataset.ok;$("pv-reset").textContent="Limpar tudo"}},3000)}};
+ pvUpd()}
+
 const VCHK=["A promessa da página é uma coisa que consegues mesmo entregar","Os testemunhos e números são reais e tens autorização","O botão leva ao link de pagamento verdadeiro","Fizeste uma compra de teste do início ao fim","Termos, devoluções, privacidade e Livro de Reclamações estão no rodapé","A página foi vista no telemóvel"];
 const fill2=id=>{
  if(id==="escada")$("eixos").innerHTML=EIXOS.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("");
  if(id==="escada-degrau"){const t=x=>x.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("");$("partes").innerHTML=t(PARTES);$("partes2").innerHTML=t(PARTES2)}
  if(id==="escada-monta")epInit();
  if(id==="escada-regra")qcForm();
- if(id==="mapa")$("mapa-lista").innerHTML=[["c0","Começar","Conta no Claude e skills instaladas."],["m2","Escada de público","Sabes quem é o teu público e escolhes os produtos."],["m2p","Produto e estilo","O Claude cria o produto e a tua ficha de estilo."],["m3","Página de vendas","A página escrita e desenhada com o teu estilo."],["m1a","Montagem técnica","Domínio, pagamentos, emails e acesso a funcionar."],["m4","Usabilidade e gestão","As alunas não se perdem e tu geres tudo num painel."]].map(([g,t,s])=>{const ls=LESSONS.filter(l=>l.g===g||(g==="m1a"&&(l.g==="m1b"||l.g==="m1c")));return`<li><b>${esc(t)}</b><br><span class="note">${esc(s)}</span><br>${ls.map(l=>`<a href="#${l.id}">${esc(l.t)}</a>`).join(" · ")}</li>`}).join("");
- if(id==="estilo"){const EK="vca-estilo";let ok=[];try{ok=JSON.parse(localStorage.getItem(EK)||"[]")}catch(e){}
-  $("est-list").innerHTML=EST.map(([t,d])=>`<label class="chk"><input type="checkbox" data-p="${esc(t)}" ${ok.includes(t)?"checked":""}><span><b>${esc(t)}</b><small>${esc(d)}</small></span></label>`).join("");
-  for(const c of $("est-list").querySelectorAll("input"))c.addEventListener("change",()=>{ok=c.checked?[...ok,c.dataset.p]:ok.filter(x=>x!==c.dataset.p);try{localStorage.setItem(EK,JSON.stringify(ok))}catch(e){}})}
- if(id==="vendas")$("vendas-sec").innerHTML=VSEC.map(([t,d])=>`<li><b>${esc(t)}</b> ${esc(d)}</li>`).join("");
- if(id==="vendas")$("vendas-check").innerHTML=VCHK.map(x=>`<li>${esc(x)}</li>`).join("");
+ if(id==="mapa")$("mapa-lista").innerHTML=[["c0","Começar","Conta no Claude e skills instaladas."],["m2","Escada de público","Sabes quem é o teu público e escolhes os produtos."],["m2p","Produto","O Claude cria o produto que escolheste."],["m2e","Identidade visual","Pesquisas referências, cores, fontes, logótipo e fotos, e juntas tudo num kit."],["m3","Página de vendas","Escreves os 13 blocos da estrutura da Cátia e o Claude desenha a página."],["m1a","Montagem técnica","Domínio, pagamentos, emails e acesso a funcionar."],["m4","Usabilidade e gestão","As alunas não se perdem e tu geres tudo num painel."]].map(([g,t,s])=>{const ls=LESSONS.filter(l=>l.g===g||(g==="m1a"&&(l.g==="m1b"||l.g==="m1c")));return`<li><b>${esc(t)}</b><br><span class="note">${esc(s)}</span><br>${ls.map(l=>`<a href="#${l.id}">${esc(l.t)}</a>`).join(" · ")}</li>`}).join("");
+ if(id==="est-cores"){$("pals").innerHTML=PALS.map(([n,c])=>`<button type="button" class="pal" data-c="${c.join(" ")}"><span class="sw">${c.map(x=>`<span style="background:${x}"></span>`).join("")}</span><b>${esc(n)}</b><small>${c.join(" · ")}</small></button>`).join("");
+  $("pals").querySelectorAll(".pal").forEach(b=>b.onclick=()=>cp(b.querySelector("b").textContent+": "+PROLE.map((r,i)=>r+" "+b.dataset.c.split(" ")[i]).join(", "),"Paleta copiada"));
+  $("cor-sig").innerHTML=CORSIG.map(([c,s])=>`<span><b>${esc(c)}</b> · ${esc(s)}</span>`).join("")}
+ if(id==="est-fontes")$("fpairs").innerHTML=FPAIRS.map(([t,x,s])=>`<div class="fp"><span class="h" style="font-family:'${t}',serif">${esc(t)}</span><span class="x" style="font-family:'${x}',sans-serif">Texto em ${esc(x)}: lê-se bem no telemóvel?</span><small>${esc(s)}</small></div>`).join("");
+ if(id==="est-kit")kitInit();
+ if(id==="vendas")pvWf();
+ if(["vp-topo","vp-problema","vp-oferta","vp-confianca"].includes(id))pvLesson(id);
+ if(id==="vp-montar"){pvForm();$("vendas-check").innerHTML=VCHK.map(x=>`<li>${esc(x)}</li>`).join("")}
+ wireCp();
  if(id==="paginas"){
   const all=PG.flatMap(s=>s[1].map(x=>x[0]));
   const upd=()=>{const n=all.filter(x=>pgOk.includes(x)).length;$("pg-bar").style.width=n/all.length*100+"%";$("pg-txt").textContent=n+" de "+all.length+" páginas prontas"};
@@ -1611,7 +1894,7 @@ const show=()=>{
  const i=Math.max(0,LESSONS.findIndex(l=>l.id===id));const L=LESSONS[i];
  const tpl=$("t-"+L.id);
  const prev=LESSONS[i-1],next=LESSONS[i+1];
- const head=L.id==="inicio"?"":`<div class="band"><div class="bandtop"><b>${L.g==="m1b"?"Módulo 4 · Passo "+esc(L.ic):esc(gname[L.g])}</b><span>Viral Club Academy</span></div><h1>${esc(L.t)}</h1><span class="meta">${esc(L.d)}</span></div>`;
+ const head=L.id==="inicio"?"":`<div class="band"><div class="bandtop"><b>${L.g==="m1b"?"Módulo 5 · Passo "+esc(L.ic):esc(gname[L.g])}</b><span>Viral Club Academy</span></div><h1>${esc(L.t)}</h1><span class="meta">${esc(L.d)}</span></div>`;
  const fim=`<div class="finish"><p>${feito.includes(L.id)?"Já marcaste esta aula como concluída.":"Fizeste tudo desta aula? Marca-a para a barra de progresso avançar."}</p><button type="button" class="btn ${feito.includes(L.id)?"ok":"pink"}" id="feito">${feito.includes(L.id)?"✓ Concluída":"Marcar como concluída"}</button></div>
  <nav class="pager" aria-label="Aula anterior e seguinte">${prev?`<a class="pg" href="#${prev.id}"><span class="rb">←</span><span><small>Anterior</small>${esc(prev.t)}</span></a>`:"<span></span>"}${next?`<a class="pg next" href="#${next.id}"><span><small>Seguinte</small>${esc(next.t)}</span><span class="rb">→</span></a>`:""}</nav>`;
  const v=$("view");v.innerHTML=head;v.appendChild(tpl.content.cloneNode(true));v.insertAdjacentHTML("beforeend",fim);
