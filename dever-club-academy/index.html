@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapa técnico da Viral Club Academy</title>
-<meta name="claude:search" content="Aula em formato de plataforma de cursos que mostra, passo a passo, como montar uma escola online com Cloudflare, Supabase, Resend, Stripe, GitHub e Vercel. Tem menu lateral com as aulas, barra de progresso, botões para abrir cada serviço, esquemas e ilustrações de cada ecrã, código para copiar, tabela de chaves, erros comuns e custos. Visual branco, roxo e rosa, com tema claro e escuro.">
+<title>Monta a tua escola online</title>
+<meta name="claude:search" content="Plataforma de curso em quatro módulos para montar uma escola online: estrutura técnica com Cloudflare, Supabase, Resend, Stripe e Vercel; escada de infoprodutos com formulário e calculadora de faturação; página de vendas; e usabilidade e gestão, com lista de páginas esquecidas, backoffice de alunas e mensagens automáticas. Menu lateral, progresso, esquemas, ilustrações de ecrãs e código para copiar, em branco, roxo e rosa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
@@ -269,6 +269,36 @@ footer.foot{font-size:13px;color:var(--dim);padding:0 16px 30px}
 @media(min-width:900px){footer.foot{padding:0 48px 36px}}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:var(--active-bg);color:var(--active-ink);padding:12px 20px;border-radius:99px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:80}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Formulários e checklists */
+.fl{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--text2);margin-top:10px}
+.fl input,.fl textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--input);border:1px solid var(--edge2);border-radius:14px;padding:11px 14px;min-height:46px;width:100%}
+.fl textarea{min-height:70px;resize:vertical}
+.fl input:focus,.fl textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 18%,transparent)}
+.deg{background:var(--card);border-radius:var(--r);padding:20px 22px;margin:0 0 14px;border-left:5px solid var(--red)}
+.deg:last-child{border-left-color:var(--rose)}
+.deg h3{display:flex;gap:10px;align-items:center}
+.deg h3 span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-size:14px}
+[data-tema="escuro"] .deg h3 span{color:#1A1028}
+.deg .row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.deg .hint{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.resrow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:12px;align-items:center;margin:0 0 10px;font-size:14.5px}
+.resrow .t{height:22px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--rose));min-width:3px}
+.restot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;border-top:1px solid var(--edge);padding-top:14px;margin-top:6px}
+.restot b{font-size:34px;font-weight:600;color:var(--red)}
+.chk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:16px;padding:14px 16px;margin:0 0 8px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--rose);margin:2px 0 0}
+.chk b{display:block;font-size:15.5px}
+.chk small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}
+.chk:has(input:checked){background:var(--soft)}
+.pgsec{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);margin:22px 0 10px}
+table.mini{font-size:12.5px;margin:0;background:transparent}
+table.mini th,table.mini td{padding:6px 8px}
+.pbar{display:inline-block;width:70px;height:6px;border-radius:9px;background:var(--glass3);overflow:hidden;vertical-align:middle}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--rose))}
+.warn2{color:var(--rose);font-weight:600}
+.shot.bo .bd{grid-template-columns:minmax(0,130px) minmax(0,1fr)}
+.lock{display:inline-block;font-size:11px;font-weight:700;background:var(--pinksoft);color:var(--rose);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -281,8 +311,8 @@ footer.foot{font-size:13px;color:var(--dim);padding:0 16px 30px}
     <div class="side-head">
       <button type="button" class="railbtn" id="menubtn" aria-controls="drawer" aria-expanded="false" aria-label="Abrir o menu completo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <div class="side-full">
-        <div class="side-top"><span class="side-back">Viral Club Academy · Dever</span><button type="button" class="closenav" id="closenav" aria-label="Fechar o menu">✕</button></div>
-        <a class="side-title" href="#inicio">Como montei a <em>Viral Club Academy</em></a>
+        <div class="side-top"><span class="side-back">Viral Club Academy · Plataforma</span><button type="button" class="closenav" id="closenav" aria-label="Fechar o menu">✕</button></div>
+        <a class="side-title" href="#inicio">Monta a tua <em>escola online</em></a>
         <div class="side-prog">
           <div class="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gbarwrap"><i id="gbar"></i></div>
           <div class="side-prog-t"><span id="gtxt">0% concluído</span><span id="gcount"></span></div>
@@ -306,7 +336,7 @@ footer.foot{font-size:13px;color:var(--dim);padding:0 16px 30px}
 <template id="t-inicio">
 <div class="cover">
   <span class="hello"><span class="live"></span>Dever · estrutura técnica</span>
-  <h1>Como montei a <em>Viral Club Academy</em> com 5 serviços</h1>
+  <h1>Monta a tua <em>escola online</em>, do zero ao backoffice</h1>
   <p class="sub">O Cloudflare guarda o domínio, a Vercel serve o site, o Supabase guarda as alunas e os vídeos, a Stripe recebe o dinheiro e o Resend envia os emails. Segue as aulas por ordem: cada uma usa o que montaste na anterior.</p>
   <div class="resume"><span class="av">V</span><div class="rt"><small id="rsmall">Começa aqui</small><b id="rtitle">O percurso da compra</b></div><a class="btn primary" id="rbtn" href="#percurso">Continuar →</a></div>
 </div>
@@ -342,6 +372,13 @@ footer.foot{font-size:13px;color:var(--dim);padding:0 16px 30px}
 <div><b>5 serviços</b>Cloudflare, Supabase, Resend, Stripe e Vercel, mais o GitHub para guardar o código.</div>
 <div><b>1 percurso</b>Compra na Stripe → aviso ao site → registo no Supabase → email para entrar.</div>
 <div><b>Ordem certa</b>Domínio, base de dados, emails, pagamentos, site e, só no fim, o webhook e o teste.</div>
+</div>
+<p class="label">Os 4 módulos</p>
+<div class="svc">
+<a href="#percurso"><span class="lg" style="background:var(--red)">1</span><span><b>Estrutura técnica</b><small>Domínio, base de dados, emails, pagamentos e site</small></span><span class="go">›</span></a>
+<a href="#escada"><span class="lg" style="background:var(--rose)">2</span><span><b>Escada de infoprodutos</b><small>Do grátis à mentoria, com os teus números</small></span><span class="go">›</span></a>
+<a href="#vendas"><span class="lg" style="background:var(--dim)">3</span><span><b>Página de vendas</b><small>Em preparação</small></span><span class="go">›</span></a>
+<a href="#paginas"><span class="lg" style="background:var(--red)">4</span><span><b>Usabilidade e gestão</b><small>Páginas esquecidas, backoffice e mensagens</small></span><span class="go">›</span></a>
 </div>
 <div class="btnrow"><a class="btn primary" href="#percurso">Começar a aula 1 →</a><a class="btn" href="#chaves">Ver a tabela de chaves</a><a class="btn" href="#erros">Erros comuns</a></div>
 </template>
@@ -783,23 +820,189 @@ const { data } = await supabase.storage.from("videos")
 <div class="box bordo"><h3>Ordem de montagem resumida</h3><p>Domínio no Cloudflare → projeto e tabelas no Supabase → domínio verificado no Resend e SMTP no Supabase → produtos na Stripe → site na Vercel com as chaves → registos DNS → webhook → compra de teste → modo real.</p></div>
 </template>
 
+<!-- ================== MÓDULO 2 · ESCADA ================== -->
+<template id="t-escada">
+<p class="lead">Uma escada de infoprodutos é o caminho que uma pessoa faz contigo: entra pelo grátis, faz uma primeira compra pequena e, se gostar, sobe para produtos maiores. <strong>Cada degrau existe para levar ao seguinte.</strong></p>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 330" role="img" aria-label="Escada com cinco degraus a subir: isca gratuita, low ticket, produto principal, recorrente e high ticket. Em cada degrau há menos pessoas e o preço é maior.">
+<rect class="bxs" x="20" y="250" width="170" height="70" rx="14"/><text class="t" x="105" y="280" text-anchor="middle">1 · Grátis</text><text class="m" x="105" y="302" text-anchor="middle">0 € · muitas pessoas</text>
+<rect class="bxs" x="195" y="195" width="170" height="125" rx="14"/><text class="t" x="280" y="225" text-anchor="middle">2 · Low ticket</text><text class="m" x="280" y="247" text-anchor="middle">7 a 30 €</text>
+<rect class="bxa" x="370" y="140" width="170" height="180" rx="14"/><text class="t w" x="455" y="170" text-anchor="middle">3 · Principal</text><text class="w" x="455" y="192" text-anchor="middle">47 a 197 €</text>
+<rect class="bxa" x="545" y="85" width="170" height="235" rx="14"/><text class="t w" x="630" y="115" text-anchor="middle">4 · Recorrente</text><text class="w" x="630" y="137" text-anchor="middle">clube mensal</text>
+<rect class="bxp" x="720" y="30" width="160" height="290" rx="14"/><text class="t w" x="800" y="60" text-anchor="middle">5 · High ticket</text><text class="w" x="800" y="82" text-anchor="middle">mentoria · 1 000 €+</text>
+<text class="p" x="20" y="40">menos pessoas, mais valor por pessoa →</text>
+</svg></div><figcaption>A forma importa mais do que os preços exatos: muita gente em baixo, pouca gente em cima.</figcaption></figure>
+<div class="scroll"><table class="stack"><thead><tr><th>Degrau</th><th>Para que serve</th><th>Exemplos</th><th>Preço típico</th></tr></thead><tbody id="degt"></tbody></table></div>
+<div class="box bordo"><h3>O erro mais comum</h3><p>Começar pelo degrau 5, ou ter cinco produtos soltos que não se ligam. Uma escada pequena e ligada (grátis → 1 produto pago → próximo passo) vende mais do que muitos produtos sem caminho.</p></div>
+<div class="btnrow"><a class="btn primary" href="#escada-monta">Montar a minha escada →</a></div>
+</template>
+
+<template id="t-escada-monta">
+<p class="lead">Preenche um degrau de cada vez. <strong>Não precisas dos cinco para começar:</strong> o grátis e um produto pago já são uma escada. O que escreves fica guardado neste browser.</p>
+<div class="box yellow"><h3>Objetivo de faturação</h3><p>Quanto queres faturar por mês, antes de taxas e anúncios?</p><label class="fl">Meta mensal (€)<input type="number" min="0" step="50" id="esc-meta" inputmode="numeric"></label></div>
+<div id="esc-form"></div>
+<p class="label">A tua escada em números</p>
+<div class="box"><div id="esc-res"></div></div>
+<div class="btnrow"><button class="btn primary" type="button" id="esc-copy">Copiar a minha escada</button><button class="btn" type="button" id="esc-prompt">Copiar pedido ao Claude</button><button class="btn" type="button" id="esc-reset">Limpar tudo</button></div>
+<p class="note">O pedido ao Claude junta o que escreveste e pede-lhe para rever a escada, apontar degraus que não se ligam e sugerir nomes e promessas. Ele não inventa números de vendas: os que puseres aqui são estimativas tuas.</p>
+</template>
+
+<template id="t-escada-ligar">
+<p class="lead">Uma escada só funciona se houver uma ponte entre degraus. <strong>A ponte é sempre uma oferta, no momento certo, para quem acabou de ter um resultado.</strong></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Ponte</th><th>Quando aparece</th><th>Como se monta</th></tr></thead><tbody id="pontes"></tbody></table></div>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 190" role="img" aria-label="Fluxo de compra: página de vendas, checkout com order bump, página de obrigada com upsell, email de boas-vindas e oferta do próximo degrau ao fim de alguns dias.">
+<defs><marker id="pe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bx" x="10" y="60" width="150" height="70" rx="14"/><text class="t" x="85" y="100" text-anchor="middle">Página</text>
+<rect class="bxa" x="190" y="60" width="160" height="70" rx="14"/><text class="t w" x="270" y="92" text-anchor="middle">Checkout</text><text class="w" x="270" y="114" text-anchor="middle">+ order bump</text>
+<rect class="bxa" x="380" y="60" width="160" height="70" rx="14"/><text class="t w" x="460" y="92" text-anchor="middle">Obrigada</text><text class="w" x="460" y="114" text-anchor="middle">+ upsell</text>
+<rect class="bxs" x="570" y="60" width="140" height="70" rx="14"/><text class="t" x="640" y="92" text-anchor="middle">Email</text><text class="m" x="640" y="114" text-anchor="middle">boas-vindas</text>
+<rect class="bxp" x="740" y="60" width="150" height="70" rx="14"/><text class="t w" x="815" y="92" text-anchor="middle">Dia 3 a 7</text><text class="w" x="815" y="114" text-anchor="middle">próximo degrau</text>
+<path class="lp" d="M160 95H188" marker-end="url(#pe)"/><path class="lp" d="M350 95H378" marker-end="url(#pe)"/><path class="lp" d="M540 95H568" marker-end="url(#pe)"/><path class="lp" d="M710 95H738" marker-end="url(#pe)"/>
+</svg></div><figcaption>Cada seta é um sítio onde a aluna pode subir um degrau sem teres de lhe escrever à mão.</figcaption></figure>
+<div class="box bordo"><h3>Regra das ofertas</h3><p>Oferece o próximo degrau só depois de a pessoa ter um resultado com o atual: acabou o módulo 1, usou o primeiro prompt, publicou o primeiro post. Oferta antes do resultado parece pressão; depois do resultado parece ajuda.</p></div>
+</template>
+
+<!-- ================== MÓDULO 3 · PÁGINA DE VENDAS ================== -->
+<template id="t-vendas">
+<div class="box yellow"><h3>Em preparação</h3><p>Este módulo vai ter a estrutura da página de vendas, secção a secção, com o que escrever em cada uma e um pedido ao Claude para a montar com a tua marca.</p></div>
+<p class="label">Enquanto não chega: antes de pôr qualquer página à venda</p>
+<ul class="ticks" id="vendas-check"></ul>
+</template>
+
+<!-- ================== MÓDULO 4 · USABILIDADE E GESTÃO ================== -->
+<template id="t-paginas">
+<p class="lead">Toda a gente se lembra da página de vendas e das aulas. <strong>Quase ninguém se lembra das páginas que fazem a aluna não te mandar mensagem a pedir ajuda.</strong> Marca as que já tens.</p>
+<div class="bar" style="margin:0 0 6px"><i id="pg-bar"></i></div><p class="note" id="pg-txt"></p>
+<div id="pg-list"></div>
+<div class="box bordo"><h3>Obrigatório em Portugal</h3><p>Uma loja online tem de mostrar a ligação para o Livro de Reclamações Eletrónico, os teus dados (nome ou empresa, NIF, contacto), os termos com a política de devolução e a política de privacidade (RGPD). Confirma os detalhes com o teu contabilista ou jurista.</p></div>
+</template>
+
+<template id="t-backoffice">
+<p class="lead">O backoffice é a tua sala de controlo: <strong>ver quem são as alunas, ajudar uma em 30 segundos e perceber o que está a correr mal</strong>, sem abrir o Supabase.</p>
+<div class="shot bo" role="img" aria-label="Ilustração de um backoffice com menu Alunas selecionado e uma tabela de alunas com nome, curso, progresso e último acesso.">
+<div class="tb"><i></i><i></i><i></i><span>nomedaescola.com/backoffice/alunas</span></div>
+<div class="bd"><ul><li>Painel</li><li class="on">Alunas</li><li>Compras</li><li>Mensagens</li><li>Avisos</li><li>Alertas</li><li>Calendário</li></ul>
+<div class="pn"><b>Alunas · 3 de 128</b>
+<table class="mini"><thead><tr><th>Aluna</th><th>Curso</th><th>Progresso</th><th>Último acesso</th></tr></thead><tbody>
+<tr><td>Ana M.</td><td>All-in</td><td><span class="pbar"><i style="width:72%"></i></span></td><td>hoje</td></tr>
+<tr><td>Rita S.</td><td>Máquina</td><td><span class="pbar"><i style="width:15%"></i></span></td><td class="warn2">há 12 dias</td></tr>
+<tr><td>Joana P.</td><td>All-in</td><td><span class="pbar"><i style="width:100%"></i></span></td><td>ontem</td></tr>
+</tbody></table><span class="fake">Reenviar convite</span></div></div></div>
+<p class="shotcap">Ilustração com nomes inventados.</p>
+<p class="label">O que tem de ter</p>
+<div class="errs" id="bo-list"></div>
+<p class="label">Base de dados do backoffice</p>
+<p>Corre isto no SQL Editor do Supabase, depois das tabelas da aula 2. Cria a lista de administradoras, as notas internas, os avisos e o registo de mensagens enviadas.</p>
+<div class="code"><span class="lang">SQL</span><button class="copy" type="button">Copiar</button><pre><code>-- Quem pode entrar no backoffice
+create table public.admins (user_id uuid primary key references auth.users on delete cascade);
+create or replace function public.e_admin() returns boolean
+  language sql stable security definer set search_path = public
+  as $$ select exists (select 1 from admins where user_id = auth.uid()) $$;
+alter table public.admins enable row level security;
+
+-- As administradoras veem todas as compras e todo o progresso
+create policy "admin ve compras" on public.compras for all to authenticated
+  using (e_admin()) with check (e_admin());
+create policy "admin ve progresso" on public.progresso for select to authenticated
+  using (e_admin());
+
+-- Notas internas sobre cada aluna (a aluna não as vê)
+create table public.notas (
+  id bigint generated always as identity primary key,
+  email text not null,
+  texto text not null,
+  autora uuid default auth.uid(),
+  criado_em timestamptz default now()
+);
+alter table public.notas enable row level security;
+create policy "so admin" on public.notas for all to authenticated
+  using (e_admin()) with check (e_admin());
+
+-- Avisos que aparecem dentro da plataforma
+create table public.avisos (
+  id bigint generated always as identity primary key,
+  titulo text not null,
+  texto text not null,
+  produto text,                       -- vazio = para todas
+  ativo boolean default true,
+  criado_em timestamptz default now()
+);
+alter table public.avisos enable row level security;
+create policy "alunas leem avisos ativos" on public.avisos for select to authenticated
+  using (ativo);
+create policy "admin gere avisos" on public.avisos for all to authenticated
+  using (e_admin()) with check (e_admin());
+
+-- Registo de mensagens enviadas (para não repetir e para suporte)
+create table public.mensagens (
+  id bigint generated always as identity primary key,
+  email text not null,
+  tipo text not null,                 -- ex.: 'boas-vindas', 'parada-7-dias'
+  canal text not null default 'email',
+  enviado_em timestamptz default now()
+);
+alter table public.mensagens enable row level security;
+create policy "so admin" on public.mensagens for all to authenticated
+  using (e_admin()) with check (e_admin());
+
+-- Por fim, torna-te administradora (troca pelo teu email)
+insert into public.admins (user_id)
+  select id from auth.users where email = 'o-teu-email@exemplo.com';</code></pre></div>
+<div class="box yellow"><h3>Ações sensíveis ficam no servidor</h3><p>Dar acesso, reenviar convites e reembolsar usam a chave secreta do Supabase ou da Stripe. Fazem-se em rotas do site que primeiro confirmam <code>e_admin()</code>, nunca diretamente do navegador.</p></div>
+</template>
+
+<template id="t-mensagens">
+<p class="lead">As mensagens certas, na hora certa, fazem a aluna entrar, avançar e comprar o próximo degrau. <strong>Começa pelas automáticas: são as que trabalham enquanto dormes.</strong></p>
+<figure class="fig"><div class="sc">
+<svg class="sv" viewBox="0 0 900 200" role="img" aria-label="Linha do tempo de mensagens depois da compra: dia 0 boas-vindas, dia 1 primeira aula, dia 3 se não entrou lembrete, dia 7 se parou ajuda, quando termina parabéns e próximo degrau.">
+<path class="lp" d="M40 80 H860"/>
+<g><circle class="bxa" cx="60" cy="80" r="14"/><text x="60" y="122" text-anchor="middle" font-weight="600">Dia 0</text><text class="m" x="60" y="142" text-anchor="middle">boas-vindas</text>
+<circle class="bxa" cx="250" cy="80" r="14"/><text x="250" y="122" text-anchor="middle" font-weight="600">Dia 1</text><text class="m" x="250" y="142" text-anchor="middle">começa pela aula 1</text>
+<circle class="bxa" cx="440" cy="80" r="14"/><text x="440" y="122" text-anchor="middle" font-weight="600">Dia 3</text><text class="m" x="440" y="142" text-anchor="middle">se ainda não entrou</text>
+<circle class="bxa" cx="630" cy="80" r="14"/><text x="630" y="122" text-anchor="middle" font-weight="600">Dia 7+</text><text class="m" x="630" y="142" text-anchor="middle">se parou: precisas de ajuda?</text>
+<circle class="bxp" cx="830" cy="80" r="16"/><text class="p" x="830" y="122" text-anchor="middle">Terminou</text><text class="m" x="830" y="142" text-anchor="middle">parabéns + próximo degrau</text></g>
+</svg></div><figcaption>Cada mensagem fica registada na tabela «mensagens», para não a enviar duas vezes.</figcaption></figure>
+<div class="scroll"><table class="stack"><thead><tr><th>Mensagem</th><th>Quando</th><th>Canal</th><th>Como se faz</th></tr></thead><tbody id="msg-t"></tbody></table></div>
+<div class="grid2">
+<div class="box"><h3>Email em massa</h3><p>Novidades, lives e lançamentos vão pelo Resend (Audiences e Broadcasts). Só para quem aceitou receber e sempre com «cancelar subscrição».</p></div>
+<div class="box"><h3>Avisos na plataforma</h3><p>Para o que só interessa a quem está lá dentro: aula nova, live amanhã, manutenção. Aparecem num banner, a partir da tabela «avisos».</p></div>
+<div class="box pink"><h3>RGPD</h3><p>Emails de compra e acesso podes sempre enviar. Emails de marketing só com consentimento, guardado com data. Na plataforma, uma opção para deixar de receber.</p></div>
+<div class="box"><h3>WhatsApp</h3><p>Bom para grupo da comunidade e avisos urgentes. Não serve para enviar acessos: o acesso vai sempre por email, para ficar registado.</p></div>
+</div>
+</template>
+
+<template id="t-usab-teste">
+<p class="lead">Antes de abrir as portas, pede a uma pessoa que não sabe nada para comprar e entrar, <strong>no telemóvel dela</strong>, enquanto tu só observas. Onde ela hesitar, a página precisa de mudar.</p>
+<ul class="ticks" id="ut-list"></ul>
+<div class="box bordo"><h3>As 3 perguntas no fim</h3><p>«Onde é que ficaste com dúvidas?», «O que esperavas que acontecesse e não aconteceu?» e «Se te esquecesses da senha amanhã, sabias o que fazer?». Escreve as respostas: são a lista de melhorias.</p></div>
+</template>
+
 <script>
 {
 const LESSONS=[
- {id:"inicio",g:"Começar",ic:"◆",t:"Visão geral",d:"O mapa completo da escola"},
- {id:"percurso",g:"Começar",ic:"→",t:"Percurso da compra",d:"Da página ao primeiro vídeo"},
- {id:"contas",g:"Começar",ic:"✓",t:"Contas a criar",d:"6 serviços e o caderno de chaves"},
- {id:"cloudflare",g:"Montagem",ic:"1",t:"Cloudflare",d:"Domínio, DNS e email · 20 min"},
- {id:"supabase",g:"Montagem",ic:"2",t:"Supabase",d:"Alunas, compras e vídeos · 40 min"},
- {id:"resend",g:"Montagem",ic:"2B",t:"Resend",d:"Emails com o teu domínio · 20 min"},
- {id:"stripe",g:"Montagem",ic:"3",t:"Stripe",d:"Produtos, preços e pagamentos · 30 min"},
- {id:"vercel",g:"Montagem",ic:"4",t:"GitHub e Vercel",d:"Site no ar com domínio · 30 min"},
- {id:"webhook",g:"Montagem",ic:"5",t:"Webhook",d:"A peça que liga tudo"},
- {id:"acesso",g:"Montagem",ic:"6",t:"Proteger as aulas",d:"Login e acesso por compra"},
- {id:"testes",g:"Montagem",ic:"7",t:"Testar e lançar",d:"Compra de teste e modo real"},
- {id:"chaves",g:"Consulta",ic:"#",t:"Tabela de chaves",d:"Onde se tira e onde se cola"},
- {id:"erros",g:"Consulta",ic:"!",t:"Erros comuns",d:"11 problemas e a solução"},
- {id:"custos",g:"Consulta",ic:"€",t:"Custos por mês",d:"Quanto custa manter a escola"}];
+ {id:"inicio",g:"m1a",ic:"◆",t:"Visão geral",d:"O mapa completo da escola"},
+ {id:"percurso",g:"m1a",ic:"→",t:"Percurso da compra",d:"Da página ao primeiro vídeo"},
+ {id:"contas",g:"m1a",ic:"✓",t:"Contas a criar",d:"6 serviços e o caderno de chaves"},
+ {id:"cloudflare",g:"m1b",ic:"1",t:"Cloudflare",d:"Domínio, DNS e email · 20 min"},
+ {id:"supabase",g:"m1b",ic:"2",t:"Supabase",d:"Alunas, compras e vídeos · 40 min"},
+ {id:"resend",g:"m1b",ic:"2B",t:"Resend",d:"Emails com o teu domínio · 20 min"},
+ {id:"stripe",g:"m1b",ic:"3",t:"Stripe",d:"Produtos, preços e pagamentos · 30 min"},
+ {id:"vercel",g:"m1b",ic:"4",t:"GitHub e Vercel",d:"Site no ar com domínio · 30 min"},
+ {id:"webhook",g:"m1b",ic:"5",t:"Webhook",d:"A peça que liga tudo"},
+ {id:"acesso",g:"m1b",ic:"6",t:"Proteger as aulas",d:"Login e acesso por compra"},
+ {id:"testes",g:"m1b",ic:"7",t:"Testar e lançar",d:"Compra de teste e modo real"},
+ {id:"chaves",g:"m1c",ic:"#",t:"Tabela de chaves",d:"Onde se tira e onde se cola"},
+ {id:"erros",g:"m1c",ic:"!",t:"Erros comuns",d:"11 problemas e a solução"},
+ {id:"custos",g:"m1c",ic:"€",t:"Custos por mês",d:"Quanto custa manter a escola"},
+ {id:"escada",g:"m2",ic:"A",t:"O que é a escada",d:"5 degraus, do grátis à mentoria"},
+ {id:"escada-monta",g:"m2",ic:"B",t:"Monta a tua escada",d:"Preenche e vê os números"},
+ {id:"escada-ligar",g:"m2",ic:"C",t:"Ligar os degraus",d:"Order bump, upsell e ofertas"},
+ {id:"vendas",g:"m3",ic:"PV",t:"Estrutura da página",d:"Em preparação",soon:true},
+ {id:"paginas",g:"m4",ic:"P",t:"Páginas esquecidas",d:"Registo, senha, faturas, RGPD…"},
+ {id:"backoffice",g:"m4",ic:"BO",t:"Backoffice de alunas",d:"Gerir, ajudar e dar acesso"},
+ {id:"mensagens",g:"m4",ic:"✉",t:"Mensagens e avisos",d:"Emails automáticos e em massa"},
+ {id:"usab-teste",g:"m4",ic:"✔",t:"Teste com uma pessoa real",d:"Ver onde a aluna se perde"}];
 const KEY="vca-dever-feito",TKEY="vca-dever-tema";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let feito=[];try{feito=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
@@ -816,13 +1019,13 @@ $("temabtn").addEventListener("click",()=>{tema=tema==="escuro"?"claro":"escuro"
 
 /* menu */
 const groups=[...new Set(LESSONS.map(l=>l.g))];
-const gname={"Começar":"Começar","Montagem":"Montagem, passo a passo","Consulta":"Consulta"};
-const drawNav=cur=>{$("navbody").innerHTML=groups.map(g=>`<p class="nav-g">${gname[g]}</p><ul class="navlist">${LESSONS.filter(l=>l.g===g).map(l=>`<li><a href="#${l.id}" class="${feito.includes(l.id)?"done":""}" ${l.id===cur?'aria-current="page"':""}><span class="ic">${feito.includes(l.id)?"✓":esc(l.ic)}</span><span class="tx"><b>${esc(l.t)}</b><small>${esc(l.d)}</small></span><span class="arr">›</span></a></li>`).join("")}</ul>`).join("");
+const gname={m1a:"Módulo 1 · Começar",m1b:"Módulo 1 · Montagem",m1c:"Módulo 1 · Consulta",m2:"Módulo 2 · Escada de infoprodutos",m3:"Módulo 3 · Página de vendas",m4:"Módulo 4 · Usabilidade e gestão"};
+const drawNav=cur=>{$("navbody").innerHTML=groups.map(g=>`<p class="nav-g">${gname[g]}</p><ul class="navlist">${LESSONS.filter(l=>l.g===g).map(l=>`<li><a href="#${l.id}" class="${feito.includes(l.id)?"done":""}" ${l.id===cur?'aria-current="page"':""}><span class="ic">${feito.includes(l.id)?"✓":esc(l.ic)}</span><span class="tx"><b>${esc(l.t)}${l.soon?'<span class="lock">em breve</span>':""}</b><small>${esc(l.d)}</small></span><span class="arr">›</span></a></li>`).join("")}</ul>`).join("");
  const pct=Math.round(feito.length/LESSONS.length*100);
  $("gbar").style.width=pct+"%";$("gbarwrap").setAttribute("aria-valuenow",pct);$("gtxt").textContent=pct+"% concluído";$("railpct").textContent=pct+"%";$("gcount").textContent=feito.length+" de "+LESSONS.length+" aulas"};
 
 /* ilustrações de ecrã */
-const shots=()=>{for(const s of document.querySelectorAll("#view .shot")){const m=s.dataset.menu.split("|");s.setAttribute("role","img");s.setAttribute("aria-label","Ilustração do painel "+s.dataset.url+", menu "+s.dataset.on+" selecionado");
+const shots=()=>{for(const s of document.querySelectorAll("#view .shot[data-menu]")){const m=s.dataset.menu.split("|");s.setAttribute("role","img");s.setAttribute("aria-label","Ilustração do painel "+s.dataset.url+", menu "+s.dataset.on+" selecionado");
  s.innerHTML=`<div class="tb"><i></i><i></i><i></i><span>${esc(s.dataset.url)}</span></div><div class="bd"><ul>${m.map(x=>`<li class="${x===s.dataset.on?"on":""}">${esc(x)}</li>`).join("")}</ul><div class="pn"><b>${esc(s.dataset.title)}</b><span class="ph" style="width:90%"></span><span class="ph" style="width:70%"></span><span class="ph" style="width:80%"></span><span class="fake">${esc(s.dataset.btn)}</span></div></div>`}};
 
 const chaves=[
@@ -856,21 +1059,139 @@ const fill=id=>{
  if(id==="inicio"){const prox=LESSONS.find(l=>l.id!=="inicio"&&!feito.includes(l.id));if(prox){$("rsmall").textContent=feito.length?"Continua onde ficaste":"Começa aqui";$("rtitle").textContent=prox.t;$("rbtn").href="#"+prox.id}else{$("rsmall").textContent="Terminaste";$("rtitle").textContent="Todas as aulas concluídas";$("rbtn").href="#chaves";$("rbtn").textContent="Rever chaves"}}
 };
 
+/* ===== Módulo 2: escada ===== */
+const DEG=[
+ {n:"Grátis (isca)",serve:"Trazer pessoas novas e mostrar que sabes resolver um problema pequeno.",ex:"Guia em PDF, aula curta, checklist, prompts, entregue por DM ou email.",preco:"0 €",p:0,v:0,dica:"Resolve uma coisa pequena e rápida. No fim, oferece o degrau 2."},
+ {n:"Low ticket",serve:"Transformar seguidora em cliente: a primeira compra é a mais difícil.",ex:"Mini curso, pack de modelos, análise rápida, workshop gravado.",preco:"7 a 30 €",p:19,v:60,dica:"Compra por impulso: resultado no próprio dia. Paga os anúncios."},
+ {n:"Produto principal",serve:"O teu método completo, do problema ao resultado.",ex:"Curso com módulos, programa de 30 dias, formação com exercícios.",preco:"47 a 197 €",p:97,v:15,dica:"É aqui que está a tua promessa grande. Oferece-o a quem comprou o degrau 2."},
+ {n:"Recorrente",serve:"Receita previsível todos os meses e alunas que ficam.",ex:"Clube mensal, comunidade, conteúdos novos todos os meses.",preco:"19 a 49 €/mês",p:29,v:30,dica:"Conta as alunas ativas, não as vendas novas: soma todos os meses."},
+ {n:"High ticket",serve:"Acompanhamento perto, para poucas pessoas, com resultado mais rápido.",ex:"Mentoria individual ou em grupo, implementação feita contigo.",preco:"1 000 €+",p:1500,v:1,dica:"Poucas vagas. Vende por conversa, não só por página."}];
+const EKEY="vca-escada";
+let esc2={meta:"",d:DEG.map(()=>({nome:"",preco:"",vendas:"",promessa:"",prox:""}))};
+try{const g=JSON.parse(localStorage.getItem(EKEY)||"null");if(g&&g.d&&g.d.length===5)esc2=g}catch(e){}
+const eGuardar=()=>{try{localStorage.setItem(EKEY,JSON.stringify(esc2))}catch(e){}};
+const num=x=>{const n=parseFloat(String(x).replace(",","."));return isFinite(n)&&n>0?n:0};
+const eur=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:0})+" €";
+const escRes=()=>{
+ const rows=esc2.d.map((d,i)=>({nome:d.nome||DEG[i].n,v:num(d.preco)*num(d.vendas)}));
+ const tot=rows.reduce((a,r)=>a+r.v,0),meta=num(esc2.meta),max=Math.max(...rows.map(r=>r.v),meta/3,1);
+ $("esc-res").innerHTML=rows.map((r,i)=>`<div class="resrow"><b>${i+1} · ${esc(r.nome)}</b><div class="t" style="width:${r.v/max*100}%"></div><span>${eur(r.v)}</span></div>`).join("")+
+ `<div class="restot"><b>${eur(tot)}</b><span>por mês${meta?` · ${Math.round(tot/meta*100)}% da meta de ${eur(meta)}`:""}</span></div>`+
+ (meta&&tot<meta?`<p class="note" style="margin-top:8px">Faltam ${eur(meta-tot)}. Antes de criar um produto novo, vê se consegues mais vendas nos degraus que já tens.</p>`:"")};
+const escForm=()=>{
+ $("esc-meta").value=esc2.meta;
+ $("esc-form").innerHTML=DEG.map((g,i)=>`<div class="deg"><h3><span>${i+1}</span>${esc(g.n)} <small class="note" style="font-weight:400">· ${esc(g.preco)}</small></h3>
+ <p class="hint">${esc(g.dica)}</p>
+ <div class="row"><label class="fl">Nome do produto<input data-i="${i}" data-k="nome" value="${esc(esc2.d[i].nome)}" placeholder="ex.: ${esc(g.ex.split(",")[0])}"></label>
+ <label class="fl">Preço (€)<input data-i="${i}" data-k="preco" inputmode="decimal" value="${esc(esc2.d[i].preco)}" placeholder="${g.p}"></label>
+ <label class="fl">${i===3?"Alunas ativas":"Vendas por mês"}<input data-i="${i}" data-k="vendas" inputmode="numeric" value="${esc(esc2.d[i].vendas)}" placeholder="${g.v}"></label></div>
+ <label class="fl">Promessa numa frase<input data-i="${i}" data-k="promessa" value="${esc(esc2.d[i].promessa)}" placeholder="Em [tempo], [resultado] sem [dor]"></label>
+ ${i<4?`<label class="fl">O que a leva ao degrau ${i+2}?<input data-i="${i}" data-k="prox" value="${esc(esc2.d[i].prox)}" placeholder="ex.: no fim do guia, oferta com desconto de 24 h"></label>`:""}</div>`).join("");
+ for(const inp of $("esc-form").querySelectorAll("input"))inp.addEventListener("input",()=>{esc2.d[inp.dataset.i][inp.dataset.k]=inp.value;eGuardar();escRes()});
+ $("esc-meta").addEventListener("input",()=>{esc2.meta=$("esc-meta").value;eGuardar();escRes()});
+ const texto=()=>esc2.d.map((d,i)=>`${i+1}. ${DEG[i].n}: ${d.nome||"(por definir)"} · ${d.preco||"?"} € · ${d.vendas||"?"} ${i===3?"alunas ativas":"vendas/mês"}\n   Promessa: ${d.promessa||"(por definir)"}${i<4?`\n   Leva ao degrau seguinte: ${d.prox||"(por definir)"}`:""}`).join("\n")+(esc2.meta?`\nMeta mensal: ${esc2.meta} €`:"");
+ const cp=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast("Não deu para copiar")}};
+ $("esc-copy").addEventListener("click",()=>cp("A minha escada de infoprodutos\n\n"+texto(),"Escada copiada"));
+ $("esc-prompt").addEventListener("click",()=>cp("Quero que revejas a minha escada de infoprodutos. Para cada degrau diz-me se a promessa é clara, se o preço faz sentido para o que entrego e se há uma ponte para o degrau seguinte. Aponta os degraus que não se ligam e sugere 2 nomes e 1 promessa melhor para cada produto. Não inventes números de vendas: os que estão aqui são estimativas minhas. Faz-me no máximo 3 perguntas antes de responderes.\n\n"+texto(),"Pedido copiado: cola na conversa com o Claude"));
+ $("esc-reset").addEventListener("click",()=>{if($("esc-reset").dataset.ok){esc2={meta:"",d:DEG.map(()=>({nome:"",preco:"",vendas:"",promessa:"",prox:""}))};eGuardar();show();toast("Escada limpa")}else{$("esc-reset").dataset.ok=1;$("esc-reset").textContent="Carrega outra vez para limpar";setTimeout(()=>{if($("esc-reset")){delete $("esc-reset").dataset.ok;$("esc-reset").textContent="Limpar tudo"}},3000)}});
+ escRes()};
+const PONTES=[
+ ["Oferta no fim do grátis","Na última página do guia ou no fim da aula grátis","Botão para o degrau 2 com um bónus se comprar em 24 ou 48 h"],
+ ["Order bump","No checkout, antes de pagar","Na Stripe: produto extra opcional (cross-sell) ou uma caixa no teu checkout"],
+ ["Upsell","Página de obrigada, logo depois de pagar","Oferta do degrau seguinte com desconto só nesta página"],
+ ["Email de resultado","Quando a aluna conclui um módulo","Mensagem automática a partir da tabela progresso"],
+ ["Convite ao clube","No fim do produto principal","«Queres continuar com conteúdo novo todos os meses?» com o 1.º mês em oferta ou desconto"],
+ ["Conversa","Alunas ativas e com resultados no clube","Convite pessoal para uma chamada de mentoria"]];
+/* ===== Módulo 4 ===== */
+const PG=[
+ ["Entrar e conta",[
+  ["Criar conta / registo","Para quem ainda não comprou: só email e nome. Explica o que ganha ao criar conta."],
+  ["Entrar","Campo de email e «Receber link». Diz «verifica a pasta de spam e promoções»."],
+  ["Não recebi o email / esqueci-me da senha","Botão para reenviar o link, com espera de 60 s entre pedidos."],
+  ["Mudar o email da conta","Muita gente compra com o email do trabalho e depois quer mudar."],
+  ["Sair (terminar sessão)","Visível no menu, também no telemóvel."]]],
+ ["Depois de pagar",[
+  ["Página de obrigada","«Pagamento recebido. Enviámos um email para X.» E o que fazer se não chegar."],
+  ["Pagamento pendente (Multibanco)","Explica que o acesso chega quando o pagamento for confirmado."],
+  ["Comprou com outro email","Instruções e um contacto para juntar as compras."],
+  ["Faturas e recibos","Ligação ao portal de cliente da Stripe ou recibo por email."]]],
+ ["Dentro da plataforma",[
+  ["Os meus cursos","Só o que comprou, com «continuar onde parei»."],
+  ["Curso sem acesso","Se abrir um curso que não comprou: o que é e botão para comprar, não um erro."],
+  ["Aula","Vídeo, materiais, marcar como concluída, anterior e seguinte."],
+  ["Progresso","Percentagem por curso e o próximo passo."],
+  ["Perfil","Nome, foto, preferências de emails (RGPD)."],
+  ["Avisos","Banner com aula nova, live ou manutenção."],
+  ["Ajuda / suporte","Perguntas frequentes e um contacto com prazo de resposta."]]],
+ ["Legal e erros",[
+  ["Termos e condições","Inclui acesso, duração, reembolsos e direito de livre resolução em conteúdos digitais."],
+  ["Política de privacidade","Que dados guardas, para quê, por quanto tempo e como pedir para apagar."],
+  ["Cookies","Só se usares cookies além das necessárias (análise, píxeis de anúncios)."],
+  ["Livro de Reclamações Eletrónico","Ligação visível no rodapé."],
+  ["Apagar conta","Pedido de eliminação dos dados (RGPD)."],
+  ["Página 404","«Esta página não existe» com botão para os teus cursos."],
+  ["Manutenção","Uma página simples para quando estás a mudar alguma coisa."]]]];
+const PKEY="vca-paginas";let pgOk=[];try{pgOk=JSON.parse(localStorage.getItem(PKEY)||"[]")}catch(e){}
+const BO=[
+ ["Lista de alunas","Pesquisa por nome ou email, filtros por curso, data de compra e último acesso."],
+ ["Ficha da aluna","Compras, progresso por curso, último acesso, emails enviados e notas internas."],
+ ["Dar ou tirar acesso","Para ofertas, parcerias e erros, sem passar pela Stripe."],
+ ["Reenviar convite","Um botão: o problema de suporte mais comum resolve-se aqui."],
+ ["Mudar email","Corrige o email nas compras e na conta, numa só ação."],
+ ["Compras e reembolsos","Lista de pagamentos com ligação para o pagamento na Stripe."],
+ ["Painel","Vendas do mês, alunas ativas, taxa de conclusão e o curso mais visto."],
+ ["Alertas","Alunas paradas há 7 dias, pagamentos falhados, emails que voltaram."],
+ ["Mensagens","Enviar um email a uma aluna ou a um grupo, e ver o histórico."],
+ ["Avisos","Criar o banner que aparece dentro da plataforma."],
+ ["Exportar","CSV das alunas e compras, para o contabilista ou para anúncios."],
+ ["Calendário","Lives, mentorias e lançamentos, com ligação para a sala."]];
+const MSG=[
+ ["Boas-vindas com acesso","Logo após o pagamento","Email","Webhook + Resend"],
+ ["Link para entrar","Quando pede para entrar","Email","Supabase Auth pelo Resend"],
+ ["Pagamento pendente","Multibanco gerado","Email","Stripe envia as instruções"],
+ ["Recibo","Após o pagamento","Email","Recibos automáticos da Stripe"],
+ ["Começa pela aula 1","Dia 1","Email","Tarefa diária (cron) + tabela mensagens"],
+ ["Ainda não entraste","Dia 3 sem acesso","Email","Tarefa diária: compra sem progresso"],
+ ["Estás parada?","7 dias sem aulas","Email","Tarefa diária: último progresso"],
+ ["Parabéns + próximo degrau","Curso concluído","Email","Quando o progresso chega a 100%"],
+ ["Pagamento falhou","Mensalidade recusada","Email","Stripe (emails de falha) ou webhook invoice.payment_failed"],
+ ["Reembolso feito","Após reembolso","Email","Webhook charge.refunded"],
+ ["Carrinho abandonado","Checkout expirou sem pagar","Email","Webhook checkout.session.expired, só com consentimento"],
+ ["Novidades e lançamentos","Quando decides","Email em massa","Resend Broadcasts"],
+ ["Aula nova / live","Quando publicas","Aviso na plataforma","Tabela avisos"]];
+const UT=["Comprou no telemóvel sem pedir ajuda","Percebeu o que fazer na página de obrigada","Encontrou o email (e reparou se foi para o spam)","Entrou à primeira com o link","Encontrou a primeira aula em menos de 10 segundos","O vídeo deu no telemóvel, com som e em ecrã inteiro","Marcou a aula como concluída e encontrou a seguinte","Saiu e voltou a entrar sozinha","Sabia onde pedir ajuda","Encontrou a fatura"];
+const VCHK=["A promessa da página é uma coisa que consegues mesmo entregar","Os testemunhos e números são reais e tens autorização","O botão leva ao link de pagamento verdadeiro","Fizeste uma compra de teste do início ao fim","Termos, devoluções, privacidade e Livro de Reclamações estão no rodapé","A página foi vista no telemóvel"];
+const fill2=id=>{
+ if(id==="escada")$("degt").innerHTML=DEG.map((g,i)=>`<tr><td><b>${i+1} · ${esc(g.n)}</b></td><td>${esc(g.serve)}</td><td>${esc(g.ex)}</td><td>${esc(g.preco)}</td></tr>`).join("");
+ if(id==="escada-monta")escForm();
+ if(id==="escada-ligar")$("pontes").innerHTML=PONTES.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("");
+ if(id==="vendas")$("vendas-check").innerHTML=VCHK.map(x=>`<li>${esc(x)}</li>`).join("");
+ if(id==="paginas"){
+  const all=PG.flatMap(s=>s[1].map(x=>x[0]));
+  const upd=()=>{const n=all.filter(x=>pgOk.includes(x)).length;$("pg-bar").style.width=n/all.length*100+"%";$("pg-txt").textContent=n+" de "+all.length+" páginas prontas"};
+  $("pg-list").innerHTML=PG.map(([sec,items])=>`<p class="pgsec">${esc(sec)}</p>`+items.map(([t,d])=>`<label class="chk"><input type="checkbox" data-p="${esc(t)}" ${pgOk.includes(t)?"checked":""}><span><b>${esc(t)}</b><small>${esc(d)}</small></span></label>`).join("")).join("");
+  for(const c of $("pg-list").querySelectorAll("input"))c.addEventListener("change",()=>{pgOk=c.checked?[...pgOk,c.dataset.p]:pgOk.filter(x=>x!==c.dataset.p);try{localStorage.setItem(PKEY,JSON.stringify(pgOk))}catch(e){}upd()});
+  upd()}
+ if(id==="backoffice")$("bo-list").innerHTML=BO.map(([t,d])=>`<div class="erro"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("");
+ if(id==="mensagens")$("msg-t").innerHTML=MSG.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("");
+ if(id==="usab-teste")$("ut-list").innerHTML=UT.map(x=>`<li>${esc(x)}</li>`).join("");
+};
+
 /* página */
 const show=()=>{
  const id=(location.hash||"#inicio").slice(1);
  const i=Math.max(0,LESSONS.findIndex(l=>l.id===id));const L=LESSONS[i];
  const tpl=$("t-"+L.id);
  const prev=LESSONS[i-1],next=LESSONS[i+1];
- const head=L.id==="inicio"?"":`<div class="band"><div class="bandtop"><b>${L.g==="Montagem"?"Aula "+esc(L.ic):esc(gname[L.g])}</b><span>Viral Club Academy</span></div><h1>${esc(L.t)}</h1><span class="meta">${esc(L.d)}</span></div>`;
+ const head=L.id==="inicio"?"":`<div class="band"><div class="bandtop"><b>${L.g==="m1b"?"Módulo 1 · Aula "+esc(L.ic):esc(gname[L.g])}</b><span>Viral Club Academy</span></div><h1>${esc(L.t)}</h1><span class="meta">${esc(L.d)}</span></div>`;
  const fim=`<div class="finish"><p>${feito.includes(L.id)?"Já marcaste esta aula como concluída.":"Fizeste tudo desta aula? Marca-a para a barra de progresso avançar."}</p><button type="button" class="btn ${feito.includes(L.id)?"ok":"pink"}" id="feito">${feito.includes(L.id)?"✓ Concluída":"Marcar como concluída"}</button></div>
  <nav class="pager" aria-label="Aula anterior e seguinte">${prev?`<a class="pg" href="#${prev.id}"><span class="rb">←</span><span><small>Anterior</small>${esc(prev.t)}</span></a>`:"<span></span>"}${next?`<a class="pg next" href="#${next.id}"><span><small>Seguinte</small>${esc(next.t)}</span><span class="rb">→</span></a>`:""}</nav>`;
  const v=$("view");v.innerHTML=head;v.appendChild(tpl.content.cloneNode(true));v.insertAdjacentHTML("beforeend",fim);
- shots();fill(L.id);drawNav(L.id);
+ shots();fill(L.id);fill2(L.id);drawNav(L.id);
  for(const b of v.querySelectorAll(".copy"))b.addEventListener("click",async()=>{const t=b.parentElement.querySelector("code").textContent;try{await navigator.clipboard.writeText(t);b.textContent="Copiado";toast("Código copiado")}catch(e){b.textContent="Seleciona e copia"}setTimeout(()=>b.textContent="Copiar",1800)});
  $("feito").addEventListener("click",()=>{if(feito.includes(L.id))feito=feito.filter(x=>x!==L.id);else{feito.push(L.id);toast("Aula concluída")}guardar();show()});
  document.body.classList.remove("side-open");$("menubtn").setAttribute("aria-expanded","false");
- document.title=L.id==="inicio"?"Mapa técnico da Viral Club Academy":L.t+" · Viral Club Academy";
+ document.title=L.id==="inicio"?"Monta a tua escola online":L.t+" · Viral Club Academy";
 };
 let primeira=true;
 addEventListener("hashchange",()=>{show();scrollTo(0,0);$("main").focus({preventScroll:true})});
