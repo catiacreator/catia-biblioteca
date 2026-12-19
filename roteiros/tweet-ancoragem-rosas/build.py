@@ -8,7 +8,7 @@ CONT = '<div class="vis cont"><div class="bars"><i class="on"></i><i class="on">
 NEWS = '<div class="vis news"><img src="fotos/virginia-terra.jpg"><div class="nb"><div class="src">terra.com.br · Gente</div><div class="hl">Virginia Fonseca recebe caixa gigante com mil rosas vermelhas e fica surpresa com presente misterioso</div></div></div>'
 FOTO2 = '<div class="vis"><img class="ph" src="fotos/virginia-terra.jpg" style="height:200px;object-position:50% 8%"><div class="cred">Foto: reprodução / Terra</div></div>'
 TRIO = '<div class="vis trio"><div class="st"><div class="sb"><i class="on"></i><i></i><i></i></div><b>O resultado</b><span>hoje</span></div><div class="st"><div class="sb"><i class="on"></i><i class="on"></i><i></i></div><b>O «como»</b><span>amanhã</span></div><div class="st q"><div class="sb"><i class="on"></i><i class="on"></i><i class="on"></i></div><b>?</b><span>no próximo reel</span></div></div>'
-ROSAS = '<div class="vis"><img class="ph" src="fotos/virginia-terra.jpg" style="height:220px;object-position:50% 100%"><div class="cred">Foto: reprodução / Terra</div></div>'
+ROSAS = '<div class="vis"><img class="ph" src="fotos/virginia-terra.jpg" style="height:auto;aspect-ratio:4/3"><div class="cred">Foto: reprodução / Terra</div></div>'
 S = [
  ("🌹 Mandaram mil rosas vermelhas à Virginia.<br><br>Ela leu o cartão, riu-se… e não disse quem foi.<br><br>Agora o Brasil inteiro quer saber. E há aqui uma lição para o teu conteúdo 👇", False, NEWS),
  ("Ontem, no Dubai, a Virginia Fonseca recebeu um ramo gigante: <b>mil rosas vermelhas</b>, cerca de R$ 15 mil.<br><br>Leu o cartão. Riu-se. E disse só isto:<br><br>«Tem alguém brincando com a minha cara e eu vou descobrir quem é.»", False, CARD),
