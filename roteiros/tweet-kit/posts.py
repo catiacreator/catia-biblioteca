@@ -12,7 +12,11 @@ build(f'{R}/tweet-ancoragem-parceria', [
   news('tania.jpg','infocul.pt','Tânia Laranjo denuncia abordagem de influencer que acabou em insultos')),
  ("A Tânia Laranjo recebeu uma mensagem de uma jovem «maquilhadora‑influencer» a propor uma publicidade. Recusou: as regras da profissão não o permitem.<br><br>A jovem insistiu e pediu contactos de famosos. Nova recusa. A conversa acabou em insultos.", False, ""),
  ("A Tânia publicou a conversa toda no Instagram. Vê tu 👇", False,
-  '<div class="vis vidbox" id="vid" style="width:300px;height:375px;margin:14px auto 0;background:#0f1419"></div>'),
+  '<div style="position:relative;width:272px;margin:14px auto 0 50px">'
+  '<div class="vis vidbox" id="vid" style="width:272px;height:340px;margin:0;background:#0f1419"></div>'
+  '<div class="hand" style="position:absolute;left:286px;top:60px;transform:rotate(-10deg)">vídeo</div>'
+  '<svg style="position:absolute;left:270px;top:100px;overflow:visible" width="80" height="90" viewBox="0 0 80 90" fill="none" stroke="#e0245e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'
+  '<path d="M48 4 C 58 34, 44 62, 8 70"/><path d="M20 58 L 7 70 L 22 80"/></svg></div>'),
  ("Numa parceria é igual:<br><br>Não sabes as regras de quem estás a abordar, e ofereces na mesma.<br><br>Ouves um «não», e insistes.<br><br>Ficas chateada, e escreves o que não devias.", False, ""),
  ("Antes de enviares uma proposta a uma marca ou a alguém conhecido:", False,
   '<div class="vis chk"><b>3 regras</b><div>1️⃣ Confirma se a pessoa pode aceitar (há profissões com regras)</div><div>2️⃣ Diz em 2 linhas o que ganhas tu e o que ganha ela</div><div>3️⃣ Aceita o «não» à primeira e agradece</div></div>'),

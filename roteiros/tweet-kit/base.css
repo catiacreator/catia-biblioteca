@@ -66,3 +66,5 @@ p{margin:0;font-size:17px;line-height:1.42}
 .months span:nth-child(odd){background:#8a1a28}
 .bubs{background:#F4F6F8;border:1px solid #dfe4e8;padding:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .bubs span{background:#fff;border:1px solid #dfe4e8;border-radius:16px;padding:8px 14px;font-size:14px}
+
+.hand{font-family:Caveat,cursive;font-weight:700;font-size:38px;color:#e0245e;line-height:1}
