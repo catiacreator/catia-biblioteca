@@ -5,8 +5,10 @@ def foto(f,pos="50% 30%",h=230): return f'<div class="vis"><img class="ph" src="
 STORY = '<div class="vis iph"><div class="phone"><img src="fotos/selfie2.jpg"><div class="qb"><div class="qt">Quem achas que foi? 🌹</div><div class="qa">Escreve aqui…</div></div></div></div>'
 SEARCH = '<div class="vis sbg"><div class="sbar">🔍 quem mandou as rosas à virginia<span class="cur">|</span></div><div class="sug">quem mandou as rosas à virginia <b>no dubai</b></div><div class="sug">quem mandou <b>mil rosas</b> à virginia</div><div class="sug">virginia <b>rosas cartão</b></div></div>'
 CONT = '<div class="vis cont"><div class="bars"><i class="on"></i><i class="on"></i><i></i></div><div class="ct">Continua…</div><div class="cs">o fim conto à noite 🌙</div></div>'
+NEWS = '<div class="vis news"><img src="fotos/virginia-terra.jpg"><div class="nb"><div class="src">terra.com.br · Gente</div><div class="hl">Virginia Fonseca recebe caixa gigante com mil rosas vermelhas e fica surpresa com presente misterioso</div></div></div>'
+FOTO2 = '<div class="vis"><img class="ph" src="fotos/virginia-terra.jpg" style="height:200px;object-position:50% 8%"><div class="cred">Foto: reprodução / Terra</div></div>'
 S = [
- ("🌹 Mandaram mil rosas vermelhas à Virginia.<br><br>Ela leu o cartão, riu-se… e não disse quem foi.<br><br>Agora o Brasil inteiro quer saber. E há aqui uma lição para o teu conteúdo 👇", False, ROSES),
+ ("🌹 Mandaram mil rosas vermelhas à Virginia.<br><br>Ela leu o cartão, riu-se… e não disse quem foi.<br><br>Agora o Brasil inteiro quer saber. E há aqui uma lição para o teu conteúdo 👇", False, NEWS),
  ("Ontem, no Dubai, a Virginia Fonseca recebeu um ramo gigante: <b>mil rosas vermelhas</b>, cerca de R$ 15 mil.<br><br>Leu o cartão. Riu-se. E disse só isto:<br><br>«Tem alguém brincando com a minha cara e eu vou descobrir quem é.»", False, CARD),
  ("Não mostrou o nome.<br><br>E foi <b>exatamente por isso</b> que virou notícia em vários sites, com toda a gente a tentar adivinhar quem mandou as rosas.", False, SEARCH),
  ("O cérebro não aguenta uma história sem fim.<br><br>Uma pergunta em aberto prende mais do que qualquer resposta. 🧠", False, CONT),
@@ -48,5 +50,9 @@ p{margin:0;font-size:17px;line-height:1.42}
 .cont{background:#0f1419;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative}
 .bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px}.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}.bars i.on{background:#fff}
 .ct{font-family:"Instrument Serif",Georgia,serif;font-size:44px;color:#F7E9A8}.cs{color:#d9d9d9;font-size:14px}
+.news{border:1px solid #dfe4e8}
+.news img{width:100%;height:185px;object-fit:cover;object-position:50% 0%;display:block}
+.nb{padding:10px 12px}.src{color:#536471;font-size:12.5px}.hl{font-size:14px;font-weight:600;line-height:1.3;margin-top:2px}
+.cred{font-size:11px;color:#536471;margin-top:4px;padding-left:4px}
 </style></head><body>''' + ''.join(slide(*x) for x in S) + '</body></html>'
 open('index.html','w').write(html)
