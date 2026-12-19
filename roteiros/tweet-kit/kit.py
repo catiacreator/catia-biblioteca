@@ -3,7 +3,7 @@ K = os.path.dirname(os.path.abspath(__file__))
 BADGE = open(os.path.join(K,'badge.svg')).read()
 CSS = open(os.path.join(K,'base.css')).read()
 def news(img, src, hl):
-    return f'<div class="vis news"><img class="newsimg" src="fotos/{img}"><div class="nb"><div class="src">{src}</div><div class="hl">{hl}</div></div></div>'
+    return f'<div class="vis photo"><img src="fotos/{img}"></div>'
 def photo(img, credit):
     return f'<div class="vis photo"><img src="fotos/{img}"></div><div class="cred">Foto: reprodução / {credit}</div>'
 def slide(t, center=False, vis=""):

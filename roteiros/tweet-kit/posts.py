@@ -30,6 +30,8 @@ Cada mensagem que envias é uma montra. Escreve como se fosse ser publicada. �
 
 📩 Envia isto à amiga que vai começar a mandar propostas a marcas.
 
+Fonte: Infocul (infocul.pt)
+
 {FOLLOW}""", [f'{N}/tania.jpg'])
 
 # 2 · Claude Quick Write
@@ -58,6 +60,8 @@ A tua melhor legenda já existe. Está nos áudios que mandas às amigas. 🎧
 
 📩 Envia isto à amiga que demora uma hora a escrever uma legenda.
 
+Fonte: CNBC (cnbc.com)
+
 {FOLLOW}""")
 
 # 3 · Renata Lo Prete
@@ -84,6 +88,8 @@ Esta semana:
 As pessoas seguem o conteúdo. Ficam pela pessoa. 🤍
 
 📩 Envia isto à amiga que é muito mais divertida do que o Instagram dela mostra.
+
+Fonte: Área VIP (areavip.com.br)
 
 {FOLLOW}""", [f'{N}/renata.jpg'])
 
@@ -113,6 +119,8 @@ E vê hoje que acesso às fotos dás a cada app. No iPhone: Definições › Pri
 
 📩 Envia isto à amiga que vai fazer o resumo do ano.
 
+Fonte: Marketeer (marketeer.sapo.pt)
+
 {FOLLOW}""", [f'{N}/tiktok.jpg'])
 
 # 5 · Shakira
@@ -138,5 +146,7 @@ Se algo correr mal no teu negócio:
 O silêncio também comunica. Só que comunica o que os outros quiserem. 🤫
 
 📩 Envia isto a quem tem um negócio online.
+
+Fonte: Metrópoles (metropoles.com)
 
 {FOLLOW}""", [f'{N}/shakira.jpg'])
