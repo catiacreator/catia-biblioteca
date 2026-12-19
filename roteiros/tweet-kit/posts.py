@@ -10,9 +10,9 @@ def wave():
 build(f'{R}/tweet-ancoragem-parceria', [
  ("😬 Uma influencer pediu uma publicidade a uma jornalista da CMTV.<br><br>A conversa acabou em insultos… e foi parar ao Instagram da jornalista 👇", False,
   news('tania.jpg','infocul.pt','Tânia Laranjo denuncia abordagem de influencer que acabou em insultos')),
- ("A Tânia Laranjo recebeu uma mensagem de uma jovem que se apresentou como «maquilhadora‑influencer».<br><br>Propôs‑lhe uma publicidade. Ela recusou, porque as regras da profissão não o permitem.", False,
-  '<div class="vis dm"><div class="bub l">Proposta de publicidade 💄</div><div class="bub r">Não posso aceitar</div><div class="bub l">Pedido de contactos de famosos</div><div class="bub r">Também não</div><div class="bub x">Insultos 🤬</div></div>'),
- ("A jovem insistiu e pediu contactos de famosos. Nova recusa. A conversa acabou em insultos.<br><br>A Tânia publicou tudo. Ontem já era notícia.<br><br>Uma mensagem mal escrita ficou ligada a um nome. Para sempre.", False, ""),
+ ("A Tânia Laranjo recebeu uma mensagem de uma jovem «maquilhadora‑influencer» a propor uma publicidade. Recusou: as regras da profissão não o permitem.<br><br>A jovem insistiu e pediu contactos de famosos. Nova recusa. A conversa acabou em insultos.", False, ""),
+ ("A Tânia publicou a conversa toda no Instagram. Vê tu 👇", False,
+  '<div class="vis vidbox" id="vid" style="width:300px;height:375px;margin:14px auto 0;background:#0f1419"></div>'),
  ("Numa parceria é igual:<br><br>Não sabes as regras de quem estás a abordar, e ofereces na mesma.<br><br>Ouves um «não», e insistes.<br><br>Ficas chateada, e escreves o que não devias.", False, ""),
  ("Antes de enviares uma proposta a uma marca ou a alguém conhecido:", False,
   '<div class="vis chk"><b>3 regras</b><div>1️⃣ Confirma se a pessoa pode aceitar (há profissões com regras)</div><div>2️⃣ Diz em 2 linhas o que ganhas tu e o que ganha ela</div><div>3️⃣ Aceita o «não» à primeira e agradece</div></div>'),
