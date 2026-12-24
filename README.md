@@ -26,3 +26,4 @@ Arquivo de publicações de referência do @catiacreator: texto de cada slide, m
 |---|---|---|
 | [O algoritmo de 2027 acabou de ser exposto](roteiros/carrossel-algoritmo-2027-exposto.md) | Carrossel · 10 slides | Sequela do post de 2026, com pesquisa de nov 2026 |
 | [Não é o tempo de ecrã. É a hora do ecrã.](roteiros/carrossel-telemovel-de-madrugada.md) | Carrossel · 9 slides | JAMA Pediatrics (mai 2026), pesquisa de 14 dez 2026 |
+| [Os jovens não estão deslumbrados com a IA. Estão desconfiados.](roteiros/carrossel-jovens-desconfiam-da-ia.md) | Carrossel · 9 slides | Pew Research Center (dez 2026), pesquisa de 21 dez 2026 |
