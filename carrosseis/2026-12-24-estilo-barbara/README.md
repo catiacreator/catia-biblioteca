@@ -1,6 +1,6 @@
 # 12 carrosséis no estilo da Bárbara · 24 dez. 2026
 
-Doze Reels com muito engajamento, transformados em carrosséis originais no estilo da @abarbaratorres: pintura na capa, serifa em minúsculas, fundo escuro e fecho em letra forte.
+Doze Reels com muito engajamento, transformados em carrosséis originais no estilo da @abarbaratorres: pintura na capa, serifa em minúsculas, fundo cor de vinho e fecho em letra forte.
 
 ## Os carrosséis
 
