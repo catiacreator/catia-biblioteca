@@ -50,6 +50,12 @@ antes de publicares, lê a primeira frase em voz alta. dá vontade de saber o re
 
 Segue a Cátia Creator. Todos os dias, um tema para pensar e comentar. @catiacreator
 
+### 7
+
+![Slide 7](slides/07.jpg)
+
+Queres o meu acompanhamento para crescer no Instagram? Comenta **MENTORIA** e recebe os detalhes por mensagem.
+
 ## Legenda
 
 escreve nos comentários a primeira frase do teu próximo vídeo.
@@ -57,6 +63,8 @@ escreve nos comentários a primeira frase do teu próximo vídeo.
 eu digo-te se ficava para ouvir o resto.
 
 segue a Cátia Creator para mais temas como este.
+
+se quiseres o meu acompanhamento para crescer no Instagram, comenta MENTORIA.
 
 ## Pinturas
 

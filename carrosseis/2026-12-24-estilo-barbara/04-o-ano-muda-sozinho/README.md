@@ -49,6 +49,12 @@ vais lembrar-te do que fizeste nas terças-feiras normais, quando não havia fog
 
 Segue a Cátia Creator. Todos os dias, um tema para pensar e comentar. @catiacreator
 
+### 7
+
+![Slide 7](slides/07.jpg)
+
+Queres o meu acompanhamento para crescer no Instagram? Comenta **MENTORIA** e recebe os detalhes por mensagem.
+
 ## Legenda
 
 qual é a tua única coisa para 2027?
@@ -56,6 +62,8 @@ qual é a tua única coisa para 2027?
 escreve-a aqui com a data do primeiro dia. guarda este carrossel e volta a ele em janeiro.
 
 segue a Cátia Creator para mais temas como este.
+
+se quiseres o meu acompanhamento para crescer no Instagram, comenta MENTORIA.
 
 ## Pinturas
 

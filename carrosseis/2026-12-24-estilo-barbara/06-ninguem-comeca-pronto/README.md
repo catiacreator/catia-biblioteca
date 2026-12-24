@@ -51,6 +51,12 @@ daqui a um ano, vais agradecer a quem hoje se atreveu a fazer mal feito.
 
 Segue a Cátia Creator. Todos os dias, um tema para pensar e comentar. @catiacreator
 
+### 7
+
+![Slide 7](slides/07.jpg)
+
+Queres o meu acompanhamento para crescer no Instagram? Comenta **MENTORIA** e recebe os detalhes por mensagem.
+
 ## Legenda
 
 o que é que andas a preparar há tempo demais?
@@ -58,6 +64,8 @@ o que é que andas a preparar há tempo demais?
 escreve aqui em baixo. às vezes basta dizê-lo a alguém para deixar de ter desculpa.
 
 segue a Cátia Creator para mais temas como este.
+
+se quiseres o meu acompanhamento para crescer no Instagram, comenta MENTORIA.
 
 ## Pinturas
 

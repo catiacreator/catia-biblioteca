@@ -50,6 +50,12 @@ cuida do corpo que te leva a todo o lado. é a única casa onde vais viver a vid
 
 Segue a Cátia Creator. Todos os dias, um tema para pensar e comentar. @catiacreator
 
+### 7
+
+![Slide 7](slides/07.jpg)
+
+Queres o meu acompanhamento para crescer no Instagram? Comenta **MENTORIA** e recebe os detalhes por mensagem.
+
 ## Legenda
 
 qual foi a última vez que paraste antes de o corpo te obrigar?
@@ -57,6 +63,8 @@ qual foi a última vez que paraste antes de o corpo te obrigar?
 envia isto a quem anda a precisar de descansar sem pedir desculpa.
 
 segue a Cátia Creator para mais temas como este.
+
+se quiseres o meu acompanhamento para crescer no Instagram, comenta MENTORIA.
 
 ## Pinturas
 

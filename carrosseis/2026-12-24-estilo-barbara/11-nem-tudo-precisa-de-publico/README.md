@@ -54,6 +54,12 @@ há coisas que só ficam inteiras quando ficam connosco.
 
 Segue a Cátia Creator. Todos os dias, um tema para pensar e comentar. @catiacreator
 
+### 7
+
+![Slide 7](slides/07.jpg)
+
+Queres o meu acompanhamento para crescer no Instagram? Comenta **MENTORIA** e recebe os detalhes por mensagem.
+
 ## Legenda
 
 onde é que pões o limite entre o que mostras e o que guardas?
@@ -61,6 +67,8 @@ onde é que pões o limite entre o que mostras e o que guardas?
 não há resposta certa. mas vale a pena teres a tua.
 
 segue a Cátia Creator para mais temas como este.
+
+se quiseres o meu acompanhamento para crescer no Instagram, comenta MENTORIA.
 
 ## Pinturas
 

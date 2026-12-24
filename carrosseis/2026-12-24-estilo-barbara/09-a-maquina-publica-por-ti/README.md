@@ -51,6 +51,12 @@ usa-as para viver qualquer coisa que valha a pena contar. é daí que vem o cont
 
 Segue a Cátia Creator. Todos os dias, um tema para pensar e comentar. @catiacreator
 
+### 7
+
+![Slide 7](slides/07.jpg)
+
+Queres o meu acompanhamento para crescer no Instagram? Comenta **MENTORIA** e recebe os detalhes por mensagem.
+
 ## Legenda
 
 o que é que entregavas já à inteligência artificial? e o que é que nunca lhe entregavas?
@@ -58,6 +64,8 @@ o que é que entregavas já à inteligência artificial? e o que é que nunca lh
 quero ler as duas respostas.
 
 segue a Cátia Creator para mais temas como este.
+
+se quiseres o meu acompanhamento para crescer no Instagram, comenta MENTORIA.
 
 ## Pinturas
 

@@ -25,4 +25,4 @@ Arquivo de publicações de referência do @catiacreator: texto de cada slide, m
 | Roteiro | Formato | Base |
 |---|---|---|
 | [O algoritmo de 2027 acabou de ser exposto](roteiros/carrossel-algoritmo-2027-exposto.md) | Carrossel · 10 slides | Sequela do post de 2026, com pesquisa de nov 2026 |
-| [12 carrosséis no estilo da Bárbara](carrosseis/2026-12-24-estilo-barbara/README.md) | 12 carrosséis · 6 slides, já desenhados | Reels com mais engajamento, dez 2026 |
+| [12 carrosséis no estilo da Bárbara](carrosseis/2026-12-24-estilo-barbara/README.md) | 12 carrosséis · 7 slides, já desenhados | Reels com mais engajamento, dez 2026 |

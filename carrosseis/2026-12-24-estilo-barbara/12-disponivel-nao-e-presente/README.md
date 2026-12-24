@@ -50,6 +50,12 @@ a que horas fecha a tua loja? escreve essa hora, avisa os clientes e cumpre.
 
 Segue a Cátia Creator. Todos os dias, um tema para pensar e comentar. @catiacreator
 
+### 7
+
+![Slide 7](slides/07.jpg)
+
+Queres o meu acompanhamento para crescer no Instagram? Comenta **MENTORIA** e recebe os detalhes por mensagem.
+
 ## Legenda
 
 a que horas é que o teu trabalho fecha?
@@ -57,6 +63,8 @@ a que horas é que o teu trabalho fecha?
 se não sabes responder, este carrossel é para ti. guarda e escolhe a hora hoje.
 
 segue a Cátia Creator para mais temas como este.
+
+se quiseres o meu acompanhamento para crescer no Instagram, comenta MENTORIA.
 
 ## Pinturas
 

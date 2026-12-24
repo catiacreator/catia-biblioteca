@@ -50,6 +50,12 @@ escolhe uma coisa que estejas a tentar, mostra a primeira tentativa e promete vo
 
 Segue a Cátia Creator. Todos os dias, um tema para pensar e comentar. @catiacreator
 
+### 7
+
+![Slide 7](slides/07.jpg)
+
+Queres o meu acompanhamento para crescer no Instagram? Comenta **MENTORIA** e recebe os detalhes por mensagem.
+
 ## Legenda
 
 completa a frase: «vou publicar sobre isto até ______».
@@ -57,6 +63,8 @@ completa a frase: «vou publicar sobre isto até ______».
 a melhor resposta pode ser a tua próxima série.
 
 segue a Cátia Creator para mais temas como este.
+
+se quiseres o meu acompanhamento para crescer no Instagram, comenta MENTORIA.
 
 ## Pinturas
 

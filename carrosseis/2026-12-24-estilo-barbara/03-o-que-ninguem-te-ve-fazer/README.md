@@ -50,6 +50,12 @@ quem percebe o cuidado que puseste percebe também o que está a pagar.
 
 Segue a Cátia Creator. Todos os dias, um tema para pensar e comentar. @catiacreator
 
+### 7
+
+![Slide 7](slides/07.jpg)
+
+Queres o meu acompanhamento para crescer no Instagram? Comenta **MENTORIA** e recebe os detalhes por mensagem.
+
 ## Legenda
 
 que parte do teu trabalho é que os clientes nunca veem?
@@ -57,6 +63,8 @@ que parte do teu trabalho é que os clientes nunca veem?
 conta aqui. é provável que seja o teu próximo vídeo.
 
 segue a Cátia Creator para mais temas como este.
+
+se quiseres o meu acompanhamento para crescer no Instagram, comenta MENTORIA.
 
 ## Pinturas
 

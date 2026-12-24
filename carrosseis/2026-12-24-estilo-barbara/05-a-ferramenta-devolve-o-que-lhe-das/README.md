@@ -52,6 +52,12 @@ depois volta a pedir e compara.
 
 Segue a Cátia Creator. Todos os dias, um tema para pensar e comentar. @catiacreator
 
+### 7
+
+![Slide 7](slides/07.jpg)
+
+Queres o meu acompanhamento para crescer no Instagram? Comenta **MENTORIA** e recebe os detalhes por mensagem.
+
 ## Legenda
 
 qual é a palavra que a inteligência artificial insiste em usar e que tu nunca dirias?
@@ -59,6 +65,8 @@ qual é a palavra que a inteligência artificial insiste em usar e que tu nunca 
 começa por lhe contar essa.
 
 segue a Cátia Creator para mais temas como este.
+
+se quiseres o meu acompanhamento para crescer no Instagram, comenta MENTORIA.
 
 ## Pinturas
 
